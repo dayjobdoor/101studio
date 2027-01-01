@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>101 Studio</title>
+<style>
+<!-- include shell/page.css -->
+<!-- include home/home.css -->
+<!-- include daw/make.css -->
+<!-- include daw/toolbar.css -->
+<!-- include voice/vocal.css -->
+<!-- include voice/voice-take.css -->
+<!-- include voice/diction.css -->
+<!-- include voice/sing-view.css -->
+<!-- include harp/harp.css -->
+<!-- include gear/gear.css -->
+<!-- include casio/mt40.css -->
+<!-- include korg/mk.css -->
+<!-- include library/library.css -->
+<!-- include dj/dj.css -->
+<!-- include daw/key-mode.css -->
+<!-- include daw/band-session.css -->
+<!-- include speaker/speaker.css -->
+<!-- include visuals/visuals.css -->
+<!-- include shell/guidance.css -->
+</style>
+</head>
+<body data-tab="dj">
+<main>
+<div class="top"><div class="seg" role="tablist"><button role="tab" data-go="home" data-ic="home" aria-label="ホーム" title="ホーム (⌘1)"></button><button role="tab" data-go="dj" title="DJ (⌘2)">DJ<i class="dot"></i></button><button role="tab" data-go="daw" title="DTM (⌘3)">DTM<i class="dot"></i></button><button role="tab" data-go="pads" title="サンプラー (⌘4)">サンプラー<i class="dot"></i></button><button role="tab" data-go="voice" title="声 (⌘5)">声<i class="dot"></i></button><button role="tab" data-go="air" title="ラジオ (⌘6)">ラジオ<i class="dot"></i></button></div>
+<span id="sv" class="lb" role="status"></span><span class="push"></span><button id="finB" data-ic="find" title="画面、操作、曲、メモを探す (⌘K)"><span class="wd">探す</span></button><button id="askB">Pi に頼む</button><button id="rec" class="rec" data-ic="rec" aria-label="録音" title="鳴っている音を録音してファイルに保存"><span id="recT"></span></button><button id="gearB" data-ic="plug" aria-label="機器" title="機器: DJ コントローラー、オーディオインターフェース、ヘッドホン、スピーカー設計"><span class="tnm">機器</span></button><button id="fineB" data-ic="sliders" aria-label="細かい調整" title="細かい調整: 今のページの音を数値で決める"><span class="tnm">調整</span></button><button id="vizB" data-ic="cube" aria-label="3D 映像" title="音に合わせた 3D 映像"><span class="tnm">映像</span></button><div class="mnu" data-menu><button class="mnb" data-ic="more" aria-label="そのほか" title="準備、調律、全画面、使い方"></button><div class="mnp">
+	<button id="prepB" data-ic="check" title="音の出口、Bluetooth の遅れ、曲">本番前の準備</button>
+	<button id="tuneB" data-ic="fork" title="基準の A と純正律"><span>調律</span></button>
+	<button id="speakerB" data-ic="speaker" title="ユニット、箱、ネットワークからスピーカーを設計する">スピーカー設計</button>
+	<button id="full" data-ic="full">全画面</button>
+	<button id="helpB" data-ic="help">使い方とキー操作</button>
+</div></div></div>
+<p id="msg" role="status" popover="manual"></p>
+<div id="tip" role="tooltip" popover="manual"></div>
+
+<!-- include home/home.html -->
+
+<!-- include dj/dj.html -->
+
+<!-- include daw/daw.html -->
+
+<!-- include sampler/sampler.html -->
+<!-- include radio/radio.html -->
+<!-- include gear/gear.html -->
+<!-- include voice/voice.html -->
+<!-- include voice/sing-view.html -->
+<!-- include harp/get-sheet.html -->
+<!-- include voice/vocal-editor.html -->
+<!-- include daw/key-mode.html -->
+<!-- include daw/band-session.html -->
+<!-- include pi/request.html -->
+<!-- include shell/finder.html -->
+<!-- include library/add-shelf.html -->
+<!-- include library/import-rekordbox.html -->
+<!-- include library/song-details.html -->
+<!-- include library/song-search.html -->
+<!-- include shell/fine-panel.html -->
+<!-- include visuals/visuals.html -->
+<!-- include shell/confirm.html -->
+<!-- include audio/sound-lost.html -->
+<!-- include shell/prepare.html -->
+<!-- include library/sample-finder.html -->
+<!-- include shell/tuning.html -->
+<!-- include dj/grid-editor.html -->
+<!-- include shell/help.html -->
+</main>
+<!-- scripts -->
+</body>
+</html>

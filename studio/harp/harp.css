@@ -1,0 +1,646 @@
+/* the harmonica: sheet music, practice and the instrument */
+#vs-harp:not([hidden]) {
+	display: grid;
+	grid-template-columns: 236px minmax(0, 1fr);
+	grid-template-rows: minmax(0, 1fr);
+	gap: 14px;
+	--blow: var(--b);
+	--draw: var(--a);
+}
+.hpl {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	min-height: 0;
+	padding-right: 14px;
+	border-right: 1px solid var(--edge);
+}
+.hpl .seg button {
+	font-size: 12px;
+}
+#hpRows {
+	flex: 1;
+	margin: 0 -6px;
+	padding: 0 6px;
+}
+#hpRows h4 {
+	margin: 10px 0 4px;
+	font-size: 11px;
+	font-weight: 500;
+	color: var(--mute);
+}
+#hpRows h4:first-child {
+	margin-top: 2px;
+}
+#hpRows p {
+	white-space: normal;
+	padding: 8px 4px;
+	margin: 0;
+	line-height: 1.6;
+}
+.hpr {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	align-items: center;
+	gap: 0 8px;
+	width: 100%;
+	min-height: 44px;
+	padding: 4px 8px 4px 10px;
+	margin-bottom: 2px;
+	text-align: left;
+	background: none;
+}
+.hpr.low {
+	min-height: 36px;
+}
+.hpr b,
+.hpr small {
+	grid-column: 1;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	font-weight: 500;
+}
+.hpr small {
+	font-size: 11px;
+	font-weight: 400;
+	color: var(--mute);
+}
+.hpr i {
+	grid-column: 2;
+	grid-row: 1 / 3;
+	font-style: normal;
+	font-size: 12px;
+	color: var(--mute);
+}
+.hpr i.top {
+	color: var(--go);
+}
+.hpr.on {
+	color: var(--ink);
+	background: var(--key);
+}
+.hpv {
+	display: grid;
+	grid-template-rows: auto minmax(120px, 1fr) auto auto auto;
+	gap: 8px;
+	min-width: 0;
+	min-height: 0;
+}
+.hph,
+.hpt,
+.hpi {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	min-width: 0;
+}
+#hpPick {
+	display: none;
+	flex: none;
+	width: 40px;
+	min-height: 40px;
+	padding: 0;
+}
+.hpn {
+	flex: 1;
+	min-width: 0;
+	display: grid;
+}
+.hpn b,
+.hpn small {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.hpn b {
+	font-size: 16px;
+}
+.hpn small {
+	font-size: 12px;
+	color: var(--mute);
+}
+#hpSheet {
+	position: relative;
+	padding: 6px 10px 10px;
+	border-radius: 9px;
+	background: var(--well);
+}
+#hpSheet svg {
+	display: block;
+	width: 100%;
+	height: auto;
+	user-select: none;
+	-webkit-user-select: none;
+}
+#hpSheet .sl {
+	opacity: 0.4;
+}
+#hpSheet .lg {
+	opacity: 0.6;
+}
+#hpSheet .hb,
+#hpSheet .ht {
+	fill: transparent;
+}
+#hpSheet .hb.in {
+	fill: #ffffff0d;
+}
+#hpSheet .ln {
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1;
+}
+#hpSheet .sm {
+	font:
+		700 27px "Bodoni 72",
+		Didot,
+		"Times New Roman",
+		serif;
+}
+#hpSheet .tx {
+	font:
+		700 13.5px -apple-system,
+		"SF Pro Text",
+		"Hiragino Sans",
+		sans-serif;
+}
+#hpSheet .nr {
+	fill: var(--mute);
+}
+#hpSheet .nx {
+	font-size: 11px;
+	fill: var(--mute);
+}
+#hpSheet .hn {
+	cursor: pointer;
+}
+#hpSheet .hn.bl .tx {
+	fill: var(--blow);
+}
+#hpSheet .hn.dr .tx {
+	fill: var(--draw);
+}
+#hpSheet .hn.no .tx {
+	fill: var(--rec);
+}
+@media (hover: hover) {
+	#hpSheet .hn:hover .ht {
+		fill: #ffffff0c;
+	}
+}
+#hpSheet .hn.go1 {
+	color: var(--go);
+	fill: var(--go);
+}
+#hpSheet .hn.am1 {
+	fill: var(--cue);
+}
+#hpSheet .hn.rec1 {
+	fill: var(--rec);
+}
+/* a shape beside the color, for those who see them alike */
+#hpSheet .mk {
+	display: none;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1.6;
+}
+#hpSheet .rec1 .mx {
+	display: inline;
+	stroke: var(--rec);
+}
+#hpSheet .am1 .mt {
+	display: inline;
+	stroke: var(--cue);
+}
+#hpSheet .hn.now .ht {
+	fill: color-mix(in oklab, var(--hot) 26%, #0000);
+}
+#hpSheet .hn.at .ht {
+	fill: #ffffff14;
+}
+#hpSay {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 6px 14px;
+	min-height: 34px;
+	font-size: 13px;
+	line-height: 1.45;
+}
+#hpSay p {
+	flex: 1 1 240px;
+	margin: 0;
+	min-width: 0;
+}
+.hpz {
+	font-size: 26px;
+	line-height: 1;
+	font-weight: 650;
+}
+.hpz small {
+	margin-left: 2px;
+	font-size: 12px;
+	font-weight: 500;
+}
+.hpx {
+	display: grid;
+	line-height: 1.25;
+}
+.hpx b {
+	font-size: 14px;
+	font-weight: 600;
+}
+#hpGo {
+	flex: none;
+	min-width: 112px;
+	min-height: 44px;
+	font-size: 14px;
+	font-weight: 600;
+	color: #06210f;
+	background: var(--go);
+}
+#hpGo.on,
+#hpGo.on:not(:disabled):hover {
+	color: var(--go);
+	background: color-mix(in oklab, var(--go) 18%, var(--key2));
+}
+#hpGo:not(.on):not(:disabled):hover {
+	background: color-mix(in oklab, var(--go) 88%, #fff);
+}
+#hpModes button {
+	min-height: 38px;
+	padding: 0 12px;
+}
+.hps {
+	flex: 1 1 120px;
+	max-width: 230px;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	min-width: 0;
+}
+.hps input {
+	flex: 1;
+	min-width: 60px;
+	accent-color: var(--ink);
+}
+.hps b {
+	min-width: 38px;
+	font-weight: 500;
+}
+#hpClick,
+#hpLoop,
+#hpMic {
+	flex: none;
+	width: 40px;
+	min-height: 40px;
+	padding: 0;
+}
+#hpMic.on {
+	--c: var(--rec);
+}
+#hpRange {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+}
+#hpRange[hidden] {
+	display: none;
+}
+#hpRange input {
+	width: 40px;
+	padding: 0;
+	text-align: center;
+}
+.hpi select {
+	min-height: 40px;
+}
+#hpKind {
+	max-width: 200px;
+}
+#hpKey {
+	flex: none;
+	font-weight: 600;
+}
+/* the pitch now, in the harmonica's upper left, where no hole has a bent note */
+.hpq {
+	position: relative;
+	min-width: 0;
+}
+.hpg {
+	position: absolute;
+	z-index: 1;
+	left: 14px;
+	top: 7px;
+	width: calc(60% - 10px);
+	height: 34px;
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	pointer-events: none;
+}
+.hpq.slim .hpb {
+	padding-top: 46px;
+}
+#hpNow {
+	min-width: 96px;
+	font-size: 19px;
+	font-weight: 600;
+	white-space: nowrap;
+}
+#hpNow span {
+	margin-left: 7px;
+	font-size: 12px;
+	font-weight: 500;
+	color: var(--mute);
+}
+.hpc {
+	position: relative;
+	flex: 0 1 230px;
+	min-width: 70px;
+	height: 26px;
+	border-radius: 13px;
+	background: linear-gradient(90deg, #0000 30%, #4fd58a2e 30% 70%, #0000 70%), var(--well);
+}
+/* the middle is the exact pitch; the lighter part is what counts as in tune */
+.hpc i {
+	position: absolute;
+	left: 50%;
+	top: 5px;
+	bottom: 5px;
+	width: 2px;
+	margin-left: -1px;
+	border-radius: 1px;
+	background: var(--mute);
+}
+.hpc u {
+	position: absolute;
+	left: calc(50% + var(--x, 0) * 46%);
+	top: 3px;
+	bottom: 3px;
+	width: 6px;
+	margin-left: -3px;
+	border-radius: 3px;
+	background: var(--ink);
+	opacity: 0;
+	transition: left 0.07s linear;
+}
+.hpg.live u {
+	opacity: 1;
+}
+.hpg.true u {
+	background: var(--go);
+}
+.hpg:not(.live) > :not(#hpHint),
+.hpg.live > #hpHint {
+	display: none;
+}
+#hpHint {
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+#hpBoard {
+	border-radius: 14px;
+}
+.hpb {
+	position: relative;
+	display: grid;
+	grid-auto-flow: column;
+	grid-auto-columns: minmax(30px, 1fr);
+	gap: 0 3px;
+	min-width: min-content;
+	padding: 6px 12px 7px;
+	border-radius: 14px;
+	background: linear-gradient(#24272d, #15171b 42%, #15171b 60%, #202328);
+	box-shadow: inset 0 1px #ffffff1a;
+	touch-action: pan-x;
+}
+.hpo {
+	display: grid;
+	grid-template-rows: var(--rows);
+	gap: 2px;
+	justify-items: stretch;
+}
+.hpo > button {
+	min-height: 0;
+	padding: 0 1px;
+	gap: 0;
+	font-size: 11px;
+	color: var(--mute);
+	background: #ffffff0a;
+	border-radius: 4px;
+	touch-action: none;
+	transition: none;
+}
+.hpo > button.main {
+	font-size: 14px;
+	font-weight: 600;
+	color: var(--ink);
+	background: color-mix(in oklab, var(--w) 15%, #1c1f24);
+}
+.hpo > .bl {
+	--w: var(--blow);
+}
+.hpo > .dr {
+	--w: var(--draw);
+}
+.hpo > i {
+	display: grid;
+	place-items: center;
+	font-style: normal;
+	font-size: 12px;
+	font-weight: 700;
+	color: #c9ced6;
+	background: #050608;
+	border-radius: 3px;
+	box-shadow:
+		inset 0 2px 4px #000,
+		0 1px #ffffff14;
+}
+.hpo > button.due {
+	box-shadow: inset 0 0 0 2px var(--w);
+}
+.hpo > button.lit,
+.hpo > button.lit:hover {
+	color: #101215;
+	background: var(--w);
+}
+.hpm {
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 30px;
+	height: 4px;
+	margin-top: -2px;
+	border-radius: 2px;
+	background: var(--ink);
+	box-shadow: 0 0 8px #000;
+	pointer-events: none;
+	opacity: 0;
+}
+.hpm.live {
+	opacity: 1;
+}
+#hpGet {
+	width: min(520px, 94vw);
+	max-height: 92vh;
+	overflow: auto;
+}
+#hpGet p {
+	white-space: normal;
+	line-height: 1.65;
+}
+.hpw {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+.hpw > button {
+	flex: 1 1 auto;
+	min-height: 40px;
+}
+.hpw > input[type="text"] {
+	flex: 1 1 220px;
+	height: 40px;
+}
+#hpUrlB {
+	flex: 0 0 auto;
+}
+#hpAbc {
+	display: block;
+	width: 100%;
+	resize: vertical;
+	padding: 8px 10px;
+	color: var(--ink);
+	background: var(--well);
+	border: 1px solid var(--edge);
+	border-radius: var(--r);
+	font:
+		13px / 1.5 ui-monospace,
+		Menlo,
+		monospace;
+}
+#hpAbc::placeholder {
+	color: var(--mute);
+}
+#hpGetS {
+	min-height: 20px;
+	margin: 8px 0;
+}
+#hpGetS.bad {
+	color: var(--rec);
+}
+.hpf {
+	grid-column: 1 / -1;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+}
+.hpf p {
+	flex: 1 0 100%;
+	margin: 0;
+	white-space: normal;
+	line-height: 1.55;
+}
+@media (max-width: 899px) {
+	#vs-harp:not([hidden]) {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	#hpPick {
+		display: inline-flex;
+	}
+	.hpl {
+		display: none;
+		padding: 0;
+		border: 0;
+	}
+	#vs-harp.open .hpl {
+		display: flex;
+	}
+	#vs-harp.open .hpv {
+		display: none;
+	}
+}
+@media (max-width: 559px) {
+	#vs-harp:not([hidden]) {
+		overflow: auto;
+		padding: 8px;
+	}
+	#vs-harp:not([hidden], .open) {
+		display: block;
+	}
+	#vs-harp:not(.open) .hpv {
+		display: flex;
+		flex-direction: column;
+	}
+	#hpSheet {
+		flex: none;
+		height: clamp(150px, 27vh, 320px);
+	}
+	.hph,
+	.hpt {
+		flex-wrap: wrap;
+	}
+	.hpn {
+		flex: 1 0 calc(100% - 104px);
+	}
+	.hpi {
+		order: 1;
+		flex: 1 0 100%;
+	}
+	#hpGo {
+		flex: 1 0 96px;
+	}
+	#hpModes button {
+		padding: 0 9px;
+	}
+	.hps {
+		order: 1;
+		max-width: none;
+		flex: 1 1 150px;
+	}
+	#hpClick,
+	#hpLoop,
+	#hpMic,
+	#hpRange {
+		order: 2;
+	}
+	#hpKind {
+		flex: 1 1 150px;
+	}
+	.hpg {
+		left: 9px;
+		gap: 8px;
+	}
+	#hpNow {
+		min-width: 78px;
+		font-size: 16px;
+	}
+	#hpCents {
+		display: none;
+	}
+	#hpSet span {
+		display: none;
+	}
+	#hpSet {
+		width: 40px;
+		min-height: 40px;
+		padding: 0;
+	}
+	.hpb {
+		padding: 6px 7px 7px;
+		gap: 0 2px;
+	}
+}
+@media (max-width: 400px) {
+	.hpb {
+		grid-auto-columns: minmax(28px, 1fr);
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.hpc u {
+		transition: none;
+	}
+}

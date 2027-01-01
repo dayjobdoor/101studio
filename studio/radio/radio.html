@@ -1,0 +1,143 @@
+<div class="view" id="v-air" hidden>
+	<div class="airg">
+		<section class="panel airp" aria-label="番組">
+			<div id="airBo" class="booth">
+				<div class="bar">
+					<span id="airLa" class="lamp">OFF AIR</span>
+					<input id="airNm" type="text" maxlength="60" aria-label="番組名">
+					<button id="airCa" data-ic="cast" title="番組を配信、または録音する">配信</button>
+					<button
+						id="airFi"
+						data-ic="sliders"
+						aria-label="MC の細かい調整"
+						title="声の速さ、抑揚、音楽を下げる量、エコー、自分の声"
+					></button>
+				</div>
+				<p id="airCp" aria-live="polite"></p>
+				<div class="bar airdj">
+					<p id="airN" class="lb" style="margin:0;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis"></p>
+					<button type="button" id="airDeckTog" data-ic="play" title="DJ デッキの再生 / 一時停止"></button>
+					<button type="button" id="airMix" title="DJ デッキの次の曲へ自動でつなぐ">次へつなぐ</button>
+					<button type="button" id="airIntro" title="今 DJ デッキで流れている曲を MC に紹介させる">
+						曲を紹介
+					</button>
+					<button type="button" id="airToDj" title="DJ デッキ画面を開く">DJへ</button>
+				</div>
+				<div class="bar">
+					<button id="airOn">
+						<span>番組を始める</span>
+					</button>
+					<button id="airTk" data-ic="mic" title="押している間、音楽が下がります。自分で話すときに">
+						トーク（押す間）
+					</button>
+					<button id="airHo" title="ホーンやサイレンを鳴らす">ホーン</button>
+					<button id="airHu" class="push">話を止める</button>
+				</div>
+			</div>
+			<div id="airBe" class="better" hidden>
+				<p>今の声は Mac の読み上げです。自然な声を入れると、男女の DJ が話します。</p>
+				<button id="airGe">自然な声を入れる</button>
+			</div>
+			<div class="bar" style="flex-wrap:nowrap">
+				<input
+					id="airSay"
+					type="text"
+					maxlength="600"
+					placeholder="MC に話してもらう言葉 (M)"
+					aria-label="MC に話してもらう言葉"
+					style="flex:1"
+				>
+				<button id="airSn">今話す</button>
+				<button id="airSl" title="曲の合間に読む台本に足す">台本へ</button>
+			</div>
+			<div class="bar airch">
+				<div id="airJin" role="group" aria-label="101 ジングル"></div>
+				<div id="airK"></div>
+			</div>
+			<div class="setg">
+				<div>
+					<span class="lb">喋り方</span>
+					<div class="seg">
+						<button data-mcs="radio" title="FM の DJ のように、軽快に">ラジオ</button>
+						<button data-mcs="sound" title="サウンドシステムの MC のように、煽る">サウンド</button>
+						<button data-mcs="english">English</button>
+					</div>
+				</div>
+				<div>
+					<span class="lb">話す回数</span>
+					<div class="seg">
+						<button data-mct="few">少なめ</button>
+						<button data-mct="some">ふつう</button>
+						<button data-mct="many">多め</button>
+					</div>
+				</div>
+				<label>
+					<span class="lb">声</span>
+					<select id="airVo" aria-label="MC の声">
+						<option value="">おまかせの声</option>
+					</select>
+				</label>
+			</div>
+			<div class="airl">
+				<h3>台本</h3>
+				<div id="airLn"></div>
+				<h3>話した言葉</h3>
+				<div id="airSd"></div>
+			</div>
+		</section>
+		<section class="panel airp" aria-label="プレイヤー">
+			<div class="airh">
+				<span id="airL" class="tag live2" hidden>LIVE</span><b id="airT"></b><span id="airS" class="lb"></span>
+			</div>
+			<div class="bar" style="flex-wrap:nowrap">
+				<div id="airB" class="monb" style="flex:1">
+					<i></i>
+				</div>
+				<span id="airC" class="lb"></span>
+			</div>
+			<div class="bar">
+				<div class="seg">
+					<button id="airPv" data-ic="prev" aria-label="前の曲" title="前の曲 (P)"></button>
+					<button id="airP" class="go" title="再生 / 一時停止 (Space)" style="min-width:52px"></button>
+					<button id="airX" data-ic="stop" aria-label="止める" title="止めて、キューを空にする"></button>
+					<button id="airNx" data-ic="next" aria-label="次の曲" title="次の曲 (N)"></button>
+				</div>
+				<label class="bar airv">
+					<span class="lb">音量</span>
+					<input
+						id="airV"
+						class="f h"
+						type="range"
+						min="0"
+						max="130"
+						step="1"
+						value="80"
+						aria-label="プレイヤーの音量"
+					>
+					<button id="airVt" class="pctb" title="押して数値を入力"></button>
+				</label>
+				<button id="airOt" data-ic="phones" class="push" title="音の出口、試し聴き、予備プレイヤー">出口</button>
+			</div>
+			<div class="bar">
+				<input
+					id="airW"
+					type="text"
+					maxlength="1900"
+					placeholder="局名、ジャンル、曲名、URL"
+					aria-label="局名、ジャンル、曲名、URL"
+					style="flex:1 1 190px"
+				>
+				<button id="airWr">局を探す</button>
+				<button id="airYt" data-ic="video" title="YouTube で候補を探して再生・取り込み">YouTube検索</button>
+				<button id="airWp" title="曲名は YouTube から、URL はそのまま流す">曲を流す</button>
+				<button id="airWa" title="いま流れている曲と、キューの曲のあとに流す">キューに入れる</button>
+			</div>
+			<div id="airG" class="bar"></div>
+			<div class="airl">
+				<div id="airR"></div>
+				<h3>キュー</h3>
+				<div id="airQ"></div>
+			</div>
+		</section>
+	</div>
+</div>

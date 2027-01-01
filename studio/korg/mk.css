@@ -1,0 +1,861 @@
+/* the synthesizer: a silver panel with dark titles between two graphite sides */
+.mk {
+	display: grid;
+	gap: 12px;
+	align-content: start;
+	justify-items: center;
+}
+.mk > .seg {
+	justify-self: start;
+}
+.mk > :is(.mkcase, .panel) {
+	width: 100%;
+	max-width: 1320px;
+}
+.mkcase {
+	--print: #1d1b16;
+	display: grid;
+	gap: 12px;
+	padding: 13px 26px;
+	border-radius: 9px;
+	background:
+		linear-gradient(
+			90deg,
+			#171c24,
+			#39434f 6px,
+			#232a34 14px,
+			#0000 14px calc(100% - 14px),
+			#232a34 calc(100% - 14px),
+			#39434f calc(100% - 6px),
+			#171c24
+		), linear-gradient(#c9d3dd, #a7b4c1);
+	box-shadow: 0 10px 28px #0007;
+	color: var(--print);
+}
+.mkcase :is(select, .seg button, .mkdisplay button) {
+	color: var(--ink);
+}
+.mktop {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px 14px;
+	align-items: center;
+}
+.mkdisplay {
+	display: flex;
+	flex: 0 1 470px;
+	gap: 6px;
+	align-items: center;
+	min-width: 0;
+	padding: 7px;
+	border-radius: 7px;
+	background: #10161d;
+}
+.mkdisplay select {
+	flex: 1 1 150px;
+	min-width: 0;
+}
+.mkcase .mkdisplay input {
+	width: 13ch;
+	min-width: 0;
+	border: 0;
+	background: #0a1b29;
+	font:
+		600 16px ui-monospace,
+		monospace;
+	color: #7ccbff;
+}
+.mkgrid {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+.mksec {
+	flex: 1 1 auto;
+	border-radius: 5px;
+	background: #ffffff2b;
+}
+.mksec h4 {
+	margin: 0;
+	padding: 3px 9px;
+	border-radius: 4px 4px 0 0;
+	background: #1d1b16;
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.05em;
+	color: #dbe7f2;
+}
+.mkrow {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px 9px;
+	align-items: center;
+	padding: 8px 9px;
+}
+.mkcase .knob {
+	min-width: 62px;
+}
+.mkcase .knob :is(span, i, b) {
+	color: var(--print);
+}
+.mkpick {
+	display: grid;
+	gap: 3px;
+	font-size: 11px;
+	font-weight: 500;
+}
+.mkpick select {
+	min-height: 30px;
+	max-width: 122px;
+	padding-block: 2px;
+	font-size: 12px;
+}
+.mkcase :is(.mksec, .mkoct) button {
+	min-height: 30px;
+	padding: 3px 9px;
+	border: 1px solid #0004;
+	background: #e3ebf3;
+	font-size: 11.5px;
+	font-weight: 600;
+	color: var(--print);
+}
+.mkcase :is(.mksec, .mkoct) button[aria-pressed="true"] {
+	border-color: #0f3c5c;
+	background: #1b6ea8;
+	color: #fff;
+}
+.mkcase .mksteps {
+	display: flex;
+	gap: 4px;
+}
+.mkcase .mksteps button {
+	min-width: 30px;
+}
+.mkcase .mksteps button:disabled {
+	opacity: 0.3;
+}
+.mklamp {
+	width: 12px;
+	height: 12px;
+	border-radius: 50%;
+	background: color-mix(in srgb, #56c1ff calc(var(--lit, 0) * 100%), #14304a);
+	box-shadow: 0 0 calc(var(--lit, 0) * 12px) #56c1ff;
+}
+.mkbottom {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	gap: 14px;
+	align-items: end;
+	/* the keys stay in reach while the dials above scroll */
+	position: sticky;
+	bottom: 0;
+	z-index: 2;
+	margin-inline: -8px;
+	padding: 10px 8px 0;
+	background: linear-gradient(#b9ae8d00, #a7b4c1 10px);
+}
+.mkleft {
+	display: grid;
+	gap: 9px;
+	justify-items: center;
+}
+.mkoct {
+	display: flex;
+	gap: 6px;
+	align-items: center;
+	font-size: 12px;
+}
+.mkoct b {
+	min-width: 48px;
+	text-align: center;
+}
+.mkwheels {
+	display: flex;
+	gap: 18px;
+}
+.mkwheel {
+	display: grid;
+	gap: 4px;
+	justify-items: center;
+	font-size: 11px;
+	font-weight: 600;
+}
+.mkwheel input {
+	width: 26px;
+	height: 96px;
+	writing-mode: vertical-lr;
+	direction: rtl;
+}
+.mkkeys {
+	height: 168px;
+}
+.keyrow i.on {
+	background: #4f9bd8;
+}
+.mktools,
+.mkreal {
+	display: grid;
+	gap: 12px;
+}
+.mkvoice .gnote {
+	flex: 1 1 240px;
+}
+@media (max-width: 860px) {
+	.mkcase {
+		padding-inline: 20px;
+	}
+	.mkkeys {
+		height: 140px;
+	}
+}
+/* the instrument's own front: a dark panel with pale bars, graphite at both sides */
+.mkcase.front {
+	--cream: #dbe7f2;
+	--green: #45c46a;
+	gap: 0;
+	padding: 0 22px;
+	background:
+		linear-gradient(
+			90deg,
+			#171c24,
+			#39434f 5px,
+			#232a34 13px,
+			#0000 13px calc(100% - 13px),
+			#232a34 calc(100% - 13px),
+			#39434f calc(100% - 5px),
+			#171c24
+		), linear-gradient(#b4c0cc, #8f9dac);
+}
+.mkbrow {
+	display: flex;
+	align-items: end;
+	justify-content: space-between;
+	padding: 8px 14px 6px;
+}
+.mkbrow b {
+	font-size: 21px;
+	font-weight: 900;
+	letter-spacing: -0.04em;
+}
+.mkbrow span {
+	display: grid;
+	font-size: 16px;
+	line-height: 1.1;
+	letter-spacing: 0.01em;
+}
+.mkbrow small {
+	font-size: 7.5px;
+	letter-spacing: 0.04em;
+}
+.mkface {
+	display: grid;
+	grid-template-columns: 13fr 36fr 15fr 47fr;
+	border: 1px solid #000;
+	background: #191a20;
+	font-family: "Helvetica Neue", Arial, sans-serif;
+	color: var(--cream);
+}
+.mkface > section {
+	min-width: 0;
+	border-left: 1px solid #ece6cf77;
+}
+.mkface > section:first-child {
+	border-left: 0;
+}
+.mkface h4 {
+	margin: 0;
+	padding: 2px 6px;
+	background: var(--cream);
+	font-size: 10.5px;
+	font-weight: 900;
+	line-height: 14px;
+	letter-spacing: 0.04em;
+	text-align: center;
+	color: #17171c;
+}
+.mkface .vocoder {
+	color: var(--green);
+}
+.mkface .knob {
+	min-width: 0;
+}
+.mkface .knob :is(span, i, b) {
+	color: var(--cream);
+}
+.mkface .dial::before {
+	inset: -5px;
+	background: repeating-conic-gradient(from -136deg, #dbe7f2 0 2deg, #0000 2deg 27deg);
+	mask:
+		conic-gradient(from -138deg, #000 0 278deg, #0000 278deg),
+		radial-gradient(closest-side, #0000 calc(100% - 5px), #000 calc(100% - 4px));
+	mask-composite: intersect;
+}
+.mkface .dial::after {
+	inset: 4%;
+	background:
+		linear-gradient(#fff, #fff) 50% 0 / 2px 34% no-repeat,
+		radial-gradient(circle, #f2f2ef, #b9bab8 42%, #0000 44%),
+		#0c0c0e;
+}
+.mkleftside {
+	display: grid;
+	align-content: space-between;
+	justify-items: center;
+}
+.mkleftside h4 {
+	justify-self: stretch;
+}
+.mkleftside > .knob {
+	padding: 12px 0 8px;
+}
+.mkleftside > .knob span {
+	display: none;
+}
+.mkpair {
+	display: flex;
+	gap: 8px;
+	justify-content: center;
+	padding: 8px 4px 12px;
+}
+.mkface label,
+.mkaudio {
+	display: grid;
+	gap: 4px;
+	align-content: start;
+	justify-items: center;
+	font-size: 9px;
+	font-weight: 700;
+	white-space: nowrap;
+}
+/* keys of clear plastic with a lamp inside */
+.mkcase button.mkkey {
+	width: 42px;
+	min-height: 34px;
+	padding: 0;
+	border: 1px solid #000;
+	border-radius: 4px;
+	background: linear-gradient(135deg, #cfdcdb, #94a9aa 55%, #7e9496);
+	box-shadow:
+		inset 0 0 0 3px #ffffff38,
+		0 2px 3px #000a;
+}
+.mkcase button.mkkey:active {
+	transform: translateY(1px);
+	box-shadow: inset 0 1px 4px #0008;
+}
+.mkcase button.mkkey.lit {
+	background: radial-gradient(circle, #d6f1ff, #3fb4f5 60%, #1c86cf);
+	box-shadow:
+		inset 0 0 0 3px #ffffff30,
+		0 0 9px #3fa9f5;
+}
+.mkcase button.mkkey.lit[data-reach="1"] {
+	background: radial-gradient(circle, #dcffe0, #4fdc78 60%, #26a94f);
+	box-shadow: 0 0 9px #4fdc78;
+}
+.mkcase button.mkkey.lit[data-reach="2"] {
+	background: radial-gradient(circle, #fff0cf, #ffb13d 60%, #e08a14);
+	box-shadow: 0 0 9px #ffb13d;
+}
+.mkcase button.mkkey.blinks {
+	animation: mkkey 0.7s steps(1) infinite;
+}
+@keyframes mkkey {
+	50% {
+		background: radial-gradient(circle, #d6f1ff, #3fb4f5 60%, #1c86cf);
+		box-shadow: 0 0 9px #3fa9f5;
+	}
+}
+.mkled {
+	display: inline-block;
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: #14304a;
+}
+.mkled.lit {
+	background: #56c1ff;
+	box-shadow: 0 0 7px #56c1ff;
+}
+.mkled.green {
+	background: #12391e;
+}
+.mkled.green.lit {
+	background: #38e36a;
+	box-shadow: 0 0 7px #38e36a;
+}
+.mkled.blinks {
+	animation: mkled 0.7s steps(1) infinite;
+}
+.mkled.beat {
+	animation: mkled var(--beat, 0.5s) steps(1) infinite;
+	animation-timing-function: steps(1);
+}
+@keyframes mkled {
+	0% {
+		background: #56c1ff;
+		box-shadow: 0 0 7px #56c1ff;
+	}
+	25% {
+		background: #14304a;
+		box-shadow: none;
+	}
+}
+.mkprograms {
+	display: grid;
+	grid-template-rows: auto 1fr auto auto;
+}
+.mkselect {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 54px 112px;
+	grid-template-rows: 1fr auto;
+	gap: 6px 8px;
+	align-items: end;
+	padding: 6px 8px 10px;
+}
+.mkselect .bank {
+	grid-row: 1 / 3;
+	align-self: center;
+}
+.mkscreen {
+	align-self: start;
+	margin-top: 2px;
+	padding: 13px 15px 11px;
+	border: 1px solid #000;
+	border-radius: 2px;
+	background: #07131d;
+	box-shadow: inset 0 0 8px #000;
+}
+.mkscreen svg {
+	display: block;
+	width: 100%;
+	height: auto;
+	overflow: visible;
+}
+.mkscreen :is(path, circle) {
+	fill: #3fb4f508;
+}
+.mkscreen .lit {
+	fill: #56c1ff;
+	filter: drop-shadow(0 0 1.5px #56c1ff);
+}
+.mkscreen.blinks svg {
+	animation: mkscreen 0.7s steps(1) infinite;
+}
+@keyframes mkscreen {
+	50% {
+		opacity: 0.12;
+	}
+}
+.mkaudio {
+	align-self: center;
+	padding: 4px;
+	border: 1px solid #ece6cf99;
+}
+.mkaudio b {
+	padding-inline: 2px;
+	background: var(--cream);
+	font-size: 8px;
+	color: #17171c;
+}
+.mkaudio span {
+	display: grid;
+	justify-items: center;
+	font-size: 8.5px;
+}
+.mkaudio .lit {
+	background: #38e36a;
+	box-shadow: 0 0 7px #38e36a;
+}
+.mkaudio .over {
+	background: #ff3b30;
+	box-shadow: 0 0 7px #ff3b30;
+}
+.mkselect .mkside {
+	grid-column: 2;
+	grid-row: 2;
+}
+.mkwrite {
+	display: flex;
+	gap: 14px;
+	justify-content: center;
+}
+.mknumbers {
+	display: grid;
+	grid-template-columns: repeat(8, minmax(0, 1fr));
+	gap: 2px;
+	padding: 7px 10px 12px;
+}
+.mkcase .mknumbers button.mkkey {
+	width: 100%;
+}
+/* dials with their names on both sides */
+.mkdial {
+	position: relative;
+	display: grid;
+	align-content: center;
+	grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+	column-gap: 9px;
+}
+.mkdial > .knob {
+	--k: 58px;
+	grid-row: 1 / 7;
+	grid-column: 2;
+	align-self: center;
+}
+.mkdial.bank > .knob {
+	--k: 84px;
+	grid-row: 1 / 5;
+}
+.mkdial > .knob span {
+	display: none;
+}
+.mkdial .dial::before {
+	display: none;
+}
+.mkdial.bank .dial::after {
+	inset: 0;
+	background:
+		linear-gradient(#1b1a16, #1b1a16) 50% 0 / 2px 22% no-repeat,
+		radial-gradient(circle at 42% 38%, #d3dde7, #9aa8b7 55%, #596675 72%, #7a8897);
+}
+.mkcase .mkface button.mkplace {
+	display: grid;
+	grid-column: 1;
+	align-content: end;
+	min-height: 20px;
+	padding: 1px 2px;
+	border: 0;
+	border-bottom: 1px solid #ece6cf88;
+	border-radius: 0;
+	background: none;
+	font-size: 8.5px;
+	font-weight: 700;
+	line-height: 1.12;
+	text-align: left;
+	justify-items: start;
+	color: var(--cream);
+}
+.mkcase .mkface button.mkplace[aria-pressed="true"] {
+	border-bottom: 2px solid #56c1ff;
+	background: #56c1ff33;
+}
+.mkcase .mkface button.mkplace.vocoder span {
+	color: var(--green);
+}
+.mkcase .mkface button.mkplace.boxed span {
+	justify-self: end;
+	padding: 0 3px;
+	background: var(--cream);
+	color: #17171c;
+}
+.mkplace small {
+	font-size: 7px;
+	color: #45c46a;
+	opacity: 0.6;
+}
+.vocoder .mkplace small {
+	color: var(--cream);
+}
+.mkdial.bank .mkplace:nth-of-type(n + 5),
+.mkdial.select .mkplace:nth-of-type(n + 6) {
+	grid-column: 3;
+	text-align: right !important;
+	justify-items: end !important;
+}
+/* from the lower left up, then from the top right down */
+.mkdial.bank {
+	& .at0 {
+		grid-row: 4;
+	}
+	& .at1 {
+		grid-row: 3;
+	}
+	& .at2 {
+		grid-row: 2;
+	}
+	& .at3 {
+		grid-row: 1;
+	}
+	& .at4 {
+		grid-row: 1;
+	}
+	& .at5 {
+		grid-row: 2;
+	}
+	& .at6 {
+		grid-row: 3;
+	}
+	& .at7 {
+		grid-row: 4;
+	}
+}
+.mkdial.bank .mkplace {
+	white-space: normal !important;
+	min-height: 30px !important;
+	font-size: 9px !important;
+}
+.mkdial.select {
+	padding: 4px 6px;
+	& .at0 {
+		grid-row: 6;
+	}
+	& .at1 {
+		grid-row: 5;
+	}
+	& .at2 {
+		grid-row: 4;
+	}
+	& .at3 {
+		grid-row: 3;
+	}
+	& .at4 {
+		grid-row: 2;
+	}
+	& .at5 {
+		grid-row: 1;
+	}
+	& .at6 {
+		grid-row: 2;
+	}
+	& .at7 {
+		grid-row: 3;
+	}
+	& .at8 {
+		grid-row: 4;
+	}
+	& .at9 {
+		grid-row: 5;
+	}
+	& .at10 {
+		grid-row: 6;
+	}
+}
+.mkselects {
+	display: grid;
+	align-content: space-between;
+}
+.mktimbre {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+	justify-content: center;
+	padding: 6px 4px 2px;
+}
+.mktimbre > span {
+	display: grid;
+	justify-items: center;
+	font-weight: 700;
+}
+.mktimbre small {
+	font-size: 8px;
+}
+.mktimbre span span {
+	display: flex;
+	gap: 4px;
+	align-items: center;
+	font-size: 9px;
+}
+.mkknobs {
+	display: grid;
+	grid-template-columns: 0.8fr repeat(5, minmax(0, 1fr));
+	align-items: center;
+	padding: 10px 4px 6px;
+}
+.mkoriginal {
+	display: grid;
+	gap: 6px;
+	justify-items: center;
+	font-size: 8.5px;
+	font-weight: 700;
+	text-align: center;
+}
+.mkedit .knob {
+	--k: 40px;
+	flex-direction: column-reverse;
+}
+.mkedit .knob span {
+	order: -1;
+	margin-bottom: 5px;
+	font-size: 8.5px;
+	font-weight: 800;
+	white-space: nowrap;
+}
+.mkedit .knob b {
+	display: none;
+}
+.mkface h4.mkbar {
+	display: flex;
+	gap: 6px;
+	align-items: center;
+	text-align: left;
+}
+.mkbar b {
+	margin-right: 4px;
+	font-size: 12px;
+}
+.mktable {
+	padding-block: 2px;
+	font-family: "Arial Narrow", "Avenir Next Condensed", Arial, sans-serif;
+}
+.mkcase .mkface button.mkline {
+	display: grid;
+	grid-template-columns: 0.8fr repeat(5, minmax(0, 1fr));
+	width: 100%;
+	min-height: 13px;
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	background: none;
+	font-family: inherit;
+	font-size: 8.5px;
+	font-weight: 500;
+	line-height: 13px;
+	text-align: left;
+	color: var(--cream);
+}
+.mkline :is(b, i) {
+	display: flex;
+	gap: 3px;
+	justify-content: space-between;
+	overflow: hidden;
+	padding-inline: 4px;
+	border-left: 1px solid #ece6cf66;
+	font-style: normal;
+	font-weight: inherit;
+	white-space: nowrap;
+}
+.mkline b {
+	border-left: 0;
+}
+/* what the program in hand has is bright, what the other kind has is there but dim */
+.mkface:is(.synth, .vocoder) .mkline .vocoder {
+	color: var(--green);
+}
+.mkface.synth .mkline .vocoder,
+.mkface.vocoder .mkline .synth {
+	opacity: 0.45;
+}
+.mkcase .mkface .mkline:hover {
+	background: #ffffff14;
+}
+.mkcase .mkface .mkline[aria-pressed="true"] {
+	background: #56c1ff55;
+}
+.mkcase .mkface .mkline.shared {
+	margin-top: 1px;
+	background: var(--cream);
+	color: #17171c;
+}
+.mkcase .mkface .mkline.shared[aria-pressed="true"] {
+	background: #9fd8ff;
+}
+/* the two wheels, black and ribbed, half sunk into the case */
+.front .mkleft {
+	align-self: center;
+}
+.front .mkwheel {
+	--at: 0.5;
+	padding: 8px 9px 6px;
+	border-radius: 9px;
+	background: linear-gradient(90deg, #7a8897, #a7b4c1 30%, #8a98a7);
+}
+.front .mkwheel input {
+	appearance: none;
+	width: 26px;
+	height: 104px;
+	border-radius: 5px;
+	background: linear-gradient(#000c, #0000 28% 72%, #000c), repeating-linear-gradient(#2c2c2e 0 2px, #0d0d0e 2px 5px);
+	box-shadow: inset 0 0 0 1px #000;
+	cursor: ns-resize;
+}
+.front .mkwheel input::-webkit-slider-runnable-track {
+	background: none;
+}
+.front .mkwheel input::-webkit-slider-thumb {
+	appearance: none;
+	width: 26px;
+	height: 9px;
+	border: 0;
+	border-radius: 2px;
+	background: linear-gradient(#777, #e8e8e6 45%, #555);
+	box-shadow: none;
+}
+.mkcase.front .mkbottom {
+	margin: 0;
+	padding: 12px 6px 14px;
+	background: linear-gradient(#a7b4c1, #8f9dac);
+}
+@media (max-width: 1240px) {
+	.mkface {
+		grid-template-columns: 15fr 40fr 20fr;
+	}
+	.mkface .mkedits {
+		grid-column: 1 / -1;
+		border-left: 0;
+	}
+}
+@media (max-width: 860px) {
+	.mkface {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.mkface > section {
+		border-left: 0;
+	}
+	.mkleftside {
+		grid-template-columns: repeat(3, 1fr);
+		grid-auto-flow: column;
+		grid-template-rows: auto 1fr;
+	}
+	/* only what the program in hand has: both would not fit */
+	.mkface.synth .mkline .vocoder,
+	.mkface.vocoder .mkline .synth {
+		display: none;
+	}
+	.mkcase .mkface button.mkline {
+		min-height: 24px;
+		font-size: 9px;
+		line-height: 24px;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.mkled.beat {
+		animation: none;
+	}
+}
+.mktools {
+	grid-template-columns: minmax(0, 1fr);
+}
+@media (max-width: 600px) {
+	.mkselect {
+		grid-template-columns: 1fr 1fr 1fr;
+	}
+	.mkselect .bank {
+		grid-row: auto;
+		grid-column: 1 / -1;
+	}
+	.mkselect .mkside {
+		grid-row: auto;
+		grid-column: auto;
+	}
+	.mkselect .mkwrite {
+		grid-column: 2 / -1;
+	}
+	.mktools .mkdisplay {
+		flex: 1 1 100%;
+		flex-wrap: wrap;
+	}
+	.mktools .mkdisplay input {
+		flex: 1 1 100%;
+	}
+	.mkcase.front {
+		padding-inline: 14px;
+	}
+	.mkknobs {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 8px 0;
+	}
+	.mkkeys {
+		height: 110px;
+	}
+}

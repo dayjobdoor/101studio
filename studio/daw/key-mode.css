@@ -1,0 +1,156 @@
+/* the keyboard mode: the whole window for playing */
+#keymode {
+	width: min(1400px, 98vw);
+	max-width: none;
+	height: 95dvh;
+	max-height: none;
+	padding: 12px;
+	border-radius: 14px;
+	font-size: 13px;
+	line-height: 1.4;
+	overflow: hidden;
+}
+#keymode[open] {
+	display: grid;
+	grid-template-rows: auto auto minmax(90px, 1fr) auto clamp(150px, 30dvh, 280px);
+	gap: 10px;
+}
+#keymode:focus,
+#keymode:focus-visible {
+	outline: 0;
+}
+#kmChords {
+	grid-row: 4;
+}
+#kmKeys {
+	grid-row: 5;
+}
+#kmPlay {
+	width: 52px;
+	min-height: 40px;
+}
+#kmRec {
+	min-height: 40px;
+}
+.kmh .seg select,
+.kmt .seg select {
+	border: 0;
+	background-color: #0000;
+}
+.kmarp:not(.on),
+.kmstep:not(.on) {
+	display: none;
+}
+#kmOct {
+	min-width: 46px;
+	opacity: 1;
+}
+.kms {
+	position: relative;
+	min-height: 0;
+	overflow: hidden;
+	border-radius: 10px;
+	background: var(--well);
+}
+#kmFall {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+}
+.kmn {
+	position: absolute;
+	inset: 14px 20px auto;
+	display: flex;
+	gap: 16px;
+	align-items: baseline;
+	pointer-events: none;
+	text-shadow: 0 1px 10px var(--well);
+}
+#kmName {
+	font-size: clamp(30px, 7dvh, 64px);
+	font-weight: 700;
+	line-height: 1;
+	letter-spacing: -0.02em;
+}
+#kmNotes {
+	font-size: 15px;
+	color: var(--mute);
+}
+#kmSay {
+	position: absolute;
+	inset: auto 20px 12px;
+	margin: 0;
+	white-space: normal;
+	pointer-events: none;
+	text-shadow: 0 1px 6px var(--well);
+}
+.kmc {
+	display: grid;
+	grid-template-columns: repeat(7, minmax(0, 1fr));
+	gap: 8px;
+}
+.kmc:empty {
+	display: none;
+}
+.kmc button {
+	display: grid;
+	gap: 1px;
+	place-content: center;
+	min-height: 66px;
+	padding: 4px;
+	background: var(--key);
+	touch-action: none;
+	user-select: none;
+}
+.kmc b {
+	font-size: 20px;
+}
+.kmc small {
+	color: var(--mute);
+	font-weight: 400;
+}
+.kmc button.held {
+	color: #0d2416;
+	background: #86f0a8;
+}
+.kmc button.held small {
+	color: inherit;
+}
+#kmKeys {
+	width: 100%;
+	height: 100%;
+	min-height: 0;
+	border-radius: 8px;
+	cursor: pointer;
+	touch-action: none;
+}
+@media (max-width: 720px) {
+	#keymode {
+		width: 100vw;
+		max-width: 100vw;
+		height: 100dvh;
+		margin: 0;
+		padding: 8px;
+		border: 0;
+		border-radius: 0;
+	}
+	#keymode[open] {
+		gap: 7px;
+	}
+	.kmh #kmBpm {
+		display: none;
+	}
+	.kmh select {
+		max-width: 128px;
+	}
+	.kmc {
+		gap: 4px;
+	}
+	.kmc b {
+		font-size: 14px;
+	}
+	.kmc small {
+		font-size: 10px;
+	}
+}

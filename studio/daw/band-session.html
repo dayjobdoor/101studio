@@ -1,0 +1,68 @@
+<dialog id="band" aria-labelledby="bnT">
+	<header class="bnh">
+		<div class="bar">
+			<span class="bnic" data-ic="band"></span>
+			<div>
+				<h2 id="bnT">バンドセッション</h2>
+				<p id="bnSub" class="lb">ジャンルの演奏者と一緒に、リアルタイムでジャム演奏</p>
+			</div>
+		</div>
+		<div class="bar">
+			<button type="button" id="bnToDaw" data-ic="send" title="このバンド演奏をトラックに分けて DTM へ展開します">
+				DTMへ展開
+			</button>
+			<button type="button" id="bnX" data-ic="x" aria-label="閉じる" title="閉じる (Esc)"></button>
+		</div>
+	</header>
+	<div class="bnb">
+		<section class="bnbar">
+			<div class="seg" id="bnGenres" role="group" aria-label="バンドのジャンル"></div>
+			<div class="bar bnctrl">
+				<button type="button" id="bnPlay" class="go on" data-ic="play">セッション開始</button>
+				<label class="bnf">
+					<span class="lb">BPM</span>
+					<input id="bnBpm" type="number" min="55" max="170" step="1" value="76" aria-label="テンポ">
+				</label>
+				<label class="bnf">
+					<span class="lb">キー</span>
+					<select id="bnKey" aria-label="キー"></select>
+				</label>
+				<label class="bnf">
+					<span class="lb">調</span>
+					<select id="bnMode" aria-label="メジャースケール・マイナースケール">
+						<option value="major">メジャー</option>
+						<option value="minor">マイナー</option>
+					</select>
+				</label>
+				<label class="bnf">
+					<span class="lb">進行</span>
+					<select id="bnProg" aria-label="コード進行"></select>
+				</label>
+			</div>
+		</section>
+
+		<section class="bnchords" aria-label="コード進行">
+			<div class="bnch-head">
+				<span class="lb">コード進行（クリックで小節へジャンプ）</span>
+				<span id="bnBeat" class="bnbeat">1 | 1</span>
+			</div>
+			<div id="bnChordRow" class="bnch-row"></div>
+		</section>
+
+		<section class="bnplayers" id="bnPlayers" aria-label="演奏者ミキサー"></section>
+
+		<section class="bnjam" aria-label="自分の楽器でセッションに参加">
+			<div class="bar bnjam-h">
+				<b>あなたのパート（生演奏）</b>
+				<select id="bnMySound" aria-label="自分の楽器"></select>
+				<div class="seg">
+					<button type="button" id="bnOctDn" data-ic="minus" aria-label="1オクターブ下げる"></button>
+					<button type="button" id="bnOct" disabled>C4</button>
+					<button type="button" id="bnOctUp" data-ic="plus" aria-label="1オクターブ上げる"></button>
+				</div>
+				<span id="bnNoteNow" class="lb push">鍵盤をクリック、または A S D F G H J K で演奏</span>
+			</div>
+			<div id="bnKeys" class="bnkeys" role="group" aria-label="セッション用ミニ鍵盤"></div>
+		</section>
+	</div>
+</dialog>

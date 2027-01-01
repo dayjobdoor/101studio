@@ -1,0 +1,44 @@
+<dialog id="addD" aria-label="曲を追加">
+	<h2>曲を追加</h2>
+	<section id="addC">
+		<div class="bar">
+			<button id="addF" class="on hot" data-ic="folder">
+				<span id="addFt">フォルダを選ぶ…</span>
+			</button>
+			<span id="addFw" class="lb" role="status" hidden>Mac の画面で、曲の入ったフォルダを選んでください。</span>
+		</div>
+		<p class="lb note">
+			Mac のどこにあっても、USB ドライブでも使えます。コピーせずにその場で読み、中のフォルダの曲も入ります。
+		</p>
+		<div id="addL" class="fldrs" hidden></div>
+		<details id="addM">
+			<summary>ミュージックの中から選ぶ</summary>
+			<div id="dirs"></div>
+		</details>
+	</section>
+	<h3>ファイル</h3>
+	<button id="add" data-ic="plus">音声ファイルを選ぶ</button>
+	<p class="lb note">スタジオの中にコピーします。画面にドラッグしても追加できます。フォルダごとでもかまいません。</p>
+	<h3>プレイリスト</h3>
+	<div class="bar">
+		<input
+			id="newN"
+			type="text"
+			maxlength="40"
+			placeholder="名前（例: 今夜）"
+			aria-label="プレイリストの名前"
+			style="flex:1"
+		>
+		<button id="newL">作る</button>
+	</div>
+	<h3>rekordbox</h3>
+	<button id="addR">XML ファイルを選ぶ</button>
+	<input id="rbFile" type="file" accept=".xml" hidden>
+	<p class="lb note">
+		プレイリスト、キュー、拍の位置を引き継ぎます。ファイルは rekordbox
+		の「コレクションをxml形式でエクスポート」で作れます。
+	</p>
+	<div class="bar end">
+		<button id="addX">閉じる</button>
+	</div>
+</dialog>

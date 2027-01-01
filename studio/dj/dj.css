@@ -1,0 +1,434 @@
+/* The DJ page: places to drop songs on, the choice for the headphones, songs on their way in. */
+
+/* the one thing to press next */
+#auto.on.hot,
+#auto.on.hot:not(:disabled):hover {
+	background: var(--hot);
+	color: #1c0c02;
+}
+#auto.on.hot:not(:disabled):hover {
+	background: color-mix(in oklab, var(--hot), #fff 12%);
+}
+
+/* "HOT CUE" is the longest name of the pads. */
+.modes {
+	grid-template-columns: minmax(max-content, 1.3fr) repeat(3, minmax(0, 1fr));
+}
+.modes button,
+.pit .keyb {
+	min-height: 24px;
+}
+@media (max-width: 559px) {
+	.modes {
+		gap: 0 2px;
+	}
+	.modes button {
+		padding: 0 1px !important;
+		font-size: 9.5px;
+		letter-spacing: -0.02em;
+	}
+}
+
+/* while a song is dragged: each deck says that it takes it */
+.deck {
+	position: relative;
+}
+.sign {
+	position: absolute;
+	inset: 0;
+	z-index: 5;
+	display: none;
+	align-content: center;
+	justify-items: center;
+	gap: 2px;
+	padding: 8px;
+	text-align: center;
+	pointer-events: none;
+	border: 1.5px dashed color-mix(in oklab, var(--c) 60%, #0000);
+	border-radius: 12px;
+	background: color-mix(in oklab, var(--c) 9%, color-mix(in oklab, var(--panel) 95%, #0000));
+}
+.sign b {
+	font-size: 15px;
+	font-weight: 600;
+	color: color-mix(in oklab, var(--c) 82%, #fff);
+}
+.sign small {
+	font-size: 12px;
+	color: var(--ink);
+}
+.sign small:empty {
+	display: none;
+}
+.sign.dropon {
+	border-style: solid;
+	border-color: var(--c);
+	background: color-mix(in oklab, var(--c) 26%, color-mix(in oklab, var(--panel) 95%, #0000));
+}
+[data-drag] .deck > .sign {
+	display: grid;
+}
+[data-drag] .chip[data-put] {
+	outline: 1.5px dashed color-mix(in oklab, var(--go) 60%, #0000);
+	outline-offset: -1.5px;
+}
+.chip.dropon {
+	background: color-mix(in oklab, var(--go) 30%, var(--key2));
+	outline: 1.5px solid var(--go) !important;
+}
+.libr.dropon {
+	border-color: var(--go);
+}
+#list tr.dropa td {
+	box-shadow: inset 0 2px var(--go);
+}
+#list tr.dropb td {
+	box-shadow: inset 0 -2px var(--go);
+}
+.ghost {
+	position: fixed;
+	z-index: -1;
+	top: 0;
+	left: 0;
+	display: flex;
+	gap: 8px;
+	align-items: center;
+	max-width: 260px;
+	padding: 7px 12px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	font-weight: 600;
+	border-radius: 8px;
+	background: var(--key3);
+	color: var(--ink);
+}
+.ghost small {
+	font-weight: 400;
+	color: var(--mute);
+}
+
+/* songs on their way in */
+.coming {
+	display: flex;
+	gap: 12px;
+	align-items: center;
+	margin-top: 8px;
+	padding: 5px 6px 5px 12px;
+	border-radius: 9px;
+	background: var(--key2);
+	font-size: 12px;
+}
+.coming span {
+	flex: 1;
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.coming button {
+	min-height: 28px;
+}
+progress {
+	appearance: none;
+	-webkit-appearance: none;
+	width: 160px;
+	height: 5px;
+	border: 0;
+	border-radius: 3px;
+	overflow: hidden;
+	background: var(--well);
+}
+progress::-webkit-progress-bar {
+	background: var(--well);
+}
+progress::-webkit-progress-value {
+	border-radius: 3px;
+	background: var(--go);
+	transition: width 0.2s;
+}
+progress::-moz-progress-bar {
+	background: var(--go);
+}
+tbody tr.away td:not(.acts) {
+	color: var(--mute);
+	opacity: 0.7;
+}
+#listTop td,
+#listTop tr,
+#listEnd tr {
+	background: none;
+}
+
+/* the library's bar */
+.libr .mnb {
+	width: 36px;
+	padding: 0 !important;
+}
+.libr .mnb::after {
+	display: none;
+}
+.libr .mnp {
+	z-index: 21;
+}
+.libr .bar .mnp > button {
+	height: auto;
+	min-height: 36px;
+	padding: 0 12px;
+}
+
+/* the choice for the headphones */
+.phones {
+	position: fixed;
+	inset: auto;
+	width: min(330px, calc(100vw - 16px));
+	margin: 0;
+	padding: 10px;
+	color: var(--ink);
+	background: var(--panel);
+	border: 1px solid var(--line);
+	border-radius: 12px;
+	box-shadow: 0 14px 40px #000b;
+}
+.phones:popover-open {
+	display: grid;
+	gap: 6px;
+}
+.pht {
+	padding: 2px 4px 4px;
+}
+.phc {
+	display: grid;
+	gap: 1px;
+	justify-items: start;
+	padding: 8px 12px;
+	text-align: left;
+	white-space: normal;
+}
+.phc small {
+	font-size: 11.5px;
+	font-weight: 400;
+	line-height: 1.5;
+	color: var(--mute);
+}
+.phc:disabled {
+	opacity: 0.55;
+}
+.phm {
+	background: none;
+	color: var(--mute);
+	font-weight: 400;
+}
+
+/* the window for adding songs */
+#addD {
+	width: min(560px, 94vw);
+}
+#addD h2 {
+	margin-bottom: 12px;
+}
+#addD .note {
+	margin: 8px 0 0;
+	white-space: normal;
+}
+#addD .end {
+	justify-content: flex-end;
+	margin-top: 18px;
+}
+#addF {
+	min-height: 40px;
+	padding: 0 16px;
+}
+#addFw {
+	white-space: normal;
+}
+.fldrs {
+	display: grid;
+	max-height: 30vh;
+	margin-top: 12px;
+	overflow: auto;
+	border-top: 1px solid var(--edge);
+}
+.fldr {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr) auto auto;
+	gap: 10px;
+	align-items: center;
+	min-height: 46px;
+	padding: 5px 0;
+	line-height: 1.4;
+	border-bottom: 1px solid var(--edge);
+}
+.fldr > svg {
+	color: var(--mute);
+}
+.fldr > span {
+	display: grid;
+	min-width: 0;
+}
+.fldr b,
+.fldr span small {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.fldr small {
+	font-size: 11.5px;
+	color: var(--mute);
+}
+.fldr small.warn {
+	color: var(--cue);
+}
+.fldr button {
+	min-height: 30px;
+}
+#addM {
+	margin-top: 12px;
+}
+#addM summary {
+	padding: 4px 0;
+	font-size: 12.5px;
+	color: var(--mute);
+	cursor: pointer;
+}
+
+/* what comes over from rekordbox */
+#rbD {
+	width: min(560px, 94vw);
+}
+#rbD .note {
+	margin: 8px 0 0;
+	white-space: normal;
+}
+#rbS {
+	font-size: 13px;
+	color: var(--ink);
+}
+#rbM {
+	margin-top: 10px;
+}
+#rbMt {
+	flex: 1 1 260px;
+	white-space: normal;
+	overflow-wrap: anywhere;
+}
+#rbD .end {
+	justify-content: flex-end;
+	margin-top: 18px;
+}
+.rbl {
+	display: grid;
+	max-height: 32vh;
+	overflow: auto;
+	border-block: 1px solid var(--edge);
+}
+.rbr {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr) auto;
+	gap: 10px;
+	align-items: center;
+	min-height: 34px;
+	padding: 0 4px;
+	cursor: pointer;
+}
+.rbr:has(:disabled) {
+	color: var(--mute);
+	cursor: default;
+}
+.rbr span {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.rbr small {
+	color: var(--mute);
+}
+.rbl input,
+#rbC .ck input {
+	accent-color: var(--go);
+}
+/* DJ Sampler SFX & MC Jingle Rack */
+.djrack {
+	display: grid;
+	gap: 8px;
+	padding: 10px 12px;
+	background: linear-gradient(180deg, color-mix(in oklab, var(--panel) 94%, var(--hot) 6%), var(--panel));
+	border-color: color-mix(in oklab, var(--hot) 28%, var(--edge));
+}
+.djrack-h {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	align-items: center;
+}
+.djrack-g {
+	display: grid;
+	grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+	gap: 10px;
+}
+@media (max-width: 860px) {
+	.djrack-g {
+		grid-template-columns: 1fr;
+	}
+}
+.djsfx-g {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 6px;
+}
+.djjin-g {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 6px;
+}
+@media (max-width: 560px) {
+	.djsfx-g,
+	.djjin-g {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+.djsfx {
+	min-height: 40px;
+	padding: 4px 8px;
+	font-size: 11.5px;
+	font-weight: 600;
+	border: 1px solid color-mix(in oklab, var(--c) 38%, var(--edge));
+	background: linear-gradient(180deg, color-mix(in oklab, var(--c) 14%, var(--key)), var(--key2));
+	color: color-mix(in oklab, var(--c) 76%, var(--ink));
+	box-shadow: inset 0 1px 0 #ffffff12;
+}
+.djsfx:hover,
+.djsfx.lit {
+	background: color-mix(in oklab, var(--c) 34%, var(--key));
+	border-color: var(--c);
+	color: #fff;
+}
+.djjin {
+	min-height: 40px;
+	padding: 4px 9px;
+	font-size: 11.5px;
+	border: 1px solid var(--edge);
+	background: var(--key2);
+	justify-content: flex-start;
+	overflow: hidden;
+}
+.djjin span {
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.djjin svg {
+	color: var(--hot);
+	width: 14px;
+	height: 14px;
+}
+.djjin:hover,
+.djjin.lit {
+	border-color: var(--hot);
+	background: color-mix(in oklab, var(--hot) 20%, var(--key2));
+}
+
+@media (prefers-reduced-motion: reduce) {
+	progress::-webkit-progress-value {
+		transition: none;
+	}
+}

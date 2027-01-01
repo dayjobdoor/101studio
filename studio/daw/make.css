@@ -1,0 +1,231 @@
+/* the instruments, the recording of notes and the song made from words */
+#dRec {
+	color: var(--rec);
+}
+#dRec.on,
+#dRec.on:not(:disabled):hover {
+	color: #fff;
+	background: var(--rec);
+}
+#dTap {
+	min-height: 30px;
+	min-width: 48px;
+	padding: 0 6px;
+	font-size: 11px;
+	font-weight: 500;
+	color: var(--mute);
+	background: var(--key2);
+}
+#keys {
+	height: 190px;
+	margin-top: 8px;
+	border-radius: 6px;
+	touch-action: none;
+	cursor: pointer;
+}
+#kOct {
+	min-width: 44px;
+	opacity: 1;
+}
+#kVel .knob {
+	min-width: 88px;
+}
+#kVel .knob span b {
+	display: inline;
+	margin-left: 5px;
+}
+#kCount {
+	min-width: 48px;
+	color: var(--rec);
+	font-size: 14px;
+}
+#kCount.wait {
+	font-size: 26px;
+	line-height: 30px;
+}
+#rPart.whole {
+	display: none;
+}
+#rWhere {
+	min-width: 46px;
+	opacity: 1;
+}
+#kClick {
+	justify-content: flex-start;
+}
+@media (min-height: 560px) {
+	#keys {
+		height: clamp(150px, 25vh, 230px);
+	}
+}
+@media (max-width: 430px) {
+	.bpmf .lb {
+		display: none;
+	}
+	.bpmf input {
+		width: 34px;
+	}
+}
+/* While playing keys on a small screen the timeline and the keyboard matter, not the clip's edits. */
+#v-daw.playing-keys #dClip {
+	display: none;
+}
+@media (max-width: 559px) {
+	#v-daw.playing-keys #dTools {
+		display: none;
+	}
+}
+/* a song from words */
+.wishh {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-bottom: 6px;
+}
+#fine .wishh h3 {
+	margin: 0;
+}
+.wish {
+	display: block;
+	width: 100%;
+	min-height: 58px;
+	padding: 9px 11px;
+	resize: vertical;
+	background: var(--well);
+	color: var(--ink);
+	border: 1px solid var(--line);
+	border-radius: var(--r);
+	font: inherit;
+	font-size: 14px;
+	line-height: 1.5;
+}
+.wish::placeholder {
+	color: var(--mute);
+	opacity: 1;
+}
+.echo {
+	margin: 7px 2px 0;
+	font-size: 12px;
+	color: var(--mute);
+	overflow-wrap: anywhere;
+}
+.echo b {
+	font-weight: 600;
+	color: var(--go);
+}
+.pchips {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 6px;
+}
+.pchip {
+	position: relative;
+	display: grid;
+	min-width: 0;
+	padding: 5px 0 0;
+	border-radius: var(--r);
+	background: var(--key2);
+}
+.pchip .lb {
+	padding: 0 10px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.pchip select,
+.pchip button {
+	width: 100%;
+	min-height: 30px;
+	padding: 0 22px 2px 10px;
+	justify-content: flex-start;
+	background-color: #0000;
+	color: var(--mute);
+	font-size: 12.5px;
+	text-overflow: ellipsis;
+}
+.pchip.set select,
+.pchip.set button {
+	color: var(--ink);
+	font-weight: 600;
+}
+.pmore {
+	justify-content: flex-start;
+	padding: 0 10px;
+	min-height: 50px;
+	background: none;
+	border: 1px dashed var(--line);
+	color: var(--mute);
+	font-size: 12px;
+}
+/* Set by a word of the wish. */
+.pchip.said {
+	box-shadow: inset 2px 0 var(--go);
+}
+.takes {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 6px;
+}
+.take {
+	min-height: 58px;
+	padding: 6px 8px;
+	justify-content: flex-start;
+	gap: 7px;
+	--c: var(--go);
+	text-align: left;
+}
+.take span {
+	display: grid;
+	min-width: 0;
+	font-size: 12px;
+	line-height: 1.35;
+}
+.take small {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	color: var(--mute);
+	font-size: 11px;
+}
+.cchange {
+	display: grid;
+	gap: 8px;
+	padding-top: 12px;
+	border-top: 1px solid var(--edge);
+}
+#fine .cchange h3 {
+	margin: 0;
+}
+.cchange select {
+	flex: 1 1 120px;
+	min-width: 0;
+}
+@media (max-width: 430px) {
+	.pchips {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+	.takes {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.take {
+		min-height: 46px;
+	}
+}
+/* playing the pads by hand */
+.perf {
+	gap: 8px 10px;
+}
+.perf > .seg {
+	flex: 1 1 auto;
+}
+.perf > .seg button {
+	flex: 1;
+	min-width: 0;
+	padding: 0 7px;
+	font-size: 12px;
+}
+.perf > .bar {
+	flex-wrap: nowrap;
+}
+.pad.held {
+	outline: 2px solid var(--hot);
+	outline-offset: 1px;
+}

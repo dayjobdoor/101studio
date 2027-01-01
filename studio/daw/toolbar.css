@@ -1,0 +1,96 @@
+/* The DAW's upper bar: one row from the song's name to what is added, and the name gives way first. */
+.tl {
+	--h: 42px;
+}
+@media (min-width: 760px) {
+	.tl {
+		flex-wrap: nowrap;
+	}
+}
+#dName {
+	flex: 0 1 auto;
+	display: block;
+	min-width: 64px;
+	max-width: 230px;
+	min-height: var(--h);
+	margin-left: -10px;
+	padding: 0 10px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	text-align: left;
+	background: none;
+	font-size: 15px;
+	font-weight: 650;
+	cursor: text;
+}
+#dName.none {
+	color: var(--mute);
+	font-weight: 500;
+}
+@media (hover: hover) {
+	#dName:hover {
+		background: var(--key2);
+	}
+}
+.typein.name {
+	font: inherit;
+	font-size: 15px;
+	font-weight: 600;
+	height: 36px !important;
+	margin-top: -4px;
+	outline: 0;
+	padding: 0 10px !important;
+	text-align: left;
+}
+#dMic {
+	color: var(--rec);
+}
+#dMic.on,
+#dMic.on:not(:disabled):hover {
+	color: #fff;
+	background: var(--rec);
+}
+.tl .mnb {
+	min-height: var(--h);
+}
+#dAdd select {
+	width: 100%;
+	min-height: 36px;
+}
+.narrow {
+	display: none;
+}
+@media (max-width: 1079px) {
+	.dmk > :not(#dMic) {
+		display: none;
+	}
+	#dAdd .narrow {
+		display: inline-flex;
+	}
+}
+@media (max-width: 860px) {
+	.tl .bpmf .lb {
+		display: none;
+	}
+	.tl #dTap {
+		min-width: 40px;
+	}
+	.tl .seg > button:not(.tb) {
+		padding: 0 6px;
+	}
+	/* Its plus says it. */
+	#dAdd > .mnb {
+		font-size: 0;
+	}
+	/* So that what is exported stands in the same row in English too. */
+	#dTools :is([data-e="in"], [data-e="out"]) {
+		font-size: 0;
+	}
+}
+@media (max-width: 759px) {
+	#dName {
+		flex: 1 0 100%;
+		max-width: none;
+		min-height: 34px;
+	}
+}

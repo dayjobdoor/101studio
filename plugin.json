@@ -1,0 +1,7 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "hotmilk.dj",
+	"version": "0.1.0",
+	"title": "101 Studio",
+	"description": "A music studio in one screen: DJ, compose, sample, sing and write lyrics, run a radio show with an MC, and make music videos. Pi can work it with you, and the music goes on while you do something else."
+}

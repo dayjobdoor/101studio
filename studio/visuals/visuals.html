@@ -1,0 +1,74 @@
+<div id="viz" hidden>
+	<canvas id="vizC" aria-label="音に合わせた映像"></canvas>
+	<div id="vizWait">
+		<span>映像を準備しています…</span>
+	</div>
+	<div class="vtop">
+		<div class="vnow">
+			<b id="vizN"></b><span id="vizD"></span>
+		</div>
+		<div class="vbtns">
+			<button id="vizA" data-ic="loop" title="決まった小節ごとに場面を変える ( / )">
+				<span>自動</span>
+			</button>
+			<button id="vizL" data-ic="sliders" title="色、動き、画質、保存した見た目" aria-controls="vizK">
+				<span>見た目</span>
+			</button>
+			<button id="vizM" data-ic="film" title="ミュージックビデオを作る">
+				<span>動画</span>
+			</button>
+			<button id="vizU" data-ic="full" aria-label="全画面" title="全画面 (F)"></button>
+			<button id="vizX" data-ic="x" aria-label="映像を閉じる" title="閉じる (Esc)"></button>
+		</div>
+	</div>
+	<section id="vizK" aria-label="映像の見た目" hidden>
+		<div class="vsec">
+			<div class="vh">
+				<h3>保存した見た目</h3>
+				<button id="vizSave" data-ic="plus" title="いまの場面、色、動きに名前を付けて残す">
+					いまの見た目を保存
+				</button>
+			</div>
+			<div id="vizLooks" class="vlooks"></div>
+		</div>
+		<div class="vsec">
+			<h3>動きと光</h3>
+			<div id="vizMac" class="vmac"></div>
+		</div>
+		<div class="vsec">
+			<h3>配色</h3>
+			<div id="vizP" class="vpals" role="radiogroup" aria-label="配色"></div>
+		</div>
+		<div class="vsec">
+			<h3>自動</h3>
+			<div id="vizEvery" class="seg full" role="radiogroup" aria-label="場面を変える間隔"></div>
+			<label class="vchk">
+				<input id="vizParts" type="checkbox">
+				<span>曲の展開が変わったところでも変える</span>
+			</label>
+			<p class="vnote">使う場面は、下の一覧の丸い印で選びます。</p>
+		</div>
+		<div class="vsec">
+			<h3>画質</h3>
+			<div id="vizQ" class="seg full" role="radiogroup" aria-label="画質"></div>
+			<p id="vizQn" class="vnote"></p>
+		</div>
+		<div class="vsec">
+			<label class="vrow">
+				<h3>文字</h3>
+				<select id="vizW" aria-label="映像の文字">
+					<option value="title">曲名（始めだけ）</option>
+					<option value="always">曲名（ずっと）</option>
+					<option value="lyric">歌詞</option>
+					<option value="off">文字なし</option>
+				</select>
+			</label>
+		</div>
+		<button id="vizF">数値で細かく調整</button>
+	</section>
+	<div class="vdock">
+		<button id="vizB4" data-ic="prev" aria-label="前の場面" title="前の場面 ( , )"></button>
+		<div id="vizS" class="vscenes" role="group" aria-label="場面"></div>
+		<button id="vizAf" data-ic="next" aria-label="次の場面" title="次の場面 ( . )"></button>
+	</div>
+</div>

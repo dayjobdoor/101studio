@@ -1,0 +1,81 @@
+<section class="panel" id="vs-harp" hidden>
+	<div class="hpl" id="hpList">
+		<div class="seg full" id="hpTabs">
+			<button data-hl="tune">曲</button>
+			<button data-hl="drill">練習</button>
+			<button data-hl="mine">自分の楽譜</button>
+		</div>
+		<div id="hpRows" class="scr"></div>
+		<button id="hpAdd" data-ic="plus">楽譜を取り込む</button>
+	</div>
+	<div class="hpv">
+		<div class="hph">
+			<button id="hpPick" data-ic="queue" aria-label="曲と練習をえらぶ" title="曲と練習をえらぶ"></button>
+			<div class="hpn">
+				<b id="hpTitle"></b>
+				<small id="hpSub"></small>
+			</div>
+			<div class="hpi">
+				<select id="hpKind" aria-label="ハーモニカの種類">
+					<option value="richter">10穴（ブルースハープ）</option>
+					<option value="chromatic">クロマチック 12穴</option>
+					<option value="tremolo">複音 21穴</option>
+				</select>
+				<select id="hpKey" aria-label="ハーモニカのキー"></select>
+			</div>
+			<button id="hpSet" data-ic="sliders" title="移調、合うハーモニカ、タブの書き方、保存">
+				<span>楽譜の設定</span>
+			</button>
+		</div>
+		<div id="hpSheet" class="scr" role="group" aria-label="楽譜。音符を押すと鳴り、そこから始まります"></div>
+		<div id="hpSay" role="status"></div>
+		<div class="hpt">
+			<button id="hpGo" class="go"></button>
+			<div class="seg" id="hpModes" role="group" aria-label="練習のしかた">
+				<button data-hm="listen" title="お手本を聴きます">聴く</button>
+				<button data-hm="wait" title="正しい音が出るまで、次へ進みません">待つ</button>
+				<button data-hm="time" title="クリックに合わせて吹き、最後に採点します">テンポで</button>
+			</div>
+			<label class="hps" title="曲のもとの速さが 100% です">
+				<span class="lb">速さ</span>
+				<input id="hpTempo" type="range" min="50" max="120" step="5" aria-label="速さ">
+				<b id="hpTempoV"></b>
+			</label>
+			<button id="hpClick" data-ic="metro" aria-label="クリック" title="拍の音を鳴らす"></button>
+			<button
+				id="hpLoop"
+				data-ic="loop"
+				aria-label="くり返す"
+				title="えらんだ小節をくり返す。楽譜の上をなぞると、小節をえらべます"
+			></button>
+			<span id="hpRange" hidden>
+				<input id="hpFrom" type="text" inputmode="numeric" maxlength="3" aria-label="最初の小節">
+				<span class="lb">〜</span>
+				<input id="hpTo" type="text" inputmode="numeric" maxlength="3" aria-label="最後の小節">
+				<span class="lb">小節</span>
+			</span>
+			<button
+				id="hpMic"
+				data-ic="mic"
+				aria-label="マイクで聴き取る"
+				title="吹いた音がどの穴かを、いつでも光らせる"
+			></button>
+		</div>
+		<div class="hpq" id="hpQ">
+			<div class="hpg" id="hpGauge">
+				<span id="hpHint" class="lb">吹くと、ここに音の高さが出ます</span>
+				<b id="hpNow"></b>
+				<div class="hpc" aria-hidden="true">
+					<i></i><u></u>
+				</div>
+				<span id="hpCents" class="lb"></span>
+			</div>
+			<div
+				id="hpBoard"
+				class="scr"
+				role="group"
+				aria-label="ハーモニカ。穴を押すと鳴り、上下に引くとベンドします"
+			></div>
+		</div>
+	</div>
+</section>

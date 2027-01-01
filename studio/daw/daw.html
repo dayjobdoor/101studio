@@ -1,0 +1,225 @@
+<div class="view" id="v-daw" hidden>
+	<div class="bar tl">
+		<button id="dName" title="押すと、曲の名前を変えられます。書き出すファイルの名前にもなります"></button>
+		<div class="seg">
+			<button id="dRew" data-ic="rew" aria-label="先頭へ" title="先頭へ"></button>
+			<button id="dPlay" class="go" aria-label="再生" title="再生 / 停止 (Space)"></button>
+			<button id="dRec" class="rec" data-ic="rec" aria-label="演奏を録る" title="鍵盤の演奏を録る (R)"></button>
+			<button id="dLoop" class="am" data-ic="loop" aria-label="ループ" title="ループ"></button>
+		</div>
+		<div class="count">
+			<b id="dCount"> 1|1|00</b><i id="dTime">0:00</i>
+		</div>
+		<label class="bpmf">
+			<span class="lb">BPM</span>
+			<input id="dBpm" type="text" inputmode="decimal" aria-label="プロジェクトのBPM">
+			<button id="dTap" title="拍に合わせて4回以上たたくと、その速さになります">タップ</button>
+		</label>
+		<div class="seg">
+			<button data-v="edit">編集</button>
+			<button data-v="mix">ミックス</button>
+			<button data-v="dub">DUB</button>
+		</div>
+		<div class="seg push dmk">
+			<button
+				class="tb rec"
+				id="dMic"
+				data-ic="mic"
+				title="再生しながら声を録る。ヘッドホンをつけると、伴奏が声に混ざりません"
+			>
+				<span>声</span>
+			</button>
+			<button class="tb" id="dMake" data-ic="wand" title="ジャンルを選ぶと1曲できます">作曲</button>
+			<button class="tb" id="dBand" data-ic="band" title="数ジャンルの演奏者とリアルタイムでジャム演奏">
+				セッション
+			</button>
+			<button id="dKeys" class="tb" data-ic="keys" title="鍵盤を出して、弾いたり録ったりする">鍵盤</button>
+			<button
+				id="dKeyMode"
+				aria-label="キーボードモード"
+				class="tb"
+				data-ic="full"
+				title="全画面の鍵盤で弾く: ピアノ、スケール、コード、アルペジオ、1音ずつの入力"
+			>
+				演奏
+			</button>
+		</div>
+		<div class="mnu" data-menu id="dAdd">
+			<button class="mnb" data-ic="plus" title="曲、コード、メロディ、ファイル、トラックを加える">追加</button>
+			<div class="mnp">
+				<button class="narrow" data-ic="wand" data-press="dMake">作曲</button>
+				<button class="narrow" data-ic="band" data-press="dBand">バンドセッション</button>
+				<button class="narrow" data-ic="keys" data-press="dKeys">鍵盤</button>
+				<button class="narrow" data-ic="full" data-press="dKeyMode">キーボードモード</button>
+				<select id="dSong" aria-label="曲をトラックに展開" title="一覧の曲をトラックに置く"></select>
+				<button id="dChord" data-ic="chord" title="コード進行とベースを作る">コード</button>
+				<button id="dNotes" data-ic="note" title="空のメロディを置いて、ピアノロールで書く">メロディ</button>
+				<button id="dFile" data-ic="wave" title="音のファイルを選んで置く">音声ファイル</button>
+				<button id="dMidI" data-ic="folder" title="MIDI ファイルを読み込む">MIDI ファイル</button>
+				<hr>
+				<button id="dTrk" data-ic="plus">空のトラック</button>
+				<button id="dMark" data-ic="flag" title="イントロやサビなどの目印を、再生位置の小節に付ける">目印</button>
+			</div>
+		</div>
+		<input id="dFileIn" type="file" accept="audio/*" hidden>
+		<input id="dMidF" type="file" accept=".mid,.midi,audio/midi" hidden>
+	</div>
+	<div id="dEdit" class="edit">
+		<canvas id="mini" aria-label="曲全体。ドラッグで表示位置を移動"></canvas>
+		<div class="cols">
+			<div id="dHeads"></div>
+			<canvas id="lanes" aria-label="編集タイムライン。クリップの中央で移動、端で長さを変える"></canvas>
+			<div id="dBlank" hidden></div>
+		</div>
+	</div>
+	<div id="dMix" class="strips" hidden></div>
+	<div id="dDub" class="dub" hidden></div>
+	<div id="dTake"></div>
+	<div class="bar" id="dClip" hidden>
+		<b id="cName"></b>
+		<div id="cKnobs" class="bar hot"></div>
+		<button id="cMore" title="位置、長さ、音の高さ、フェードを数値で決める">細かく</button>
+		<label class="bar" id="cFitL">
+			<span class="lb">テンポ</span>
+			<select id="cFit" aria-label="テンポの合わせ方">
+				<option value="">もとの速さ</option>
+				<option value="warp">曲の拍をグリッドにそろえる</option>
+				<option value="1">1拍のループ</option>
+				<option value="2">2拍のループ</option>
+				<option value="4">1小節のループ</option>
+				<option value="8">2小節のループ</option>
+				<option value="16">4小節のループ</option>
+				<option value="32">8小節のループ</option>
+			</select>
+		</label>
+	</div>
+	<div class="bar" id="dTools">
+		<div class="seg">
+			<button class="tb" data-e="split" data-ic="cut" title="再生位置で分割 (B)">分割</button>
+			<button class="tb" data-e="dup" data-ic="dup" title="複製 (D)">複製</button>
+			<button class="tb" data-e="del" data-ic="del" title="削除 (Delete)">削除</button>
+			<button class="tb" data-e="undo" data-ic="undo" title="元に戻す (⌘Z)">戻す</button>
+			<button class="tb" data-e="redo" data-ic="redo" title="やり直す (⌘⇧Z)">やり直す</button>
+		</div>
+		<select id="dGrid" aria-label="グリッド" style="min-height:42px">
+			<option value="4">1小節</option>
+			<option value="1" selected>1拍</option>
+			<option value=".25">16分</option>
+			<option value="0">自由</option>
+		</select>
+		<select
+			id="dAuto"
+			aria-label="オートメーション"
+			title="音量などの変化を線で描く"
+			style="min-height:42px"
+		></select>
+		<div class="seg">
+			<button class="tb" data-e="out" data-ic="minus" aria-label="縮小">縮小</button>
+			<button class="tb" data-e="in" data-ic="plus" aria-label="拡大">拡大</button>
+			<button class="tb" id="dMet" data-ic="metro" title="メトロノーム">クリック</button>
+			<button class="tb" data-e="fit" data-ic="fit" title="曲全体を表示">全体</button>
+		</div>
+		<div class="mnu up push" data-menu>
+			<button class="mnb on hot" data-ic="send" style="min-height:42px">書き出す</button>
+			<div class="mnp">
+				<button id="dOut" data-ic="send">音声ファイル（MP3、FLAC など）</button>
+				<button id="dWav" data-only="kept" data-ic="down">WAV をダウンロード</button>
+				<button id="dFilm" data-ic="film">ミュージックビデオ</button>
+				<button id="dMidO" data-ic="note">MIDI ファイル</button>
+				<hr>
+				<div class="bar" style="flex-wrap:nowrap">
+					<span class="lb">デッキへ</span>
+					<button id="dDeckA" style="color:var(--a)" aria-label="ミックスをデッキAへ">A</button>
+					<button id="dDeckB" style="color:var(--b)" aria-label="ミックスをデッキBへ">B</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<section class="panel" id="rollBox" hidden>
+		<div class="bar">
+			<div class="seg">
+				<button id="rKeys">鍵盤</button>
+				<button id="rRoll">ピアノロール</button>
+			</div>
+			<button id="rKeyMode" title="全画面の鍵盤で弾く: ピアノ、スケール、コード、アルペジオ、1音ずつの入力">
+				全画面
+			</button>
+			<select id="rSound" aria-label="音色">
+				<optgroup label="楽器" data-more></optgroup>
+				<optgroup label="基本の音">
+					<option value="lead">リード</option>
+					<option value="pluck">プラック</option>
+					<option value="bass">ベース</option>
+					<option value="pad">パッド</option>
+					<option value="organ">オルガン</option>
+					<option value="skank">スカンク</option>
+					<option value="sub">サブベース</option>
+					<option value="brass">ブラス</option>
+				</optgroup>
+				<optgroup label="シンセサイザー" data-mk></optgroup>
+				<optgroup label="電子キーボード" data-mt40></optgroup>
+			</select>
+			<button id="rTone" title="立ち上がり、余韻、明るさ、ビブラート">音色を調整</button>
+			<button id="rSing" data-face="roll" title="作詞帳の歌詞を、このメロディで歌わせる">仮歌</button>
+			<button id="rFeel" data-face="roll" title="タイミングをそろえる、跳ねさせる、ゆらす">そろえる</button>
+			<select id="rGrid" data-face="roll" aria-label="音符の細かさ">
+				<option value="2">8分</option>
+				<option value="1" selected>16分</option>
+				<option value=".5">32分</option>
+				<option value="1.3333333333333333">8分3連</option>
+				<option value="0.6666666666666666">16分3連</option>
+				<option value=".05">自由</option>
+			</select>
+			<select id="rKey" aria-label="スケールを表示" title="スケールの音を明るくする"></select>
+			<select id="rBars" data-face="roll" aria-label="長さ"></select>
+			<div id="rPart" class="seg" data-face="roll">
+				<button id="rPrev" data-ic="prev" aria-label="前の4小節"></button>
+				<button id="rWhere" disabled></button>
+				<button id="rNext" data-ic="next" aria-label="次の4小節"></button>
+			</div>
+			<div class="seg push" data-face="roll">
+				<button id="rDn" data-ic="minus" aria-label="1オクターブ下を表示"></button>
+				<button id="rOct" disabled style="opacity:1;min-width:88px"></button>
+				<button id="rUp" data-ic="plus" aria-label="1オクターブ上を表示"></button>
+			</div>
+			<div class="seg" data-face="keys">
+				<button id="kDown" data-ic="minus" aria-label="1オクターブ下げる" title="1オクターブ下げる (Z)"></button>
+				<button id="kOct" disabled></button>
+				<button id="kUp" data-ic="plus" aria-label="1オクターブ上げる" title="1オクターブ上げる (X)"></button>
+			</div>
+			<div id="kVel" data-face="keys" title="PC のキーで弾く強さ。C で弱く、V で強く"></div>
+			<button id="kType" data-face="keys" title="A S D F… の並びで弾く">PCキーで弾く</button>
+			<b id="kCount" data-face="keys" role="status"></b>
+			<div class="mnu up push" data-menu data-face="keys">
+				<button class="mnb">録り方</button>
+				<div class="mnp">
+					<label class="fv">
+						<span class="lb">録る前に数える</span>
+						<select id="kBars">
+							<option value="0">数えない</option>
+							<option value="1" selected>1小節</option>
+							<option value="2">2小節</option>
+						</select>
+					</label>
+					<label class="fv">
+						<span class="lb">録ったらそろえる</span>
+						<select id="kGrid">
+							<option value="0" selected>そろえない</option>
+							<option value="2">8分</option>
+							<option value="1">16分</option>
+							<option value="1.3333333333333333">8分3連</option>
+						</select>
+					</label>
+					<button id="kClick" data-ic="metro">録音中にクリックを鳴らす</button>
+				</div>
+			</div>
+		</div>
+		<canvas
+			id="roll"
+			data-face="roll"
+			aria-label="ピアノロール。クリックで音を置き、もう一度で消す。下の帯は音の強さ"
+		></canvas>
+		<canvas id="keys" data-face="keys" aria-label="鍵盤。押すと鳴り、手前を押すほど強く鳴る"></canvas>
+	</section>
+</div>

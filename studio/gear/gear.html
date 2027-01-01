@@ -1,0 +1,37 @@
+<div class="view" id="v-gear" hidden>
+	<div class="bar gtop">
+		<div class="seg">
+			<button data-gv="mix">ミキサー</button>
+			<button data-gv="matrix">マトリックス</button>
+			<button data-gv="rme" title="オーディオインターフェースの端子とミキサー">インターフェース</button>
+			<button data-gv="devices">機器</button>
+			<button data-gv="mt40" title="伴奏つきの電子キーボードを弾く、実機をつなぐ">電子キーボード</button>
+			<button data-gv="mk" title="シンセサイザーを弾く、音を作る、実機とつなぐ">シンセサイザー</button>
+			<button data-gv="speaker" title="ユニット、箱、ネットワークからスピーカーを設計する">スピーカー設計</button>
+		</div>
+		<div class="bar push" id="gvRoom">
+			<span class="lb">スナップショット</span>
+			<div class="seg" id="gvSnaps"></div>
+			<button id="gvKeep" title="今のミックスを、選んだ番号に残す">残す</button>
+			<button id="gvDim" class="am" title="スピーカーを 20 dB 下げる">DIM</button>
+			<button id="gvMono" class="am" title="スピーカーをモノラルにして確かめる">MONO</button>
+			<button id="gvTalk" class="rec" data-ic="mic" title="押している間、マイクの声をヘッドホンとほかの出口へ送る">
+				トークバック
+			</button>
+		</div>
+	</div>
+	<div id="gvMix" class="tmx"></div>
+	<div id="gvMatrix" class="panel gmatrix" hidden></div>
+	<div id="gvRme" class="tmx" hidden></div>
+	<div id="gvDevices" class="gdevices" hidden></div>
+	<div id="gvMt40" class="mt40" hidden></div>
+	<div id="gvMk" class="mk" hidden></div>
+	<div id="gvSpeaker" class="spk" hidden>
+		<div class="spkhead" id="spkHead"></div>
+		<nav id="spkSteps" aria-label="設計の手順"></nav>
+		<div class="spkg">
+			<div class="panel" id="spkControls"></div>
+			<div id="spkStage"></div>
+		</div>
+	</div>
+</div>

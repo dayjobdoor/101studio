@@ -1,0 +1,64 @@
+/* The studio fills its area; its page draws its own background. */
+.frame {
+	display: block;
+	flex: 1;
+	inline-size: 100%;
+	block-size: 100%;
+	min-block-size: 0;
+	border: 0;
+	border-radius: var(--semantic-dimension-radius-medium, 8px);
+}
+
+/* The place in the view, and the frame over it. */
+.place {
+	flex: 1;
+	inline-size: 100%;
+	block-size: 100%;
+	min-block-size: 0;
+}
+.stage {
+	position: fixed;
+	display: flex;
+	flex-direction: column;
+}
+.stage[data-dj-seen="no"] {
+	visibility: hidden;
+	pointer-events: none;
+}
+.stage[data-dj-drag] {
+	pointer-events: none;
+}
+
+/* What plays, in Pi's title bar. */
+.now {
+	display: flex;
+	align-items: center;
+	gap: 2px;
+	max-inline-size: 17rem;
+	min-inline-size: 0;
+}
+.title {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	min-inline-size: 0;
+}
+
+/* A sound file in the Files pane. */
+.sound {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	padding: 16px;
+	inline-size: 100%;
+	box-sizing: border-box;
+}
+.wave {
+	inline-size: 100%;
+	block-size: 120px;
+	touch-action: none;
+	cursor: pointer;
+}
+.sound audio {
+	inline-size: 100%;
+}

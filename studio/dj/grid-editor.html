@@ -1,0 +1,26 @@
+<dialog id="grid" aria-label="BPM と拍を直す">
+	<b id="gName"></b>
+	<p class="lb" style="white-space:normal;margin:4px 0 10px">
+		曲を流しながら、拍に合わせて「叩く」を4回以上押すと、BPM と拍の位置が合います。
+	</p>
+	<div class="bar" style="margin-bottom:10px">
+		<button id="gTap" class="on hot" style="min-height:56px;flex:1;font-size:16px">叩く</button>
+		<label class="bpmf" style="height:56px">
+			<span class="lb">BPM</span>
+			<input id="gBpm" type="text" inputmode="decimal" style="width:64px" aria-label="BPM">
+		</label>
+	</div>
+	<div class="bar" style="margin-bottom:14px">
+		<div class="seg">
+			<button data-x="0.5">½</button>
+			<button data-x="0.6666667">⅔</button>
+			<button data-x="1.5">1.5倍</button>
+			<button data-x="2">2倍</button>
+		</div>
+		<button id="gOne">今の位置を1拍目に</button>
+	</div>
+	<div class="bar">
+		<button id="gBack" data-ic="undo">元に戻す</button>
+		<button id="gX" class="push">閉じる</button>
+	</div>
+</dialog>

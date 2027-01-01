@@ -1,0 +1,39 @@
+{
+	"root": true,
+	"extends": ["@earendil-works/pi-roam/biome.plugin.json"],
+	"files": {
+		"includes": ["**", "!dist", "!*.generated.ts", "!studio/shell/help.html", "!studio/shell/page.html"]
+	},
+	"html": {
+		"formatter": {
+			"enabled": true
+		}
+	},
+	"overrides": [
+		{
+			"includes": ["studio/**"],
+			"linter": {
+				"rules": {
+					"correctness": {
+						"useHookAtTopLevel": "off",
+						"noUnusedVariables": "off",
+						"noUndeclaredVariables": "off"
+					},
+					"suspicious": {
+						"noAssignInExpressions": "off",
+						"useIterableCallbackReturn": "off"
+					},
+					"complexity": {
+						"noImportantStyles": "off",
+						"useLiteralKeys": "off"
+					},
+					"style": {
+						"useTemplate": "off",
+						"useConst": "off",
+						"noDescendingSpecificity": "off"
+					}
+				}
+			}
+		}
+	]
+}

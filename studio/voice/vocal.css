@@ -1,0 +1,436 @@
+/* the vocal editor, takes and notes */
+#vocal {
+	width: min(1320px, 97vw);
+	max-width: none;
+	height: 94dvh;
+	max-height: none;
+	padding: 10px;
+	border-radius: 12px;
+	font-size: 13px;
+	line-height: 1.4;
+}
+#vocal[open] {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	grid-template-rows: auto auto minmax(0, 1fr) auto auto;
+	gap: 8px;
+}
+.voh {
+	flex-wrap: nowrap;
+}
+#voPlay {
+	width: 52px;
+	min-height: 38px;
+}
+#voPlay,
+#voX,
+#voLoop {
+	flex: none;
+}
+#voLoop,
+#voX {
+	width: 38px;
+	min-height: 38px;
+	padding: 0;
+}
+#voName {
+	min-width: 0;
+	margin: 0 6px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	font-size: 14px;
+}
+.vok {
+	flex-wrap: nowrap;
+}
+.vob {
+	position: relative;
+	display: grid;
+	min-height: 0;
+	grid-template-columns: auto minmax(0, 1fr);
+	grid-template-rows: minmax(0, 1fr);
+	overflow: hidden;
+	border-radius: var(--r);
+	background: var(--well);
+}
+#voC {
+	grid-column: 2;
+	height: 100%;
+	min-height: 0;
+	touch-action: none;
+	outline-offset: -2px;
+}
+#voC:focus-visible {
+	outline-width: 1px;
+}
+#voWait {
+	position: absolute;
+	inset: 0;
+	display: grid;
+	place-items: center;
+	margin: 0;
+	padding: 20px;
+	text-align: center;
+	white-space: normal;
+	font-size: 14px;
+	background: #0d0e11c0;
+}
+.vot {
+	position: absolute;
+	z-index: 2;
+	width: 126px;
+	border-color: var(--ink) !important;
+	background: #0b0d10 !important;
+	font-size: 15px;
+	font-weight: 600;
+}
+.voi {
+	display: flex;
+	align-items: start;
+	gap: 8px 6px;
+	padding: 10px 12px;
+	border-radius: var(--r);
+	background: var(--key2);
+	--c: var(--ink);
+}
+.voi .knob {
+	flex: 1 1 74px;
+	max-width: 110px;
+}
+.vov {
+	margin-left: 6px;
+	border-left: 1px solid var(--line);
+}
+.vow {
+	flex: 0 0 176px;
+	display: grid;
+	gap: 3px;
+	justify-items: start;
+}
+#voHelp {
+	margin: 0;
+	white-space: normal;
+}
+#voHelp:empty {
+	display: none;
+}
+#voRows {
+	width: 150px;
+	padding: 0 6px;
+	overflow: hidden;
+	background: var(--key2);
+}
+.vor {
+	display: flex;
+	align-items: center;
+	gap: 2px;
+	height: 58px;
+	padding-bottom: 5px;
+}
+.vor0 {
+	height: 34px;
+	margin-top: 24px;
+	padding: 0 6px 5px;
+}
+.vort {
+	flex: 1;
+	min-width: 0;
+	min-height: 40px;
+	padding: 0 6px;
+	border-left: 3px solid var(--c);
+}
+.vor .x {
+	width: 30px;
+	padding: 0;
+	background: none;
+	color: var(--mute);
+}
+@media (max-width: 860px) {
+	#vocal {
+		width: 100vw;
+		max-width: 100vw;
+		height: 100dvh;
+		margin: 0;
+		border: 0;
+		border-radius: 0;
+	}
+	.voi {
+		flex-wrap: wrap;
+	}
+	.vow {
+		flex: 1 0 100%;
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		min-height: 34px;
+	}
+	.vow button {
+		margin-left: auto;
+	}
+	.vov {
+		margin-left: 0;
+		border: 0;
+	}
+}
+@media (max-width: 559px) {
+	.voh {
+		flex-wrap: wrap;
+	}
+	#voName {
+		flex: 1 1 calc(100% - 172px);
+	}
+	.voh .push {
+		display: none;
+	}
+	#voX {
+		order: -1;
+		margin-left: auto;
+	}
+	#voPlay,
+	#voLoop,
+	#voName {
+		order: -2;
+	}
+	#voTools {
+		flex-wrap: nowrap;
+		overflow-x: auto;
+		scrollbar-width: none;
+	}
+	#voTools > * {
+		flex: none;
+	}
+	.voi .knob {
+		flex-basis: 60px;
+	}
+	#voRows {
+		width: 132px;
+		padding: 0 2px;
+	}
+	#voHelp {
+		display: none;
+	}
+}
+/* notes: the list and the open one */
+#vs-memo:not([hidden]) {
+	display: grid;
+	grid-template-columns: minmax(270px, 380px) minmax(0, 1fr);
+	grid-template-rows: minmax(0, 1fr);
+	gap: 16px;
+}
+.nol {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	min-width: 0;
+	min-height: 0;
+}
+.noh {
+	flex-wrap: nowrap;
+}
+#meR {
+	min-height: 44px;
+	min-width: 128px;
+	font-weight: 600;
+}
+#idF {
+	flex: 1;
+	height: 44px;
+}
+#meNow {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	gap: 10px;
+	align-items: center;
+}
+#meC {
+	height: 44px;
+}
+.noq {
+	display: flex;
+	gap: 6px;
+}
+.noq textarea,
+#noB {
+	min-width: 0;
+	resize: none;
+	background: var(--well);
+	color: var(--ink);
+	border: 1px solid var(--edge);
+	border-radius: var(--r);
+	padding: 8px 10px;
+	font: inherit;
+	line-height: 1.5;
+}
+.noq textarea {
+	flex: 1;
+}
+.noq textarea::placeholder,
+#noB::placeholder {
+	color: var(--mute);
+}
+.noq button {
+	min-height: 0;
+	align-self: stretch;
+}
+#noF {
+	flex: none;
+	gap: 5px;
+}
+#noF .chip,
+#noG .chip {
+	min-height: 30px;
+}
+#meL {
+	flex: 1;
+}
+.nor {
+	min-height: 52px;
+	gap: 8px;
+	padding: 4px 4px 4px 6px;
+	border-radius: var(--r);
+	border-bottom-color: #0000;
+}
+.nor.sel {
+	background: var(--key);
+}
+.noi {
+	flex: none;
+	width: 36px;
+	display: grid;
+	place-items: center;
+	color: var(--mute);
+}
+.nob {
+	flex: 1;
+	min-width: 0;
+	min-height: 44px;
+	display: grid;
+	gap: 0;
+	justify-content: stretch;
+	align-content: center;
+	padding: 0;
+	text-align: left;
+	background: none !important;
+}
+.nob b,
+.nob small {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.nob b {
+	font-weight: 600;
+}
+.nob small {
+	color: var(--mute);
+	font-size: 11px;
+	font-weight: 400;
+}
+.nop {
+	flex: none;
+	width: 34px;
+	padding: 0;
+	background: none !important;
+	color: var(--mute);
+	font-size: 15px;
+}
+.nop.on {
+	color: var(--cue) !important;
+}
+.non {
+	white-space: normal;
+	padding: 16px 4px;
+}
+#noD {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	min-width: 0;
+	min-height: 0;
+	padding-left: 16px;
+	border-left: 1px solid var(--edge);
+}
+.nod1 {
+	flex-wrap: nowrap;
+}
+#noT,
+.not {
+	flex: 1;
+	min-width: 0;
+	font-size: 17px;
+	font-weight: 600;
+}
+#noT {
+	height: 40px;
+	padding: 0 8px;
+	margin-left: -8px;
+	border-color: #0000;
+	background: none;
+}
+#noT:hover,
+#noT:focus {
+	background: var(--well);
+}
+.nox {
+	display: none;
+}
+.nov {
+	display: grid;
+	gap: 8px;
+}
+#noW {
+	height: clamp(84px, 17vh, 150px);
+	touch-action: none;
+}
+#noW.lost {
+	opacity: 0.4;
+}
+#noP {
+	width: 52px;
+	min-height: 38px;
+}
+#noC {
+	min-width: 104px;
+	font-size: 12px;
+}
+#noG svg {
+	width: 10px;
+	height: 10px;
+}
+#noA {
+	width: 108px;
+	height: 30px;
+	border-radius: 14px;
+	font-size: 12px;
+}
+#noB {
+	flex: 1;
+	min-height: 70px;
+	font-size: 15px;
+	line-height: 1.75;
+}
+@media (max-width: 759px) {
+	#vs-memo:not([hidden]) {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	#noD {
+		display: none;
+		padding: 0;
+		border: 0;
+	}
+	#vs-memo.open .nol {
+		display: none;
+	}
+	#vs-memo.open #noD {
+		display: flex;
+	}
+	.nox {
+		display: inline-flex;
+		width: 38px;
+		padding: 0;
+	}
+	#noT {
+		margin-left: 0;
+	}
+}

@@ -1,0 +1,4 @@
+# Built from studio/ by `npm run build`; it is kept here so that the studio starts without installing anything.
+studio.generated.ts linguist-generated -diff
+*.jpg binary
+*.mp3 binary

@@ -1,0 +1,126 @@
+<dialog id="help" aria-labelledby="helpT">
+<header><h2 id="helpT">使い方</h2><button id="helpX" data-ic="x" aria-label="使い方を閉じる"></button></header>
+<div id="helpC">
+<div data-help="dj">
+<h3>キー操作</h3>
+<dl class="keys">
+	<div><dt>デッキ A: キュー、再生、シンク</dt><dd><kbd>Q</kbd> <kbd>W</kbd> <kbd>E</kbd></dd></div>
+	<div><dt>デッキ B: キュー、再生、シンク</dt><dd><kbd>I</kbd> <kbd>O</kbd> <kbd>P</kbd></dd></div>
+	<div><dt>デッキ A のパッド</dt><dd><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> <kbd>4</kbd></dd></div>
+	<div><dt>デッキ B のパッド</dt><dd><kbd>7</kbd> <kbd>8</kbd> <kbd>9</kbd> <kbd>0</kbd></dd></div>
+	<div><dt>流れている曲を止める、続ける</dt><dd><kbd>Space</kbd></dd></div>
+	<div><dt>次の曲へつなぐ</dt><dd><kbd>G</kbd></dd></div>
+	<div><dt>クロスフェーダー</dt><dd><kbd>←</kbd> <kbd>→</kbd></dd></div>
+	<div><dt>曲を選ぶ</dt><dd><kbd>↑</kbd> <kbd>↓</kbd></dd></div>
+	<div><dt>空いているデッキへ入れる</dt><dd><kbd>Enter</kbd></dd></div>
+	<div><dt>選んだ曲を試し聴き</dt><dd><kbd>V</kbd></dd></div>
+	<div><dt>キューや拍、プレイリストを元に戻す</dt><dd><kbd>⌘Z</kbd></dd></div>
+</dl>
+<h3>曲を入れる</h3>
+<p>曲は、一覧からデッキ、「次に流す」、プレイリストへドラッグできます。Finder のファイルも同じです。2つのデッキが鳴っているときにダブルクリックした曲は、先に空いたデッキに入ります。</p>
+<h3>擦る、パッド、つまみ</h3>
+<p>丸いプラッターか拡大波形をドラッグすると擦れます。パッドの ROLL と FX は押している間だけ効きます。JUMP は拍単位で移動、OUT はエコーを残して止めます。キューは右クリックで消せます。つまみは上下にドラッグ、<kbd>Shift</kbd> で微調整、ダブルクリックで初期値に戻ります。</p>
+<h3>キーとテンポ</h3>
+<p>パッドの KEY は、曲のキーを半音ずつ変えます。「合わせる」で、もう一方の曲に合わせます。</p>
+<p>SLIP を入れると、ループやスクラッチのあと、曲が進んでいた位置へ戻ります。</p>
+<p>LOCK を押すと、テンポを変えても音程を保ちます。もう一度押すと、レコードのように音程も動きます。</p>
+<h3>曲ごとに覚えること</h3>
+<p>音量は自動でそろえ、キューの位置は曲ごとに覚えます。</p>
+<p data-only="kept">追加した曲はこの端末のブラウザに保存されます。ほかの端末には送られません。</p>
+<p data-only="lost">追加した音声ファイルは画面を読み込み直すと消えます。</p>
+<h3>曲の BPM と、合う曲</h3>
+<p>自分の音声ファイルの BPM は推定です。曲名の下の BPM を押すと、手で直せます。生演奏のようにテンポが揺れる曲は、シンクしても途中でずれることがあります。</p>
+<p>一覧の緑の文字は、流れている曲と合わせやすい印です。BPM はシンクできる速さ、キーは響きが合う調です。</p>
+</div>
+<div data-help="daw">
+<h3>キー操作</h3>
+<dl class="keys">
+	<div><dt>再生 / 停止</dt><dd><kbd>Space</kbd></dd></div>
+	<div><dt>分割</dt><dd><kbd>B</kbd></dd></div>
+	<div><dt>複製</dt><dd><kbd>D</kbd></dd></div>
+	<div><dt>削除</dt><dd><kbd>Delete</kbd></dd></div>
+	<div><dt>クリップを動かす</dt><dd><kbd>←</kbd> <kbd>→</kbd></dd></div>
+	<div><dt>コピーと貼り付け</dt><dd><kbd>⌘C</kbd> <kbd>⌘V</kbd></dd></div>
+	<div><dt>元に戻す</dt><dd><kbd>⌘Z</kbd></dd></div>
+	<div><dt>やり直す</dt><dd><kbd>⌘⇧Z</kbd></dd></div>
+	<div><dt>演奏を録る</dt><dd><kbd>R</kbd></dd></div>
+	<div><dt>PCキーで弾くとき: オクターブを下げる、上げる</dt><dd><kbd>Z</kbd> <kbd>X</kbd></dd></div>
+	<div><dt>PCキーで弾くとき: 弱く、強く</dt><dd><kbd>C</kbd> <kbd>V</kbd></dd></div>
+</dl>
+<h3>クリップの扱い</h3>
+<p>クリップは中央をドラッグで移動、端をドラッグで長さ変更。何もない所はクリックで再生位置、ドラッグで横に送ります。ループはクリップを選ぶとその範囲、選ばなければ全体です。トラック名はダブルクリックで変更できます。編集内容は自動で保存されます。<span data-only="kept">置いた音声はこの端末のブラウザに保存されます。</span><span data-only="lost">音声ファイル自体は読み込み直すと消えます。</span></p>
+</div>
+<div data-help="pads">
+<h3>キー操作</h3>
+<dl class="keys">
+	<div><dt>パッド 1–4</dt><dd><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> <kbd>4</kbd></dd></div>
+	<div><dt>パッド 5–8</dt><dd><kbd>Q</kbd> <kbd>W</kbd> <kbd>E</kbd> <kbd>R</kbd></dd></div>
+	<div><dt>パッド 9–12</dt><dd><kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> <kbd>F</kbd></dd></div>
+	<div><dt>パッド 13–16</dt><dd><kbd>Z</kbd> <kbd>X</kbd> <kbd>C</kbd> <kbd>V</kbd></dd></div>
+	<div><dt>パターンを再生</dt><dd><kbd>Space</kbd></dd></div>
+</dl>
+<h3>ビートの作り方</h3>
+<p>「ビート」で土台のパターンを入れられます（音はそのまま）。パッドを叩いて選び、16個のボタンで鳴らす位置を決めます。録音を押して叩くと、近い16分に記録します。「取り込み」のデッキは、選んだパッドに直前の数拍（ループ中はその範囲）を入れます。</p>
+</div>
+<div data-help="air">
+<h3>キー操作</h3>
+<dl class="keys">
+	<div><dt>再生 / 停止</dt><dd><kbd>Space</kbd></dd></div>
+	<div><dt>次の曲、前の曲</dt><dd><kbd>N</kbd> <kbd>P</kbd></dd></div>
+	<div><dt>10秒戻る、進む</dt><dd><kbd>←</kbd> <kbd>→</kbd></dd></div>
+	<div><dt>音量</dt><dd><kbd>↑</kbd> <kbd>↓</kbd></dd></div>
+	<div><dt>MC に話してもらう言葉を書く</dt><dd><kbd>M</kbd></dd></div>
+</dl>
+<p>ここのプレイヤーは、ラジオや曲を、デッキとは別に Mac で流します。</p>
+<h3>番組</h3>
+<p>手持ちの曲を自動でつなぎ、MC が曲名や時刻を話します。話している間は音楽が下がり、曲が盛り上がる直前で話し終わるように合わせます。曲の順番は、DJ 画面の曲一覧で「次にかける曲」に入れると決められます。</p>
+<h3>台本</h3>
+<p>{title} {artist} {next} {time} {show} は、その場の言葉に置き換わります。</p>
+</div>
+<div data-help="home">
+<h3>キー操作</h3>
+<dl class="keys">
+	<div><dt>いまの曲を流す / 止める</dt><dd><kbd>Space</kbd></dd></div>
+</dl>
+<h3>曲は自動で残ります</h3>
+<p>作った曲は、直すたびに自動で「作った曲」に残ります。「新しい曲」を押しても、ほかの曲を開いても、今の曲はなくなりません。</p>
+<p><kbd>⌘S</kbd> を押すと、いまの状態を「版」として残します。あとで「前の版」から戻せます。</p>
+<p>曲の中身は、作ったブラウザかアプリの中にあります。別の Mac へ移すときは、下の「書き出す」を使ってください。</p>
+<h3>曲を仕上げるまで</h3>
+<p>番号は、曲を1つ仕上げるまでの道しるべです。好きなところからでも進められます。</p>
+</div>
+<div data-help="voice">
+<h3>作詞帳</h3>
+<p>左の数字は1行の音数です。漢字は読みを調べて数え、調べ終わるまで「約」が付きます。同じ母音で終わる行には、同じ色の印が付きます。「録音」で、歌ってみた声を歌詞に添えられます。</p>
+<h3>メモ</h3>
+<p>「MIDIへ」は、伴奏なしの鼻歌を音符にします。プロジェクトの BPM に合わせて置くので、先に BPM を決めておくと正確です。</p>
+<h3>ボイトレ</h3>
+<p>青が目標、線があなたの声です。緑ならほぼ合っています。最初に「音域を測る」と、無理のない高さで練習できます。スピーカーの音をマイクが拾うので、ヘッドホンを使ってください。</p>
+</div>
+<h3>どの画面でも</h3>
+<dl class="keys">
+	<div><dt>画面、操作、曲を探す</dt><dd><kbd>⌘K</kbd></dd></div>
+	<div><dt>画面を切り替える（アプリ）</dt><dd><kbd>⌘1</kbd> – <kbd>⌘6</kbd></dd></div>
+	<div><dt>画面を切り替える（ブラウザ）</dt><dd><kbd>⌃1</kbd> – <kbd>⌃6</kbd></dd></div>
+	<div><dt>いまの曲を版として残す</dt><dd><kbd>⌘S</kbd></dd></div>
+	<div><dt>開いているものを閉じる</dt><dd><kbd>Esc</kbd></dd></div>
+</dl>
+<h3>細かい調整</h3>
+<p>右上の「調整」で、今のページの値をすべて数値で開けます。ミックスではトラック名を押します。どのつまみも、Shift を押しながら動かすと10倍細かくなり、名前を押すか右クリックで数値を直接入れられます。</p>
+<h3>映像のキー操作</h3>
+<dl class="keys">
+	<div><dt>前の場面、次の場面</dt><dd><kbd>,</kbd> <kbd>.</kbd></dd></div>
+	<div><dt>場面を自動で変える</dt><dd><kbd>/</kbd></dd></div>
+	<div><dt>次の見た目</dt><dd><kbd>L</kbd></dd></div>
+	<div><dt>全画面</dt><dd><kbd>F</kbd></dd></div>
+	<div><dt>操作を隠す</dt><dd><kbd>H</kbd></dd></div>
+	<div><dt>映像を閉じる</dt><dd><kbd>Esc</kbd></dd></div>
+</dl>
+<p>右上の「映像」で開きます。ページのキー操作は、映像の下でもそのまま使えます。</p>
+</div>
+<footer data-only="kept"><span class="lb">プロジェクト</span>
+<button id="bOut" data-ic="down" title="今の曲（DTM とパッド）と、スピーカーの設計、映像の見た目、楽譜を1つのファイルに保存（音声ファイル、歌詞、番組、星、設定は含みません）">書き出す</button>
+<button id="bIn" data-ic="up">読み込む</button>
+<button id="bTidy" title="どの曲も使っていない録音や部品を探して、この端末から消す">使っていない音を消す</button><input id="bFile" type="file" accept=".json,application/json" hidden>
+</footer>
+</dialog>

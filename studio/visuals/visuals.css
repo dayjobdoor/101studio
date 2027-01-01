@@ -1,0 +1,473 @@
+/* The visuals: the picture fills the page, the controls lie over its edges and leave when nothing is touched. */
+#viz {
+	position: fixed;
+	inset: 0;
+	z-index: 15;
+	background: #000;
+	overflow: hidden;
+	--c: var(--ink);
+	--glass: #101216e6;
+}
+#vizC {
+	width: 100%;
+	height: 100%;
+	border-radius: 0;
+	background: #000;
+}
+#vizC.filming {
+	object-fit: contain;
+}
+#vizWait {
+	position: absolute;
+	inset: 0;
+	display: grid;
+	place-items: center;
+	background: #06070a center / cover no-repeat;
+	transition: opacity 0.7s;
+	pointer-events: none;
+}
+/* The scene's small picture, blurred, stands in until the real one is ready. */
+#vizWait::before {
+	content: "";
+	position: absolute;
+	inset: -40px;
+	background: var(--scene) center / cover no-repeat;
+	filter: blur(26px) brightness(0.55);
+}
+#vizWait span {
+	position: relative;
+	font-size: 13px;
+	color: #ffffffb0;
+}
+#viz.drawn #vizWait {
+	opacity: 0;
+	visibility: hidden;
+	transition:
+		opacity 0.7s,
+		visibility 0s 0.7s;
+}
+.vtop,
+.vdock,
+#vizK {
+	position: absolute;
+	transition:
+		opacity 0.35s,
+		transform 0.35s;
+}
+.vtop {
+	inset: 0 0 auto;
+	display: flex;
+	align-items: flex-start;
+	gap: 12px;
+	padding: 14px 16px 44px;
+	background: linear-gradient(#000a, #0000);
+	pointer-events: none;
+}
+.vtop > * {
+	pointer-events: auto;
+}
+.vnow {
+	min-width: 0;
+	flex: 1;
+	display: grid;
+	gap: 1px;
+	text-shadow: 0 1px 8px #000;
+}
+.vnow b {
+	font-size: 16px;
+	line-height: 24px;
+}
+.vnow span {
+	font-size: 12px;
+	color: #ffffffb8;
+	text-wrap: pretty;
+}
+.vbtns {
+	display: flex;
+	flex: none;
+	gap: 6px;
+}
+.vbtns button,
+.vdock > button {
+	background: var(--glass);
+	border-color: #ffffff14;
+	min-height: 36px;
+}
+.vbtns button.on {
+	--c: var(--hot);
+	background: color-mix(in oklab, var(--hot) 24%, #101216f0);
+}
+#vizU,
+#vizX {
+	width: 38px;
+	padding: 0;
+}
+.vdock {
+	inset: auto 0 0;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 40px 12px 14px;
+	background: linear-gradient(#0000, #000b 55%);
+	pointer-events: none;
+}
+.vdock > * {
+	pointer-events: auto;
+}
+.vdock > button {
+	flex: none;
+	width: 36px;
+	min-height: 56px;
+	padding: 0;
+}
+.vscenes {
+	flex: 1;
+	min-width: 0;
+	display: flex;
+	gap: 8px;
+	overflow-x: auto;
+	overscroll-behavior-x: contain;
+	scroll-snap-type: x proximity;
+	scroll-padding: 40px;
+	scrollbar-width: none;
+	padding: 4px 3px;
+	/* Tiles that go on beyond the edge fade out instead of being cut. */
+	mask: linear-gradient(90deg, #0000, #000 14px calc(100% - 14px), #0000);
+}
+.vscenes::-webkit-scrollbar {
+	display: none;
+}
+.vscene {
+	position: relative;
+	flex: none;
+	width: 124px;
+	scroll-snap-align: center;
+}
+.vpick {
+	position: relative;
+	width: 100%;
+	min-height: 0;
+	aspect-ratio: 16 / 9.4;
+	padding: 0;
+	border: 0;
+	border-radius: 9px;
+	overflow: hidden;
+	background: #16181c;
+	box-shadow: 0 0 0 1px #ffffff1f;
+	transition: box-shadow 0.15s;
+}
+.vpick img {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	filter: saturate(0.9) brightness(0.8);
+	transition: filter 0.2s;
+}
+.vpick span {
+	position: absolute;
+	inset: auto 0 0;
+	padding: 14px 8px 5px;
+	font-size: 11px;
+	line-height: 14px;
+	text-align: left;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	background: linear-gradient(#0000, #000c);
+}
+@media (hover: hover) {
+	.vpick:hover img {
+		filter: none;
+	}
+}
+.vpick[aria-pressed="true"] {
+	box-shadow:
+		0 0 0 2px #06070a,
+		0 0 0 4px var(--hot);
+}
+.vpick[aria-pressed="true"] img {
+	filter: none;
+}
+.vpick.wait img {
+	animation: vwait 0.9s ease-in-out infinite alternate;
+}
+@keyframes vwait {
+	to {
+		filter: brightness(0.35);
+	}
+}
+/* In the auto mode: whether the scene takes part. The mark is small, what can be pressed around it is not. */
+.vuse {
+	position: absolute;
+	right: 0;
+	top: 0;
+	width: 34px;
+	min-height: 32px;
+	padding: 0;
+	background: none !important;
+	border: 0;
+}
+.vuse i {
+	display: grid;
+	place-items: center;
+	width: 18px;
+	height: 18px;
+	border-radius: 50%;
+	background: #0009;
+	box-shadow: 0 0 0 1.5px #ffffffb0;
+}
+.vuse svg {
+	width: 12px;
+	height: 12px;
+	stroke-width: 3;
+	opacity: 0;
+}
+.vuse[aria-pressed="true"] i {
+	background: var(--hot);
+	color: #1c0c02;
+	box-shadow: 0 0 0 1.5px #0006;
+}
+.vuse[aria-pressed="true"] svg {
+	opacity: 1;
+}
+#viz:not(.auto) .vuse {
+	display: none;
+}
+#viz.auto .vscene:has(.vuse[aria-pressed="false"]) .vpick:not([aria-pressed="true"]) img {
+	filter: saturate(0.3) brightness(0.4);
+}
+#vizK {
+	right: 14px;
+	top: 62px;
+	bottom: 128px;
+	width: 324px;
+	overflow: auto;
+	overscroll-behavior: contain;
+	padding: 14px;
+	display: grid;
+	gap: 16px;
+	align-content: start;
+	border: 1px solid #ffffff17;
+	border-radius: 14px;
+	background: #14161bf2;
+	box-shadow: 0 18px 50px #0009;
+}
+.vsec {
+	display: grid;
+	gap: 9px;
+	min-width: 0;
+}
+#vizK h3 {
+	margin: 0;
+	font-size: 12px;
+	font-weight: 600;
+	color: var(--mute);
+}
+.vh {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 6px;
+}
+.vh button {
+	min-height: 28px;
+	padding: 0 9px 0 6px;
+	font-size: 12px;
+}
+.vh svg {
+	width: 13px;
+	height: 13px;
+}
+.vlooks {
+	display: grid;
+	gap: 4px;
+}
+.vlook {
+	display: flex;
+	align-items: center;
+	border-radius: 9px;
+	background: var(--key2);
+}
+.vlook > button {
+	background: none;
+}
+.vlook .vgo {
+	flex: 1;
+	min-width: 0;
+	min-height: 42px;
+	justify-content: flex-start;
+	gap: 10px;
+	padding: 0 8px 0 5px;
+	border-radius: 9px;
+}
+.vlook .vgo:hover {
+	background: var(--key3);
+}
+.vlook img {
+	width: 54px;
+	height: 32px;
+	border-radius: 5px;
+	object-fit: cover;
+	flex: none;
+}
+.vlook .vgo span {
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.vdots {
+	margin-left: auto;
+	display: flex;
+	flex: none;
+}
+.vdots i {
+	width: 9px;
+	height: 9px;
+	border-radius: 50%;
+	margin-left: -2px;
+	box-shadow: 0 0 0 1.5px var(--key2);
+}
+.vlook .vmore {
+	flex: none;
+	width: 32px;
+	padding: 0;
+	color: var(--mute);
+}
+.vmac {
+	display: grid;
+	grid-template-columns: repeat(5, minmax(0, 1fr));
+	gap: 4px;
+}
+.vmac .knob {
+	--c: var(--hot);
+	--k: 46px;
+}
+.vpals {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 6px;
+}
+.vpal {
+	display: grid;
+	gap: 5px;
+	padding: 5px 5px 4px;
+	min-height: 0;
+	font-size: 11px;
+	font-weight: 400;
+	grid-template-columns: minmax(0, 1fr);
+	background: var(--key2);
+}
+.vpal i {
+	width: 100%;
+	height: 18px;
+	border-radius: 5px;
+}
+.vpal span {
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.vpal[aria-checked="true"] {
+	--c: var(--hot);
+	border-color: var(--hot);
+	color: var(--ink);
+}
+.vchk {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+	min-height: 28px;
+	cursor: pointer;
+}
+.vchk input {
+	width: 16px;
+	height: 16px;
+	margin: 0;
+	flex: none;
+	accent-color: var(--hot);
+}
+.vnote {
+	margin: 0;
+	font-size: 11.5px;
+	line-height: 1.55;
+	color: var(--mute);
+	text-wrap: pretty;
+}
+.vrow {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+}
+#viz.idle {
+	cursor: none;
+}
+#viz.idle .vtop,
+#viz.idle .vdock {
+	opacity: 0;
+	pointer-events: none;
+}
+#viz.idle .vtop {
+	transform: translateY(-10px);
+}
+#viz.idle .vdock {
+	transform: translateY(10px);
+}
+#viz.idle :is(.vtop, .vdock) > * {
+	pointer-events: none;
+}
+@media (max-width: 700px) {
+	.vtop {
+		padding: 10px 10px 40px;
+	}
+	.vbtns button {
+		min-width: 40px;
+		min-height: 40px;
+		padding: 0;
+	}
+	.vbtns button span {
+		display: none;
+	}
+	.vnow span {
+		display: none;
+	}
+	.vnow b {
+		font-size: 14px;
+		line-height: 40px;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+	.vdock {
+		padding: 30px 6px 10px;
+		gap: 4px;
+	}
+	.vdock > button {
+		display: none;
+	}
+	.vscene {
+		width: 108px;
+	}
+	/* On a small screen the panel is a sheet from below: the picture stays in sight above it. */
+	#vizK {
+		inset: auto 6px 6px;
+		width: auto;
+		max-height: 56dvh;
+		border-radius: 16px;
+		z-index: 1;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.vtop,
+	.vdock,
+	#vizK,
+	#vizWait {
+		transition: none;
+	}
+	.vpick.wait img {
+		animation: none;
+	}
+	#viz.idle :is(.vtop, .vdock) {
+		transform: none;
+	}
+}

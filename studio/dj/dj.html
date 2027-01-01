@@ -1,0 +1,159 @@
+<div class="view" id="v-dj" data-low="mix">
+	<div class="stage">
+		<div id="onAir" class="oa" role="group" aria-label="自動で動いているもの" hidden>
+			<div id="onAirS" class="oas"></div>
+			<span id="onAirM" class="oam" hidden>MC が話しています</span>
+			<p class="oan">
+				<span id="onAirL" class="lb">次</span>
+				<b id="onAirN"></b>
+				<span id="onAirW"></span>
+			</p>
+			<button id="onAirX"></button>
+			<span id="onAirR" class="sr" role="status"></span>
+		</div>
+		<canvas id="waves" aria-label="拡大波形。上がデッキA、下がデッキB。左右に動かすと擦れる"></canvas>
+		<div class="seg zm">
+			<button id="wOut" data-ic="minus" aria-label="波形を縮小" title="波形を縮小（ホイールでも）"></button>
+			<button id="wIn" data-ic="plus" aria-label="波形を拡大" title="波形を拡大（ホイールでも）"></button>
+			<button id="qz" aria-label="クオンタイズ" title="クオンタイズ: キュー、ループ、ジャンプを拍に合わせる">
+				Q
+			</button>
+		</div>
+	</div>
+	<div class="rig" id="rig">
+		<div class="seg full low">
+			<button data-low="mix">ミキサー</button>
+			<button data-low="lib">曲を選ぶ</button>
+		</div>
+		<section class="mix panel" aria-label="ミキサー">
+			<div class="mx">
+				<div class="ks ca" id="kA"></div>
+				<div class="fd ca" id="fA"></div>
+				<div class="cen">
+					<div id="kM"></div>
+					<div class="lv">
+						<span class="led"
+							><i id="mA"></i></span
+						><span class="led"
+							><i id="mB"></i></span
+						>
+					</div>
+				</div>
+				<div class="fd cb" id="fB"></div>
+				<div class="ks cb" id="kB"></div>
+			</div>
+			<div class="xrow">
+				<div class="xf">
+					<span style="color:var(--a)">A</span>
+					<input
+						id="xf"
+						class="f h"
+						type="range"
+						min="0"
+						max="1"
+						step=".005"
+						value="0"
+						aria-label="クロスフェーダー"
+					>
+					<span style="color:var(--b)">B</span>
+				</div>
+				<div class="seg nx">
+					<button id="auto"></button>
+					<select id="mixN" aria-label="つなぐ長さ" title="つなぐ長さ">
+						<option value="4">4拍</option>
+						<option value="8">8拍</option>
+						<option value="16">16拍</option>
+						<option value="32" selected>32拍</option>
+						<option value="64">64拍</option>
+					</select>
+				</div>
+			</div>
+		</section>
+	</div>
+	<section class="panel djrack" id="djRack" aria-label="DJ サンプラーと MC ジングル" hidden>
+		<div class="djrack-h">
+			<span class="lb">DJ サンプラー（SFX）</span>
+			<span class="lb">MC ジングル（101＝ワンゼロワン）</span>
+			<div class="bar push">
+				<button type="button" id="djShowB" title="MC 付きのラジオ番組をオンエア / 終了">ON AIR</button>
+				<button type="button" id="djTalkB" data-ic="mic" title="押している間、曲の音量を下げてトークできます">
+					トーク
+				</button>
+				<button type="button" id="djToAir" title="ラジオ画面（台本・MC 設定・配信）を開く">ラジオへ</button>
+				<button type="button" id="djFxEcho" class="on" title="サンプラー効果音にダブエコーをかける">エコー</button>
+				<label class="bar">
+					<span class="lb">音量</span>
+					<input
+						id="djFxVol"
+						class="f h"
+						type="range"
+						min="0"
+						max="1.2"
+						step="0.02"
+						value="0.72"
+						aria-label="DJ サンプラー音量"
+						style="width:78px"
+					>
+				</label>
+			</div>
+		</div>
+		<div class="djrack-g">
+			<div id="djSfxPads" class="djsfx-g"></div>
+			<div id="djJingles" class="djjin-g"></div>
+		</div>
+	</section>
+	<section class="panel libr" aria-label="ライブラリ">
+		<div class="bar">
+			<input id="find" type="text" placeholder="検索" aria-label="曲を検索">
+			<div id="shelf" class="shelf"></div>
+			<button id="ytB" data-ic="video" title="曲を聴いて調べる・YouTube から検索して再生・取り込み">YouTube</button>
+			<button id="djRackB" data-ic="spark" title="DJ サンプラー効果音と MC 風ジングルを開く">ジングル</button>
+			<button id="dj" class="go" title="曲の終わりに、次の曲へ自動でつなぎ続けます">おまかせDJ</button>
+			<button id="addB" data-ic="plus" aria-label="曲を追加" title="フォルダ、ファイル、プレイリストを追加">
+				<span class="wd">追加</span>
+			</button>
+			<div class="mnu up" data-menu>
+				<button class="mnb" data-ic="more" aria-label="そのほか" title="選曲、試し聴き、音量、列"></button>
+				<div class="mnp">
+					<button id="pickB" data-ic="wand" title="時間と流れを決めて曲を並べ、1本のミックスにもできます">
+						自動で選曲する
+					</button>
+					<button id="monB" data-ic="phones" title="デッキとは別の出口で鳴らす。予備プレイヤーにもなります">
+						この Mac のプレイヤーで試し聴き
+					</button>
+					<button id="ear" data-ic="ear" title="マイクで聴いて、手持ちの曲から当てます">
+						いま鳴っている曲を調べる
+					</button>
+					<hr>
+					<button id="levelB" data-ic="level" title="圧縮せずに、どの曲も同じ大きさで流す">音量をそろえる</button>
+					<button id="colB" data-ic="columns">一覧に出す列</button>
+				</div>
+			</div>
+			<button id="wide" data-ic="expand" aria-label="曲一覧を広げる" title="曲一覧を広げる"></button>
+			<input id="file" type="file" accept="audio/*" multiple hidden>
+		</div>
+		<div id="coming" class="coming" hidden>
+			<span id="comingT" role="status"></span>
+			<progress id="comingP" max="1" aria-label="進みぐあい"></progress>
+			<button id="comingX">止める</button>
+		</div>
+		<div id="picked" class="picked" hidden></div>
+		<div class="scr">
+			<table>
+				<colgroup id="cols"></colgroup>
+				<thead>
+					<tr id="heads"></tr>
+				</thead>
+				<tbody id="listTop" aria-hidden="true" hidden>
+					<tr></tr>
+				</tbody>
+				<tbody id="list"></tbody>
+				<tbody id="listEnd" aria-hidden="true" hidden>
+					<tr></tr>
+				</tbody>
+			</table>
+			<p id="none" class="lb" hidden></p>
+		</div>
+	</section>
+	<div id="phones" class="phones" popover="auto" role="dialog" aria-label="ヘッドホンのつなぎ方"></div>
+</div>

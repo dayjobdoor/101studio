@@ -1,0 +1,42 @@
+<dialog id="hpGet" aria-label="楽譜を取り込む">
+	<h2>楽譜を取り込む</h2>
+	<p class="lb">
+		取り込めるのは ABC、MusicXML（.musicxml .xml .mxl）、MIDI
+		です。メロディーを読み取り、ハーモニカのタブを付けます。使ってよい楽譜だけを取り込んでください。
+	</p>
+	<div class="hpw">
+		<button id="hpFileB" data-ic="folder">ファイルをえらぶ</button>
+		<button id="hpClip" data-ic="note" title="DTM でえらんでいるクリップのメロディーを楽譜にします">
+			DTM のクリップから
+		</button>
+		<input id="hpFile" type="file" accept=".abc,.txt,.musicxml,.xml,.mxl,.mid,.midi" multiple hidden>
+	</div>
+	<h3>アドレスから</h3>
+	<div class="hpw">
+		<input
+			id="hpUrl"
+			type="text"
+			maxlength="2000"
+			inputmode="url"
+			autocapitalize="off"
+			spellcheck="false"
+			placeholder="https://… .abc .musicxml .mxl .mid"
+			aria-label="楽譜ファイルのアドレス"
+		>
+		<button id="hpUrlB">取り込む</button>
+	</div>
+	<h3>ABC を貼り付ける</h3>
+	<textarea
+		id="hpAbc"
+		rows="5"
+		maxlength="60000"
+		spellcheck="false"
+		aria-label="ABC の楽譜"
+		placeholder="T:My tune&#10;M:4/4&#10;K:C&#10;c2 d2 e2 c2|…"
+	></textarea>
+	<p id="hpGetS" class="lb" role="status"></p>
+	<div class="bar">
+		<button id="hpGetX" class="push">閉じる</button>
+		<button id="hpAbcB" class="on hot">貼り付けた楽譜を取り込む</button>
+	</div>
+</dialog>

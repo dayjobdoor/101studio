@@ -1,0 +1,245 @@
+/* What helps a person find their way: names on signs, tips, empty pages, the help, and how things come and go. */
+#tip {
+	position: fixed;
+	inset: auto;
+	max-width: min(320px, 90vw);
+	margin: 0;
+	padding: 6px 10px;
+	color: var(--ink);
+	background: #2b2f37;
+	border: 1px solid #454b56;
+	border-radius: 7px;
+	box-shadow: 0 8px 24px #000a;
+	font-size: 12px;
+	line-height: 1.5;
+	pointer-events: none;
+}
+kbd {
+	white-space: nowrap;
+}
+#tip kbd {
+	color: var(--ink);
+}
+#tip:not(.bare) kbd {
+	margin-left: 8px;
+}
+.tnm {
+	font-size: 12px;
+	font-weight: 500;
+}
+@media (max-width: 1040px) {
+	.tnm {
+		display: none;
+	}
+}
+@media (min-width: 1041px) {
+	.top {
+		gap: 4px;
+	}
+	.top > button:is(#gearB, #fineB, #vizB) {
+		width: auto;
+		min-width: 0;
+		padding: 0 10px !important;
+	}
+	.top > .push {
+		margin-right: 4px;
+	}
+}
+#lyN {
+	display: grid;
+	min-height: 60vh;
+	place-content: center;
+}
+
+/* An empty page says what can be done on it, and does it. */
+.blank {
+	display: grid;
+	gap: 6px;
+	align-content: center;
+	justify-items: center;
+	padding: 24px 16px;
+	text-align: center;
+	line-height: 1.6;
+}
+.blank b {
+	font-size: 16px;
+}
+.blank p {
+	max-width: 46ch;
+	margin: 0 0 10px;
+	font-size: 12.5px;
+	color: var(--mute);
+}
+.blank .bar {
+	justify-content: center;
+}
+.blank button {
+	min-height: 40px;
+	padding: 0 16px;
+}
+#dEdit .cols {
+	position: relative;
+}
+#dBlank {
+	position: absolute;
+	inset: 60px 0 auto;
+}
+#dMix > .blank,
+.dchs > .blank {
+	flex: 1;
+}
+
+/* the help and the other dialogs */
+dialog:focus {
+	outline: 0;
+}
+#help {
+	width: min(720px, 94vw);
+	max-width: none;
+	padding: 0;
+	font-size: 13px;
+}
+#help > header,
+#help > footer {
+	position: sticky;
+	z-index: 1;
+	display: flex;
+	gap: 8px;
+	align-items: center;
+	padding: 12px 22px;
+	background: var(--panel);
+}
+#help > header {
+	top: 0;
+	border-bottom: 1px solid var(--edge);
+}
+#help > footer {
+	bottom: 0;
+	border-top: 1px solid var(--edge);
+}
+#help h2 {
+	flex: 1;
+	margin: 0;
+	font-size: 17px;
+}
+#help h3 {
+	margin: 22px 0 8px;
+	font-size: 13.5px;
+}
+#helpC {
+	padding: 0 22px 18px;
+}
+.keys {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 0 28px;
+	margin: 0;
+}
+.keys > div {
+	display: flex;
+	gap: 10px;
+	align-items: center;
+	min-height: 32px;
+	border-bottom: 1px solid var(--edge);
+}
+.keys dt {
+	flex: 1;
+}
+.keys dd {
+	margin: 0;
+	white-space: nowrap;
+}
+.finh {
+	display: flex;
+	gap: 5px;
+	align-items: center;
+}
+.finh span {
+	margin-right: 12px;
+}
+.sgz:not(:has(> button:not([hidden]))) {
+	display: none;
+}
+
+/* A choice among several is always marked alike; color is left to what is running and to what to press next. */
+.seg.hot > button.on,
+.seg.hot > button.on:not(:disabled):hover,
+.hot .seg > button.on,
+.hot .seg > button.on:not(:disabled):hover,
+.dfx .seg > button.on,
+#v-gear .seg > button.on:not([style*="--c"]),
+#v-gear .seg > button.on:not([style*="--c"]):not(:disabled):hover,
+.dfx .seg > button.on:not(:disabled):hover {
+	color: var(--ink);
+	background: var(--key3);
+}
+
+/* Taking a track away is not beside its everyday buttons in weight. */
+#dHeads .x {
+	opacity: 0.35;
+}
+#dHeads .th:hover .x,
+#dHeads .x:focus-visible {
+	opacity: 1;
+}
+#dTools[data-view="mix"]
+	:is(
+		[data-e="split"],
+		[data-e="dup"],
+		[data-e="del"],
+		[data-e="in"],
+		[data-e="out"],
+		[data-e="fit"],
+		#dGrid,
+		#dAuto
+	) {
+	display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	@keyframes arrive {
+		from {
+			opacity: 0;
+			translate: 0 6px;
+		}
+	}
+	/* Never from nothing: a page that takes long to draw must not stand dark. */
+	@keyframes appear {
+		from {
+			opacity: 0.45;
+		}
+	}
+	dialog[open],
+	#fine:not([hidden]),
+	.mnu.open > .mnp {
+		animation: arrive 0.16s cubic-bezier(0.2, 0.8, 0.3, 1);
+	}
+	dialog[open]::backdrop,
+	.view:not([hidden]) {
+		animation: appear 0.14s ease-out;
+	}
+	#tip {
+		animation: appear 0.1s ease-out;
+	}
+	button:active {
+		scale: 0.985;
+	}
+}
+@media (max-width: 559px) {
+	.keys {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	#help > footer {
+		flex-wrap: wrap;
+	}
+	/* The dub desk's units one under the other: nothing to press lies outside. */
+	.dfx {
+		flex-wrap: wrap;
+	}
+	.bar:has(> #lyT) {
+		flex-wrap: wrap !important;
+	}
+	#lyT {
+		flex: 1 0 100% !important;
+	}
+}

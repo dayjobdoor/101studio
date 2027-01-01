@@ -1,0 +1,170 @@
+/* A voice being recorded over the song: what the singer sees at a glance, in the DAW and in the singing view. */
+.vt {
+	display: grid;
+	grid-template-columns: 104px minmax(0, 1fr) auto;
+	gap: 6px 18px;
+	align-items: center;
+	min-height: 118px;
+	padding: 12px 14px;
+	border: 1px solid color-mix(in oklab, var(--rec) 55%, var(--edge));
+	border-radius: 12px;
+	background: color-mix(in oklab, var(--rec) 8%, var(--panel));
+}
+.vt[data-phase="done"],
+.vt[data-phase="keep"] {
+	grid-template-columns: auto minmax(0, 1fr) auto;
+	min-height: 0;
+	border-color: var(--edge);
+	background: var(--panel);
+}
+.vt p {
+	margin: 0;
+}
+.vth {
+	display: grid;
+	justify-items: center;
+	gap: 2px;
+	text-align: center;
+}
+.vtn {
+	font-size: 26px;
+	line-height: 1.1;
+}
+.vt[data-phase="count"] .vtn {
+	font-size: 84px;
+	line-height: 0.95;
+	font-weight: 700;
+}
+.vtt {
+	font-size: 12px;
+	color: var(--mute);
+}
+.vt[data-phase="sing"] .vtt {
+	display: flex;
+	gap: 6px;
+	align-items: center;
+	font-weight: 600;
+	color: var(--rec);
+}
+.vt[data-phase="sing"] .vtt::before {
+	content: "";
+	width: 9px;
+	height: 9px;
+	border-radius: 50%;
+	background: var(--rec);
+}
+.vt[data-phase="done"] .vtt {
+	font-size: 14px;
+	font-weight: 600;
+	color: var(--ink);
+}
+.vtm {
+	display: grid;
+	gap: 5px;
+	min-width: 0;
+}
+.vtw {
+	font-size: clamp(21px, 2.5vw, 34px);
+	font-weight: 650;
+	line-height: 1.3;
+	color: var(--mute);
+	text-wrap: balance;
+	overflow-wrap: anywhere;
+}
+.vtw.lit {
+	color: var(--ink);
+}
+.vtx {
+	overflow: hidden;
+	font-size: 15px;
+	color: var(--mute);
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+/* Words without times can't follow the song: as many lines as there is room for, to scroll by hand. */
+.vta {
+	max-height: 104px;
+	overflow: auto;
+	overscroll-behavior: contain;
+	font-size: 16px;
+	line-height: 1.6;
+	white-space: pre-line;
+}
+.vtl {
+	container-type: inline-size;
+	height: 10px;
+	overflow: hidden;
+	border-radius: 5px;
+	background: var(--well);
+}
+.vtl i {
+	display: block;
+	width: 0;
+	height: 100%;
+	/* As wide as the meter, however far it is open: each loudness keeps its colour. */
+	background: linear-gradient(90deg, #3fce7e 74%, #f1cf45 86%, #ff5648 98%) 0 / 100cqw 100% no-repeat;
+}
+.vts {
+	font-size: 12.5px;
+	color: var(--mute);
+}
+.vts[data-hearing="voice"] {
+	color: var(--go);
+}
+.vts:is([data-hearing="cut"], [data-hearing="none"]) {
+	font-weight: 600;
+	color: #ff8a7f;
+}
+.vtb {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	justify-content: flex-end;
+}
+.vtb button {
+	min-height: 40px;
+}
+.vtb .x {
+	min-width: 40px;
+	padding: 0;
+	background: none;
+}
+.vt:not([data-phase="done"]) .vtb {
+	flex-direction: column;
+	align-items: stretch;
+}
+.vtstop,
+.vtstop:not(:disabled):hover {
+	color: #fff;
+	background: var(--rec);
+	font-weight: 600;
+}
+/* The strip has the room of what else stands below the timeline, until it is closed. */
+#v-daw.singing :is(#dClip, #rollBox) {
+	display: none;
+}
+@media (min-height: 560px) {
+	#v-daw:has(> .vt:not([hidden])) {
+		grid-template-rows: auto minmax(130px, 1fr) auto auto auto;
+	}
+}
+.th.taken {
+	--c: var(--rec);
+	background: color-mix(in oklab, var(--rec) 12%, var(--panel));
+}
+@media (max-width: 699px) {
+	.vt {
+		grid-template-columns: 78px minmax(0, 1fr);
+	}
+	.vt[data-phase="count"] .vtn {
+		font-size: 60px;
+	}
+	.vt .vtb {
+		grid-column: 1 / -1;
+		flex-direction: row;
+		justify-content: stretch;
+	}
+	.vtb button:not(.x) {
+		flex: 1;
+	}
+}

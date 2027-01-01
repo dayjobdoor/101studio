@@ -1,0 +1,24 @@
+<dialog id="finder" aria-label="探す">
+	<input
+		id="finQ"
+		type="text"
+		maxlength="200"
+		role="combobox"
+		aria-expanded="true"
+		aria-controls="finL"
+		aria-label="画面、操作、曲、メモを探す"
+		placeholder="画面、操作、曲、メモを探す"
+		autocomplete="off"
+		spellcheck="false"
+	>
+	<div id="finL" role="listbox" aria-label="見つかったもの"></div>
+	<p class="lb finh">
+		<kbd>↑</kbd>
+		<kbd>↓</kbd>
+		<span>選ぶ</span>
+		<kbd>Enter</kbd>
+		<span>開く</span>
+		<kbd>Esc</kbd>
+		<span>閉じる</span>
+	</p>
+</dialog>

@@ -1,0 +1,51 @@
+<dialog id="keymode" tabindex="-1" aria-label="キーボードモード">
+	<header class="bar kmh">
+		<button id="kmPlay" class="go" data-ic="play" aria-label="再生" title="伴奏を流す / 止める (Enter)"></button>
+		<button id="kmRec" class="rec" data-ic="rec" title="弾いた音を DTM のクリップに録る (Shift Enter)">録音</button>
+		<select id="kmSound" aria-label="音色"></select>
+		<div class="seg">
+			<select id="kmKey" aria-label="キー"></select>
+			<select id="kmScale" aria-label="スケール"></select>
+		</div>
+		<span id="kmBpm" class="lb"></span>
+		<span class="push"></span>
+		<button id="kmHelpB" data-ic="help" aria-label="キーの使い方"></button>
+		<button id="kmX" data-ic="x" aria-label="閉じる" title="閉じる (Esc)"></button>
+	</header>
+	<div class="bar kmt">
+		<div class="seg" id="kmModes" role="group" aria-label="弾き方">
+			<button data-km="piano" title="PC のキーを、2段の鍵盤として使う">ピアノ</button>
+			<button data-km="scale" title="選んだキーの音だけが並ぶ。どれを押しても外れない">スケール</button>
+			<button data-km="chord" title="1つのキーで、和音が鳴る">コード</button>
+		</div>
+		<button id="kmArp" title="押している音を、順番にくり返し鳴らす">アルペジオ</button>
+		<div class="seg kmarp">
+			<select id="kmArpWay" aria-label="アルペジオの順番"></select>
+			<select id="kmArpRate" aria-label="アルペジオの速さ"></select>
+			<select id="kmArpOct" aria-label="アルペジオの広さ"></select>
+		</div>
+		<button id="kmHold" title="押している間、音をのばす (Space)">サステイン</button>
+		<button id="kmStep" title="弾いた音を、1つずつピアノロールに置いていく。リズムに合わせなくてよい">
+			1音ずつ入力
+		</button>
+		<div class="seg kmstep">
+			<select id="kmLen" aria-label="置く音の長さ"></select>
+			<button id="kmBack" data-ic="undo" aria-label="1つ戻る" title="1つ戻って消す (Backspace)"></button>
+			<button id="kmRest" title="休符を入れる (→)">休符</button>
+		</div>
+		<div class="seg push">
+			<button id="kmDown" data-ic="minus" aria-label="1オクターブ下げる" title="1オクターブ下げる (←)"></button>
+			<button id="kmOct" disabled></button>
+			<button id="kmUp" data-ic="plus" aria-label="1オクターブ上げる" title="1オクターブ上げる (Shift →)"></button>
+		</div>
+	</div>
+	<div class="kms">
+		<canvas id="kmFall" aria-hidden="true"></canvas>
+		<div class="kmn" role="status">
+			<b id="kmName"></b><span id="kmNotes"></span>
+		</div>
+		<p id="kmSay" class="lb"></p>
+	</div>
+	<div id="kmChords" class="kmc"></div>
+	<canvas id="kmKeys" aria-label="鍵盤。押すと鳴り、手前を押すほど強く鳴る"></canvas>
+</dialog>

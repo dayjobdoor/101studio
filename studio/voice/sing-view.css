@@ -1,0 +1,84 @@
+/* The singing view: the words have the window, what works it stands below them */
+#sing {
+	width: 94vw;
+	max-width: none;
+	height: 92vh;
+	max-height: none;
+	padding: 14px 18px 16px;
+	overflow: hidden;
+}
+#sing[open] {
+	display: grid;
+	grid-template-rows: auto minmax(0, 1fr) auto auto auto;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 10px;
+}
+#singH {
+	flex: 1;
+	min-width: 0;
+	margin: 0;
+	overflow: hidden;
+	font-size: 14px;
+	font-weight: 600;
+	color: var(--mute);
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+#singX {
+	min-width: 40px;
+	background: none;
+}
+#singT {
+	display: grid;
+	align-content: safe center;
+	gap: 0.35em;
+	padding: 12px 8px;
+	overflow: auto;
+	overscroll-behavior: contain;
+	text-align: center;
+	white-space: pre-wrap;
+	font:
+		600 clamp(24px, 4.6vw, 60px) / 1.4 -apple-system,
+		"Hiragino Sans",
+		sans-serif;
+}
+/* The line that is sung stands in the middle, also the first and the last one. */
+.timed #singT {
+	align-content: start;
+	padding-block: 28vh;
+	mask: linear-gradient(#0000, #000 16%, #000 84%, #0000);
+}
+#singT p {
+	margin: 0;
+	color: var(--ink);
+	text-wrap: balance;
+	overflow-wrap: anywhere;
+}
+.timed #singT p {
+	color: #7d858f;
+	cursor: pointer;
+	transition: color 0.15s;
+}
+.timed #singT .past {
+	color: #565d66;
+}
+.timed #singT .now {
+	color: #fff;
+}
+#singN {
+	margin: 0;
+	text-align: center;
+	white-space: normal;
+}
+#singC button {
+	min-height: 44px;
+	padding: 0 16px;
+}
+#singR {
+	color: #fff;
+	background: var(--rec);
+	font-weight: 600;
+}
+#singR:not(:disabled):hover {
+	background: color-mix(in oklab, var(--rec), #fff 12%);
+}

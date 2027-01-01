@@ -1,0 +1,65 @@
+<dialog id="ytDlg" aria-labelledby="ytT">
+	<header class="yth">
+		<div>
+			<h2 id="ytT">曲を聴いて調べる・YouTube 検索</h2>
+			<p class="lb">マイクやデッキの音から曲を探し、YouTube からそのまま再生・取り込みできます</p>
+		</div>
+		<button type="button" id="ytX" data-ic="x" aria-label="閉じる" title="閉じる (Esc)"></button>
+	</header>
+	<div class="ytb">
+		<section class="ytbox" aria-label="曲を聴かせて調べる">
+			<div class="bar">
+				<button type="button" id="ytMic" class="on hot" data-ic="ear" title="マイクで8秒間聴いて曲名を調べます">
+					マイクで聴く（8秒）
+				</button>
+				<button type="button" id="ytDeckA" style="color:var(--a)" title="デッキAの音を解析して調べる">
+					デッキA
+				</button>
+				<button type="button" id="ytDeckB" style="color:var(--b)" title="デッキBの音を解析して調べる">
+					デッキB
+				</button>
+				<button type="button" id="ytFileB" data-ic="wave" title="音声ファイルを渡して調べる">ファイル</button>
+				<button type="button" id="ytApiB" class="push" title="無料枠のある外部曲名認識 API（AudD）の設定">
+					外部認識 API
+				</button>
+				<input id="ytFile" type="file" accept="audio/*" hidden>
+			</div>
+			<div id="ytApiRow" class="ytapi" hidden>
+				<div class="bar">
+					<input
+						id="ytApiTok"
+						type="password"
+						autocomplete="off"
+						placeholder="AudD のトークン"
+						aria-label="外部認識 API トークン"
+						style="flex:1 1 200px"
+					>
+					<button type="button" id="ytApiSave">保存</button>
+				</div>
+				<p class="lb" style="white-space:normal;margin:4px 0 0">
+					手持ちの曲に一致しないとき、聴いた音（最長12秒）を AudD に送って調べます。送る前に確認します。トークンは
+					dashboard.audd.io で取得でき、なくても試用枠で使えます。この Mac
+					の、あなただけが読めるファイルに保存します。
+				</p>
+			</div>
+			<p id="ytEarS" class="lb" role="status" style="white-space:normal;margin:6px 0 0"></p>
+			<div id="ytEarR" class="ytr"></div>
+		</section>
+
+		<section class="ytbox" aria-label="YouTube 検索と再生">
+			<div class="bar">
+				<input
+					id="ytQ"
+					type="text"
+					maxlength="240"
+					placeholder="曲名・アーティスト・歌詞の一部で YouTube 検索"
+					aria-label="YouTube 検索"
+					style="flex:1 1 180px"
+				>
+				<button type="button" id="ytGo" class="on go" data-ic="video">YouTube 検索</button>
+			</div>
+			<p id="ytS" class="lb" role="status" style="white-space:normal;margin:6px 0 0"></p>
+			<div id="ytList" class="ytl"></div>
+		</section>
+	</div>
+</dialog>

@@ -1,0 +1,145 @@
+<div class="view" id="v-pads" hidden>
+	<div class="sam">
+		<section class="panel padp">
+			<div class="lcd">
+				<div>
+					<span id="lName"></span><span id="lInfo"></span>
+				</div>
+				<canvas id="lWave" aria-label="パッドの波形。左右の線をドラッグで開始と終了を変える"></canvas>
+				<div id="lPar"></div>
+			</div>
+			<div class="pads" id="pads"></div>
+			<div class="bar">
+				<div class="seg" style="flex:1">
+					<button id="bankA" style="flex:1">バンク A</button>
+					<button id="bankB" style="flex:1">バンク B</button>
+				</div>
+				<button id="pStop" data-ic="stop">全停止</button>
+			</div>
+		</section>
+		<section class="panel ctl2">
+			<div class="grp">
+				<div class="sub lb">取り込み</div>
+				<div class="bar">
+					<div class="seg">
+						<button data-cap="A" style="color:var(--a)" aria-label="デッキAから録る">デッキA</button>
+						<button data-cap="B" style="color:var(--b)" aria-label="デッキBから録る">デッキB</button>
+						<select id="capLen" aria-label="録る長さ">
+							<option value="1">1拍</option>
+							<option value="2">2拍</option>
+							<option value="4" selected>4拍</option>
+							<option value="8">8拍</option>
+						</select>
+					</div>
+					<button id="pFile" data-ic="wave">ファイル</button>
+					<input id="pFileIn" type="file" accept="audio/*" hidden>
+				</div>
+				<div class="bar pmine">
+					<select id="pMineSong" aria-label="ブレイクを探す曲" style="flex:1;min-width:130px"></select>
+					<button
+						id="pMineB"
+						class="on hot"
+						data-ic="mine"
+						title="曲からおすすめのブレイクポイントとループを自動提案します"
+					>
+						ブレイク提案
+					</button>
+					<button id="pMineUp" title="手元の曲ファイルを渡しておすすめブレイクを提案">曲を渡す</button>
+					<input id="pMineFile" type="file" accept="audio/*" hidden>
+				</div>
+			</div>
+			<div class="grp">
+				<div class="sub lb">パッド</div>
+				<div class="k4 hot" id="knobs"></div>
+				<div class="seg full hot" id="pMode"></div>
+				<div class="bar">
+					<button id="pChop" data-ic="cut" style="flex:1" title="同じ長さに16分割して、バンクBへ">16分割</button>
+					<button id="pHits" style="flex:1" title="音の頭を見つけて分け、バンクBへ">頭で分割</button>
+					<button id="pUndo" data-ic="undo">戻す</button>
+				</div>
+			</div>
+			<div class="grp">
+				<div class="sub lb">演奏</div>
+				<div class="bar perf hot">
+					<span class="lb">リピート</span>
+					<div class="seg" id="pRep" title="パッドを押している間、この間隔で鳴らし続ける"></div>
+					<label class="bar" title="選んだパッドの音を、16個のパッドに段階をつけて並べる">
+						<span class="lb">16レベル</span>
+						<select id="pLev" aria-label="16レベル"></select>
+					</label>
+				</div>
+			</div>
+			<div class="grp">
+				<div class="sub lb">エフェクト（全パッド）</div>
+				<div class="k4 hot" id="fx"></div>
+			</div>
+		</section>
+	</div>
+	<section class="panel seqp">
+		<div class="bar">
+			<div class="seg">
+				<button
+					id="sPlay"
+					class="go"
+					aria-label="パターン再生"
+					title="再生 / 停止 (Space)"
+					style="min-width:48px"
+				></button>
+				<button
+					id="sRec"
+					class="rec"
+					data-ic="rec"
+					aria-label="録音"
+					title="叩いて録音"
+					style="color:var(--rec);min-width:48px"
+				></button>
+			</div>
+			<button
+				id="sSync"
+				class="hot"
+				data-ic="link"
+				aria-label="デッキに同期"
+				title="流れている曲の拍とテンポに合わせる"
+			>
+				同期
+			</button>
+			<span id="sBpm" class="lb"></span>
+			<select id="sLen" aria-label="パターンの長さ">
+				<option value="1">1小節</option>
+				<option value="2">2小節</option>
+				<option value="4">4小節</option>
+			</select>
+			<span id="sPages" class="seg"></span><span id="sSlots" class="seg slots"></span>
+			<button id="sChain" title="パターンを順番に演奏する">つなげる</button>
+			<div class="mnu up" data-menu>
+				<button class="mnb">パターン</button>
+				<div class="mnp">
+					<button id="sKeep">直前の演奏をパターンに残す</button>
+					<button id="sCopy">空いている枠に複製</button>
+					<button id="pPrint">全体を1つの音にしてパッドへ</button>
+				</div>
+			</div>
+			<select id="sPre" aria-label="ビートを選ぶ" title="土台のパターンを入れる"></select>
+			<label class="swg hot">
+				<span class="lb">スイング</span>
+				<input id="sSwing" class="f h" type="range" min="0" max="60" value="0" aria-label="スイング">
+				<span id="sSw" class="lb"></span>
+			</label>
+			<div class="bar push">
+				<button
+					id="sClr"
+					data-ic="del"
+					aria-label="選んだパッドの音符を消す"
+					title="選んだパッドの音符を消す"
+				></button>
+				<button id="sDaw" data-ic="send" aria-label="DTM に並べる" title="このパターンを DTM のトラックに並べる">
+					DTMへ
+				</button>
+			</div>
+		</div>
+		<div class="steps" id="steps"></div>
+		<div class="pattw">
+			<canvas id="patt" aria-label="パターン全体。行をクリックするとパッドを選ぶ"></canvas>
+		</div>
+	</section>
+</div>

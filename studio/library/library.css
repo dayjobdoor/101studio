@@ -1,0 +1,727 @@
+/* the song list: stars, hearts, columns, several songs at once */
+.libr .scr {
+	container: songs / inline-size;
+}
+.stars {
+	display: inline-flex;
+	vertical-align: middle;
+}
+.stars button {
+	min-width: 0;
+	min-height: 28px;
+	padding: 0 1px;
+	margin: 0;
+	background: none;
+	border: 0;
+	color: var(--line);
+}
+.stars svg {
+	width: 14px;
+	height: 14px;
+}
+.stars button.lit {
+	color: var(--cue);
+}
+/* Up to the star under the pointer: what a press will give. */
+.stars:hover button:not(:hover ~ button) {
+	color: color-mix(in oklab, var(--cue), var(--ink) 25%);
+}
+tbody tr:not(:hover, .sel, .pick) .stars:not(:has(.lit), :focus-within) {
+	opacity: 0.55;
+}
+.heart {
+	min-width: 28px;
+	min-height: 28px;
+	padding: 0;
+	background: none !important;
+	border: 0;
+	color: var(--line);
+}
+.heart svg {
+	width: 15px;
+	height: 15px;
+}
+.heart:hover {
+	color: var(--mute);
+}
+.heart.on,
+.heart[aria-pressed="true"] {
+	color: var(--rec) !important;
+}
+td.c-fav,
+td.c-rate {
+	padding: 0 2px;
+}
+td.c-bpm,
+td.c-len,
+td.c-plays,
+td.c-last,
+td.c-year,
+td.c-loud {
+	font-variant-numeric: tabular-nums;
+}
+td.c-plays,
+td.c-last,
+td.c-genre,
+td.c-year,
+td.c-loud,
+td.c-len {
+	color: var(--mute);
+}
+tbody tr.pick td {
+	background: color-mix(in oklab, var(--a) 14%, #0000);
+}
+.picked {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px 10px;
+	align-items: center;
+	margin-top: 8px;
+	padding: 6px 10px;
+	border-radius: 9px;
+	background: color-mix(in oklab, var(--a) 12%, var(--panel));
+}
+.picked button:not(.stars button, .heart) {
+	min-height: 30px;
+}
+/* The least needed columns go first. */
+@container songs (max-width: 860px) {
+	.c-last,
+	.c-genre,
+	.c-year,
+	.c-loud {
+		display: none;
+	}
+}
+@container songs (max-width: 700px) {
+	.c-plays,
+	.c-len {
+		display: none;
+	}
+}
+@container songs (max-width: 600px) {
+	.c-rate {
+		display: none;
+	}
+}
+@container songs (max-width: 430px) {
+	.c-fav {
+		display: none;
+	}
+}
+/* the song sheet */
+#song {
+	width: min(860px, 96vw);
+	max-width: none;
+	max-height: 94vh;
+	padding: 0;
+	overflow: hidden;
+}
+#song[open] {
+	display: grid;
+	grid-template-rows: auto minmax(0, 1fr) auto;
+}
+.sgh {
+	display: flex;
+	gap: 14px;
+	align-items: flex-start;
+	justify-content: space-between;
+	padding: 18px 20px 12px;
+}
+.sgh h2 {
+	margin: 0;
+	overflow-wrap: anywhere;
+}
+.sgh p {
+	margin: 2px 0 0;
+	white-space: normal;
+	overflow-wrap: anywhere;
+}
+#sgX {
+	flex: none;
+	width: 36px;
+	padding: 0;
+	background: none;
+}
+.sgb {
+	display: grid;
+	grid-template-columns: 200px minmax(0, 1fr);
+	gap: 20px;
+	padding: 4px 20px 18px;
+	overflow: auto;
+	overscroll-behavior: contain;
+}
+.sga {
+	display: grid;
+	gap: 10px;
+	align-content: start;
+}
+.sgart {
+	display: grid;
+	place-items: center;
+	aspect-ratio: 1;
+	overflow: hidden;
+	border-radius: 10px;
+	background: var(--well);
+	box-shadow: inset 0 0 0 1px var(--edge);
+}
+.sgart img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+.sgart span {
+	color: var(--line);
+}
+.sgart svg {
+	width: 44px;
+	height: 44px;
+}
+.sgab button:first-child {
+	flex: 1;
+}
+.sgr {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 4px 6px;
+	border-radius: 9px;
+	background: var(--key2);
+}
+.sgr .stars svg {
+	width: 21px;
+	height: 21px;
+}
+.sgr .stars button,
+.sgr .heart {
+	min-height: 36px;
+}
+.sgr .heart svg {
+	width: 21px;
+	height: 21px;
+}
+.sgp {
+	display: grid;
+	grid-template-columns: 1fr 32px 58px 32px;
+	gap: 4px;
+	align-items: center;
+}
+.sgp button {
+	min-height: 32px;
+	padding: 0;
+}
+.sgp input {
+	width: 100%;
+	min-height: 32px;
+	text-align: center;
+	font-variant-numeric: tabular-nums;
+}
+#sgLast {
+	margin: 0;
+	white-space: normal;
+}
+.sgm {
+	min-width: 0;
+}
+.sgf {
+	display: grid;
+	grid-template-columns: repeat(5, minmax(0, 1fr));
+	gap: 10px;
+	margin: 0;
+}
+.sgf label {
+	display: grid;
+	gap: 3px;
+	font-size: 11.5px;
+	color: var(--mute);
+}
+.sgf label.w {
+	grid-column: 1 / -1;
+}
+.sgf label.w2 {
+	grid-column: span 3;
+}
+.sgf label.w3 {
+	grid-column: span 2;
+}
+.sgf input,
+.sgf textarea {
+	width: 100%;
+	min-height: 36px;
+}
+.sgf textarea {
+	padding: 8px 10px;
+	background: var(--well);
+	border: 1px solid var(--edge);
+	border-radius: var(--r);
+	resize: vertical;
+	color: var(--ink);
+	font: inherit;
+	line-height: 1.55;
+}
+.sgf input.fresh,
+.sgf textarea.fresh {
+	animation: sgfresh 1.8s ease-out;
+}
+.sglh {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+}
+.sglh button {
+	min-height: 26px;
+	padding: 0 8px;
+	font-size: 11px;
+}
+.sgdk {
+	margin-top: 8px;
+}
+.sgdk input {
+	flex: 1 1 240px;
+	min-height: 34px;
+	padding: 0 10px;
+	background: var(--well);
+	border: 1px solid var(--edge);
+	border-radius: var(--r);
+}
+.sgsrc {
+	padding: 2px 7px;
+	border-radius: 99px;
+	background: var(--key2);
+	font-size: 10.5px;
+}
+.sgsrc.discogs {
+	color: var(--cue);
+	background: color-mix(in oklab, var(--cue) 16%, var(--key2));
+}
+.sgsrc.itunes {
+	color: var(--a);
+	background: color-mix(in oklab, var(--a) 16%, var(--key2));
+}
+.sgsrc.musicbrainz {
+	color: var(--go);
+	background: color-mix(in oklab, var(--go) 16%, var(--key2));
+}
+@keyframes sgfresh {
+	0%,
+	40% {
+		box-shadow: 0 0 0 2px var(--go);
+	}
+}
+.sgs {
+	margin-top: 16px;
+}
+#sgFindS {
+	flex: 1 1 200px;
+	white-space: normal;
+}
+.sgl {
+	display: grid;
+	gap: 2px;
+	margin-top: 8px;
+}
+.sgl:empty {
+	display: none;
+}
+.sgo {
+	display: grid;
+	grid-template-columns: 44px minmax(0, 1fr) auto auto;
+	gap: 12px;
+	align-items: center;
+	width: 100%;
+	min-height: 54px;
+	padding: 5px 10px 5px 5px;
+	text-align: left;
+	background: none;
+	border-radius: 9px;
+}
+.sgo:hover,
+.sgo:focus-visible {
+	background: var(--key2);
+}
+.sgo > span:nth-child(2) {
+	display: grid;
+	min-width: 0;
+}
+.sgo b,
+.sgo span small {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.sgo small {
+	color: var(--mute);
+	font-weight: 400;
+}
+.sgo small.warn {
+	color: var(--cue);
+}
+.sgc {
+	display: grid;
+	place-items: center;
+	width: 44px;
+	height: 44px;
+	overflow: hidden;
+	border-radius: 6px;
+	color: var(--line);
+	background: var(--well);
+}
+.sgc img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+#sgMore h3 {
+	margin: 18px 0 6px;
+}
+.sgz {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	align-items: center;
+	padding: 12px 20px;
+	border-top: 1px solid var(--edge);
+	background: var(--panel);
+}
+.sgz button {
+	min-height: 40px;
+}
+#sgSave {
+	min-width: 110px;
+}
+@media (max-width: 640px) {
+	.sgb {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.sga {
+		grid-template-columns: 112px minmax(0, 1fr);
+		column-gap: 14px;
+	}
+	.sgart {
+		grid-row: 1 / span 4;
+		align-self: start;
+	}
+	.sgab {
+		order: 1;
+	}
+	.sgf {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+	.sgo {
+		grid-template-columns: 44px minmax(0, 1fr) auto;
+	}
+	.sgo > small:last-child {
+		display: none;
+	}
+	.sgz .push {
+		display: none;
+	}
+	.sgz button {
+		flex: 1;
+	}
+	#sgBack {
+		order: 1;
+		flex-basis: 100%;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.sgf input.fresh {
+		animation: none;
+		box-shadow: 0 0 0 1px var(--go);
+	}
+}
+/* one loudness for every song */
+.lvs {
+	grid-column: 1 / -1;
+	flex: 1 1 100%;
+	margin: 0;
+	white-space: normal;
+}
+.lvc {
+	--to: 60%;
+	position: relative;
+	display: flex;
+	grid-column: 1 / -1;
+	flex: 1 1 100%;
+	gap: 1px;
+	align-items: flex-end;
+	height: 120px;
+	padding: 0 2px;
+	border-radius: 9px;
+	overflow: hidden;
+	background: var(--well);
+}
+.lvc::after {
+	content: "";
+	position: absolute;
+	inset: auto 0 var(--to);
+	border-top: 1px dashed var(--ink);
+	opacity: 0.7;
+}
+.lvc.off::after {
+	display: none;
+}
+.lvc i {
+	position: relative;
+	flex: 1;
+	min-width: 1px;
+	height: 100%;
+}
+/* the bar: as it will play; the notch: as the file is */
+.lvc i::before,
+.lvc i::after {
+	content: "";
+	position: absolute;
+	inset: auto 0 0;
+}
+.lvc i::before {
+	height: var(--now);
+	border-radius: 2px 2px 0 0;
+	background: var(--go);
+	transition: height 0.35s;
+}
+.lvc i::after {
+	bottom: var(--was);
+	height: 2px;
+	background: var(--ink);
+	box-shadow: 0 0 0 1px var(--well);
+}
+.lvc i.short::before {
+	background: var(--cue);
+}
+.lvc.off i::before {
+	background: var(--mute);
+}
+.fk > .wide {
+	grid-column: 1 / -1;
+}
+.vers {
+	grid-column: 1 / -1;
+	width: 100%;
+	min-width: 0;
+}
+.vers .ar {
+	display: flex;
+	align-items: center;
+}
+.vers .arn {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	justify-items: start;
+	flex: 1;
+	gap: 2px;
+	min-width: 0;
+	height: auto;
+	padding: 7px 10px;
+	text-align: left;
+}
+.vers .ar .x {
+	position: static;
+	flex: none;
+}
+
+/* The songs' own pictures in the list. Without any, the names begin at the edge as before. */
+.cov {
+	display: inline-block;
+	width: 0;
+	height: 26px;
+	vertical-align: middle;
+	background: center / cover;
+	border-radius: 4px;
+}
+.covered .cov {
+	width: 26px;
+	margin-right: 9px;
+}
+
+/* Break-point recommender waveform map & sampler trigger */
+.mnh {
+	display: flex;
+	gap: 12px;
+	align-items: flex-start;
+	justify-content: space-between;
+	margin-bottom: 10px;
+}
+.mnh h2 {
+	margin: 0;
+}
+.mnh p {
+	margin: 2px 0 0;
+}
+.mnmap {
+	display: grid;
+	gap: 6px;
+	margin-bottom: 12px;
+	padding: 8px;
+	border-radius: 10px;
+	background: var(--well);
+	border: 1px solid var(--edge);
+}
+#mineWave {
+	height: 82px;
+	cursor: pointer;
+}
+.mnleg {
+	gap: 10px;
+	font-size: 11px;
+}
+.mndot {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	color: var(--mute);
+}
+.mndot::before {
+	content: "";
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+}
+.mndot.brk::before {
+	background: var(--hot);
+}
+.mndot.lop::before {
+	background: var(--a);
+}
+.mndot.sht::before {
+	background: var(--go);
+}
+.pmine {
+	margin-top: 6px;
+}
+
+/* Song recognition & YouTube search dialog */
+#ytDlg {
+	width: min(760px, 95vw);
+	max-width: none;
+	max-height: 92vh;
+	padding: 0;
+	overflow: hidden;
+}
+#ytDlg[open] {
+	display: grid;
+	grid-template-rows: auto minmax(0, 1fr);
+}
+.yth {
+	display: flex;
+	gap: 12px;
+	align-items: flex-start;
+	justify-content: space-between;
+	padding: 16px 18px 12px;
+	border-bottom: 1px solid var(--edge);
+}
+.yth > div {
+	min-width: 0;
+}
+.yth h2 {
+	margin: 0;
+	font-size: 16px;
+	overflow-wrap: anywhere;
+}
+.yth p {
+	margin: 2px 0 0;
+	white-space: normal;
+}
+#ytX {
+	flex: none;
+	width: 36px;
+	padding: 0;
+	background: none;
+}
+.ytb {
+	display: grid;
+	gap: 12px;
+	padding: 14px 18px 18px;
+	overflow: auto;
+	overscroll-behavior: contain;
+}
+.ytbox {
+	padding: 12px;
+	border-radius: 10px;
+	background: var(--key2);
+	border: 1px solid var(--edge);
+}
+.ytapi {
+	margin-top: 8px;
+	padding: 8px 10px;
+	border-radius: 8px;
+	background: var(--panel);
+	border: 1px solid var(--edge);
+}
+.ytapi input {
+	min-height: 34px;
+	padding: 0 10px;
+	background: var(--well);
+	border: 1px solid var(--edge);
+	border-radius: var(--r);
+}
+.ytmatch {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	align-items: center;
+	justify-content: space-between;
+	margin-top: 10px;
+	padding: 10px 12px;
+	border-radius: 8px;
+	background: color-mix(in oklab, var(--go) 14%, var(--panel));
+	border: 1px solid color-mix(in oklab, var(--go) 38%, var(--edge));
+}
+.ytmatch > div:first-child {
+	display: grid;
+	gap: 2px;
+	min-width: 0;
+}
+.ytl {
+	display: grid;
+	gap: 6px;
+	margin-top: 10px;
+}
+.ytl:empty {
+	display: none;
+}
+.ytrow {
+	display: grid;
+	grid-template-columns: 72px minmax(0, 1fr) auto;
+	gap: 10px;
+	align-items: center;
+	padding: 6px 8px;
+	border-radius: 8px;
+	background: var(--panel);
+	border: 1px solid var(--edge);
+}
+@media (max-width: 600px) {
+	.ytrow {
+		grid-template-columns: 56px minmax(0, 1fr);
+	}
+	.ytrow > .bar {
+		grid-column: 1 / -1;
+	}
+}
+.ytth {
+	display: grid;
+	place-items: center;
+	width: 72px;
+	height: 44px;
+	border-radius: 6px;
+	overflow: hidden;
+	background: var(--well);
+	color: var(--mute);
+}
+.ytth img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+.ytmeta {
+	display: grid;
+	gap: 2px;
+	min-width: 0;
+}
+.ytmeta b {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	font-size: 13px;
+}

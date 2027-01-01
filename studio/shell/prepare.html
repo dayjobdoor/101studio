@@ -1,0 +1,28 @@
+<dialog id="prep" aria-label="本番前の準備">
+	<h2>本番前の準備</h2>
+	<h3>1. 音の出口</h3>
+	<p>
+		Mac のコントロールセンター →「サウンド」で Bluetooth スピーカーを選び、テスト音が<b>そこから</b>鳴るか確かめます。
+	</p>
+	<button id="pTest">テスト音を鳴らす</button>
+	<h3>2. Bluetooth の遅れ</h3>
+	<p>
+		Bluetooth は音が遅れて届きます。測ると、波形と拍の表示が<b
+			>聞こえる音</b
+		>に合います。「測る」を押し、聞こえた音に合わせて8回叩いてください。
+	</p>
+	<div class="bar">
+		<button id="pTap" class="on hot" style="min-height:52px;min-width:210px">測る</button>
+		<span id="pLatV"></span>
+		<button id="pAuto">自動に戻す</button>
+	</div>
+	<input id="pLat" class="f h" type="range" min="0" max="600" step="5" aria-label="遅れ（ミリ秒）">
+	<h3>3. 曲</h3>
+	<p id="pSongs"></p>
+	<h3>4. Mac</h3>
+	<p>電源をつなぎ、通知をオフ（集中モード）に。再生中は画面が眠らないようにします。Mac のふたは閉じないでください。</p>
+	<p class="lb" style="white-space:normal">
+		次の曲をヘッドホンで聴くには、右上の「機器」でつなぎ方を選びます。4つ以上の出口がある機器か、左右に分ける分配ケーブルが必要です。席を外すときは「おまかせDJ」を使えます。
+	</p>
+	<button id="prepX">閉じる</button>
+</dialog>

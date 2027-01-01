@@ -1,0 +1,52 @@
+<dialog id="tune" aria-label="調律">
+	<h2>調律</h2>
+	<h3>基準の A</h3>
+	<p>流れる曲も、作る音も、選んだ高さにそろえます。テンポは変わりません。</p>
+	<div class="bar">
+		<div class="seg" style="flex-wrap:wrap">
+			<button data-a4="0">もとのまま</button>
+			<button data-a4="432">432</button>
+			<button data-a4="440">440</button>
+			<button data-a4="442">442</button>
+			<button data-a4="444">444</button>
+		</div>
+		<label class="bpmf" style="height:34px">
+			<input id="tA" type="text" inputmode="decimal" style="width:52px" aria-label="基準の A（Hz）">
+			<span class="lb">Hz</span>
+		</label>
+	</div>
+	<label class="ck">
+		<input id="tFit" type="checkbox">
+		曲ごとのずれも直す（古いレコードは 440 からずれていることがあります）
+	</label>
+	<p id="tDecks" class="lb" style="white-space:pre-line"></p>
+	<h3>純正律</h3>
+	<p>
+		和音のうなりが消える、整数比の音程です。<b
+			>DTM のメロディ、内蔵曲、Pi が作った曲</b
+		>に効きます。録音された曲の中の和音は、あとから純正律には直せません。
+	</p>
+	<div class="bar">
+		<button id="tJust"></button>
+		<label class="bar">
+			<span class="lb">主音</span>
+			<select id="tRoot" aria-label="純正律の主音">
+				<option value="">曲のキー</option>
+				<option value="0">C</option>
+				<option value="1">C♯</option>
+				<option value="2">D</option>
+				<option value="3">E♭</option>
+				<option value="4">E</option>
+				<option value="5">F</option>
+				<option value="6">F♯</option>
+				<option value="7">G</option>
+				<option value="8">A♭</option>
+				<option value="9">A</option>
+				<option value="10">B♭</option>
+				<option value="11">B</option>
+			</select>
+		</label>
+	</div>
+	<p class="lb" style="white-space:normal">内蔵曲と Pi の曲は、次に読み込んだときに変わります。</p>
+	<button id="tuneX" style="margin-top:8px">閉じる</button>
+</dialog>

@@ -1,0 +1,47 @@
+<div class="view" id="v-home" hidden>
+	<section id="hHero" class="hero" aria-labelledby="hName">
+		<img id="hPic" alt="" hidden>
+		<div class="herot">
+			<button id="hPlay" class="go" hidden></button>
+			<div class="heron">
+				<div class="bar">
+					<h2 id="hName"></h2>
+					<button id="hRen" class="x" data-ic="pen" aria-label="曲の名前を変える" title="名前を変える"></button>
+				</div>
+				<p id="hInfo"></p>
+			</div>
+			<button id="hVer" title="前の版に戻す。10分ごとに自動で残ります">前の版</button>
+		</div>
+		<div id="hArr" role="slider" tabindex="0" aria-label="曲の位置" aria-valuemin="0" title="押した所から流す" hidden>
+			<canvas></canvas>
+			<i></i>
+		</div>
+		<div id="hActs" class="bar"></div>
+	</section>
+	<section id="hDoors" class="doors" aria-label="できること"></section>
+	<div class="hm2" id="hSong">
+		<section class="panel" id="hWay" aria-label="曲を仕上げるまで">
+			<div class="bar hmh">
+				<h3>曲を仕上げるまで</h3>
+				<span id="hDone" class="lb"></span>
+				<select id="hLyr" class="push" aria-label="この曲の歌詞"></select>
+			</div>
+			<div id="hSteps" class="stepsl"></div>
+		</section>
+		<div class="hmr">
+			<section class="panel" aria-label="作った曲" id="hSongs">
+				<div class="bar hmh">
+					<h3>作った曲</h3>
+					<button id="hNew" class="push" data-ic="plus">新しい曲</button>
+				</div>
+				<div id="hList"></div>
+			</section>
+			<section class="panel" id="hPlayed" aria-label="最近流した曲" hidden>
+				<div class="bar hmh">
+					<h3>最近流した曲</h3>
+				</div>
+				<div id="hPlayedL"></div>
+			</section>
+		</div>
+	</div>
+</div>

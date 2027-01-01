@@ -1,0 +1,30 @@
+name: Something is wrong / うまく動かない
+description: English or Japanese. 日本語でも英語でもどうぞ。
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What did you do, and what happened? / 何をしたら、どうなりましたか
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect? / どうなるはずでしたか
+  - type: input
+    id: version
+    attributes:
+      label: Version of 101 Studio, and of macOS / 101 Studio と macOS の版
+      placeholder: 0.1.0, macOS 26.1
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where do you use it? / どこで使っていますか
+      options: [Pi Roam, The Mac app, The browser]
+  - type: input
+    id: gear
+    attributes:
+      label: Controllers and interfaces, if it is about them / 機器の話なら、その機種

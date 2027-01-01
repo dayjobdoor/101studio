@@ -1,0 +1,167 @@
+<dialog id="song" aria-labelledby="sgT">
+	<header class="sgh">
+		<div>
+			<h2 id="sgT"></h2>
+			<p id="sgI" class="lb"></p>
+		</div>
+		<button id="sgX" data-ic="x" aria-label="閉じる" title="閉じる (Esc)"></button>
+	</header>
+	<div class="sgb">
+		<aside class="sga">
+			<div id="sgArtB" class="sgart">
+				<img id="sgArt" alt="ジャケット" hidden>
+				<span id="sgNoArt" data-ic="wave"></span>
+			</div>
+			<div class="bar sgab">
+				<button id="sgArtIn" title="画像ファイルをジャケットにする">画像を選ぶ</button>
+				<button id="sgArtX" data-ic="del" aria-label="ジャケットを消す" title="ジャケットを消す"></button>
+				<input id="sgArtF" type="file" accept="image/jpeg,image/png" hidden>
+			</div>
+			<div id="sgRate" class="sgr"></div>
+			<div class="sgp">
+				<span class="lb">再生回数</span>
+				<button id="sgPd" data-ic="minus" aria-label="再生回数を減らす"></button>
+				<input id="sgPlays" type="text" inputmode="numeric" maxlength="6" aria-label="再生回数">
+				<button id="sgPu" data-ic="plus" aria-label="再生回数を増やす"></button>
+			</div>
+			<p id="sgLast" class="lb"></p>
+		</aside>
+		<div class="sgm">
+			<div id="sgForm" class="sgf">
+				<label class="w">
+					曲名
+					<input id="sgTitle" type="text" maxlength="200">
+				</label>
+				<label class="w">
+					アーティスト
+					<input id="sgArtist" type="text" maxlength="200">
+				</label>
+				<label class="w">
+					アルバム
+					<input id="sgAlbum" type="text" maxlength="200">
+				</label>
+				<label class="w2">
+					アルバムアーティスト
+					<input id="sgAlbumArtist" type="text" maxlength="200">
+				</label>
+				<label class="w3">
+					レーベル
+					<input id="sgLabel" type="text" maxlength="120">
+				</label>
+				<label>
+					ジャンル
+					<input id="sgGenre" type="text" maxlength="60" list="sgGenres">
+				</label>
+				<label>
+					年<input id="sgYear" type="text" maxlength="4" inputmode="numeric">
+				</label>
+				<label>
+					曲番号
+					<input id="sgTrack" type="text" maxlength="7" placeholder="3/12">
+				</label>
+				<label>
+					BPM
+					<input id="sgBpm" type="text" inputmode="decimal">
+				</label>
+				<label>
+					キー
+					<input id="sgKey" type="text" maxlength="3" placeholder="Am">
+				</label>
+				<label class="w">
+					メモ
+					<input id="sgNote" type="text" maxlength="200">
+				</label>
+				<label class="w" id="sgLyricsL">
+					<span class="sglh">
+						<span>歌詞（ID3 / FLAC タグに埋め込み）</span>
+						<span class="bar">
+							<button type="button" id="sgFindLyr" data-ic="find" title="LRCLIB や歌詞サイトから歌詞を探します">
+								歌詞を探す
+							</button>
+							<button type="button" id="sgToVoice" title="この歌詞を作詞帳にコピーして開きます">作詞帳へ</button>
+						</span>
+					</span>
+					<textarea
+						id="sgLyrics"
+						rows="5"
+						maxlength="25000"
+						placeholder="歌詞を入力、または「歌詞を探す」で取得"
+					></textarea>
+				</label>
+				<datalist id="sgGenres"></datalist>
+			</div>
+			<section id="sgFindB" class="sgs">
+				<div class="bar">
+					<button id="sgFind" data-ic="find" title="Discogs、iTunes、MusicBrainz から曲情報とジャケットを探します">
+						タグをネットで探す
+					</button>
+					<button
+						type="button"
+						id="sgDiscogsB"
+						title="Discogs API の無料トークンを設定すると、レコード情報・レーベル・高画質ジャケットも検索できます"
+					>
+						Discogs 設定
+					</button>
+					<span id="sgFindS" class="lb" role="status"></span>
+				</div>
+				<div id="sgDiscogsRow" class="bar sgdk" hidden>
+					<input
+						id="sgDiscogsTok"
+						type="password"
+						autocomplete="off"
+						placeholder="Discogs のトークン"
+						aria-label="Discogs トークン"
+					>
+					<button type="button" id="sgDiscogsSave">トークンを保存</button>
+				</div>
+				<div id="sgFound" class="sgl"></div>
+			</section>
+			<section id="sgMore">
+				<h3>プレイリスト</h3>
+				<div class="bar" id="sgLists"></div>
+				<h3>この曲から</h3>
+				<div class="bar">
+					<button id="sgEar">試し聴き</button>
+					<button id="sgMine" data-ic="mine">ネタを探す</button>
+					<button id="sgDub" data-ic="cut">DUB用に3つに分ける</button>
+					<button id="sgOut" data-ic="down" title="タグを書き込んだ MP3 のコピーを保存">コピーを書き出す</button>
+					<button id="sgDel" data-ic="del">削除</button>
+				</div>
+				<div id="sgLossless" class="sglos">
+					<h3>ロスレス変換・無劣化音量調整</h3>
+					<div class="bar">
+						<select id="sgConvFmt" aria-label="変換先のロスレス形式">
+							<option value="flac">FLAC（元のビット深度を維持）</option>
+							<option value="alac">ALAC .m4a（Apple Lossless）</option>
+							<option value="aiff">AIFF 16-bit（CDJ・タグ対応）</option>
+							<option value="wav">WAV 16-bit</option>
+							<option value="flac24">FLAC 24-bit（ハイレゾ）</option>
+							<option value="aiff24">AIFF 24-bit（ハイレゾ・CDJ対応）</option>
+							<option value="wav24">WAV 24-bit（ハイレゾ）</option>
+						</select>
+						<button
+							type="button"
+							id="sgConvB"
+							title="元のサンプルレート・タグ・ジャケットを保ったままロスレス形式で別名保存"
+						>
+							ロスレス変換して保存
+						</button>
+						<button
+							type="button"
+							id="sgMp3GainB"
+							title="再エンコードなし・±1.5dB 刻みのビットストリーム書き換えで目標音量に合わせた MP3 コピーを保存（CDJ・非対応機器向け）"
+						>
+							MP3 無劣化音量コピー
+						</button>
+					</div>
+				</div>
+			</section>
+		</div>
+	</div>
+	<footer class="sgz">
+		<button id="sgBack" title="最後に書き込んだタグを、書き込む前に戻す">ファイルのタグを戻す</button>
+		<span class="push"></span>
+		<button id="sgFile" title="今の内容を、曲のファイルのタグにも書く。音は変えません">ファイルにも書く</button>
+		<button id="sgSave" class="on hot">保存</button>
+	</footer>
+</dialog>

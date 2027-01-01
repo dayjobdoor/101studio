@@ -1,0 +1,35 @@
+<dialog id="vocal" aria-label="声の編集">
+	<div class="bar voh">
+		<button id="voPlay" class="go" data-ic="play" aria-label="再生" title="再生 / 停止 (Space)"></button>
+		<button
+			id="voLoop"
+			class="am"
+			data-ic="loop"
+			aria-label="このクリップを繰り返す"
+			title="このクリップを繰り返す"
+		></button>
+		<b id="voName"></b>
+		<div id="voModes" class="seg">
+			<button data-vom="takes">テイク</button>
+			<button data-vom="tune">音程</button>
+		</div>
+		<span class="push"></span>
+		<div class="seg">
+			<button id="voSolo" title="ほかのトラックを止めて、この声だけ聴く">声だけ</button>
+			<button id="voAb" title="編集前の録音を聴く。もう一度押すと編集後に戻る">元の声</button>
+		</div>
+		<div class="seg">
+			<button id="voUndo" data-ic="undo" aria-label="戻す" title="元に戻す (⌘Z)"></button>
+			<button id="voRedo" data-ic="redo" aria-label="やり直す" title="やり直す (⌘⇧Z)"></button>
+		</div>
+		<button id="voX" data-ic="x" aria-label="閉じる" title="閉じる (Esc)"></button>
+	</div>
+	<div class="bar" id="voTools"></div>
+	<div class="vob">
+		<div id="voRows" hidden></div>
+		<canvas id="voC" tabindex="0" aria-label="声の編集画面。横が時間、縦が音の高さ"></canvas>
+		<p id="voWait" class="lb" role="status" hidden></p>
+	</div>
+	<div id="voPanel"></div>
+	<p id="voHelp" class="lb"></p>
+</dialog>

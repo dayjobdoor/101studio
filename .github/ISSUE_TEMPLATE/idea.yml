@@ -1,0 +1,10 @@
+name: An idea / こうしてほしい
+description: English or Japanese. 日本語でも英語でもどうぞ。
+labels: [enhancement]
+body:
+  - type: textarea
+    id: want
+    attributes:
+      label: What would you like to do? / 何をしたいですか
+    validations:
+      required: true

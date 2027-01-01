@@ -1,0 +1,156 @@
+<div class="view" id="v-voice" hidden>
+	<div class="seg full">
+		<button data-vs="lyric" class="on" aria-pressed="true">作詞帳</button>
+		<button data-vs="memo">メモ</button>
+		<button data-vs="train">ボイトレ</button>
+		<button data-vs="harp">ハーモニカ</button>
+	</div>
+	<section class="panel" id="vs-lyric">
+		<div class="lyr">
+			<div class="lyl">
+				<button id="lyNew" data-ic="plus">新しい歌詞</button>
+				<div id="lyL"></div>
+			</div>
+			<div id="lyE" class="lye">
+				<div class="bar">
+					<input
+						id="lyT"
+						type="text"
+						maxlength="80"
+						placeholder="タイトル"
+						aria-label="歌詞のタイトル"
+						style="flex:1"
+					>
+					<button id="lyR" class="rec" data-ic="mic" title="この歌詞に録音を添える">
+						<span>録音</span>
+					</button>
+					<button id="lyC">コピー</button>
+					<button id="lyRh1" title="同じ母音で終わる言葉を探す">韻を探す</button>
+					<button id="lySing" title="大きく表示して歌う。曲に合わせて光らせる">歌う</button>
+					<button id="lyDel" data-ic="del" aria-label="この歌詞を削除"></button>
+				</div>
+				<div class="bar">
+					<button data-tag="Intro">Intro</button>
+					<button data-tag="Verse">Verse</button>
+					<button data-tag="Hook">Hook</button>
+					<button data-tag="Chorus">Chorus</button>
+					<button data-tag="Bridge">Bridge</button>
+					<span id="lyM" class="bar"></span><span id="lyI" class="lb push"></span>
+				</div>
+				<div class="lyb">
+					<div id="lyG" aria-hidden="true"></div>
+					<textarea
+						id="lyB"
+						maxlength="20000"
+						spellcheck="false"
+						wrap="off"
+						aria-label="歌詞"
+						placeholder="左の数字は1行の音数、色は同じ母音で終わる行です"
+					></textarea>
+				</div>
+				<aside id="lyP" hidden aria-label="韻を探す">
+					<div class="bar" style="flex-wrap:nowrap">
+						<input
+							id="lyRw"
+							type="text"
+							maxlength="30"
+							placeholder="言葉"
+							aria-label="韻を探す言葉"
+							style="flex:1"
+						>
+						<button id="lyRg" title="カーソルのある行の終わりから探す">この行</button>
+					</div>
+					<div id="lyRh"></div>
+				</aside>
+			</div>
+			<div id="lyN"></div>
+		</div>
+	</section>
+	<section class="panel" id="vs-memo" hidden>
+		<div class="nol">
+			<div class="bar noh">
+				<button id="meR" class="rec"></button>
+				<input id="idF" type="text" placeholder="録音、言葉、歌詞をさがす" aria-label="メモをさがす">
+			</div>
+			<div id="meNow" hidden>
+				<b id="meT" class="big"></b>
+				<canvas id="meC" aria-hidden="true"></canvas>
+			</div>
+			<div class="noq">
+				<textarea
+					id="idT"
+					rows="2"
+					maxlength="4000"
+					placeholder="思いついたことを書く（⌘Enter で残す）"
+					aria-label="アイデア"
+				></textarea>
+				<button id="idK">残す</button>
+			</div>
+			<div id="noF" class="shelf"></div>
+			<div id="meL" class="scr">
+				<div id="idL"></div>
+			</div>
+		</div>
+		<div id="noD"></div>
+	</section>
+	<section class="panel" id="vs-train" hidden>
+		<div class="seg" role="group" aria-label="ボイトレの種類">
+			<button data-tside="say" aria-pressed="true">滑舌</button>
+			<button data-tside="sing" aria-pressed="false">音程</button>
+		</div>
+		<div id="trSay">
+			<div class="bar">
+				<button id="dcGo" class="go big1"></button>
+				<label class="dcspeed">
+					<span class="lb">速さ</span>
+					<input id="dcSpeed" type="range" min="2" max="9" step="0.5" aria-label="速さ">
+					<b id="dcSpeedV"></b>
+				</label>
+				<span id="dcDays" class="lb push"></span>
+			</div>
+			<div id="dcBoard" class="dcboard" lang="ja"></div>
+			<div id="dcStage" class="dcstage" aria-live="polite"></div>
+			<div class="bar">
+				<button id="dcDemo" title="はじめの2回は、Mac の声が一緒に言う">お手本</button>
+				<button id="dcListen" title="抜けた音、弱い音、拍からのずれを聞き取る。正しい音かどうかまでは分かりません">
+					声を聞いて採点
+				</button>
+				<button id="dcFaster" title="1回ごとに少しずつ速くする">だんだん速く</button>
+				<button id="dcEdit" class="push" data-ic="pen">書き直す</button>
+			</div>
+			<p class="gnote">
+				ヘッドホンで。採点は、音の抜け、弱さ、拍からのずれです。発音が正しいかどうかまでは聞き分けられません。
+			</p>
+		</div>
+		<div id="trSing" hidden>
+			<div class="bar">
+				<button id="trGo" class="go big1"></button>
+				<select id="trD" aria-label="練習">
+					<option value="five">5音スケール</option>
+					<option value="long">ロングトーン</option>
+					<option value="arp">アルペジオ</option>
+					<option value="oct">オクターブ</option>
+					<option value="semi">半音の上り下り</option>
+					<option value="minor">マイナー5音</option>
+					<option value="free">チューナー（自由に歌う）</option>
+				</select>
+				<select id="trB" aria-label="速さ">
+					<option value="60">ゆっくり</option>
+					<option value="84" selected>ふつう</option>
+					<option value="112">速い</option>
+				</select>
+				<span id="trN" class="big push"></span>
+			</div>
+			<canvas id="trC" aria-label="声の高さのグラフ。青が目標、線があなたの声"></canvas>
+			<p id="trS" role="status" class="trs">
+				ヘッドホンをつけて「始める」を押すと、お手本の音が流れます。同じ高さで歌ってください。
+			</p>
+			<canvas id="trG" aria-label="これまでの点数" style="height:52px"></canvas>
+			<div class="bar">
+				<button id="trRg">音域を測る</button>
+				<span class="lb" id="trR"></span><span class="lb push" id="trH"></span>
+			</div>
+		</div>
+	</section>
+	<!-- include harp/harp.html -->
+</div>

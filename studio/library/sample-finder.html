@@ -1,0 +1,23 @@
+<dialog id="mine" aria-label="ネタを探す">
+	<header class="mnh">
+		<div>
+			<h2 id="mineT"></h2>
+			<p id="mineI" class="lb" role="status" style="white-space:normal"></p>
+		</div>
+		<button id="mineX" data-ic="x" aria-label="閉じる" title="閉じる (Esc)"></button>
+	</header>
+	<div id="mineMap" class="mnmap" hidden>
+		<canvas id="mineWave" aria-label="曲全体の波形とおすすめブレイクポイント。クリックで試聴"></canvas>
+		<div class="bar mnleg">
+			<span class="mndot brk">ブレイク（ドラム中心）</span>
+			<span class="mndot lop">ループ候補</span>
+			<span class="mndot sht">単発ヒット</span>
+			<span class="lb push">波形の色付き区間をクリックして試聴</span>
+		</div>
+	</div>
+	<div id="mineA" class="bar" hidden>
+		<button id="mineP" class="on hot">おすすめをバンクBに並べる</button>
+		<button id="mineM" data-ic="down">MIDI ファイル</button>
+	</div>
+	<div id="mineL"></div>
+</dialog>
