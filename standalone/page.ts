@@ -1,7 +1,7 @@
 // The page around the studio's frame when it runs without Pi: what `view/studio-view.tsx` is within it. The frame is the same
 // sandboxed one and says the same things; here they go to this Mac's own server.
 import { MUSIC_PIECE } from "../contract.ts";
-import { type Ask, CHANNEL, type Do, isPressed, type Now, parseAsk } from "../view/bridge.ts";
+import { type Ask, CHANNEL, type Do, isPressed, type Now, parseAsk, type Told, tellFrame } from "../view/bridge.ts";
 import { base64Of, getFile, listFiles, putFile, removeFile } from "../view/browser-files.ts";
 import { SANDBOX, STUDIO_PATH, STUDIO_PATH_EN } from "../view/frame.ts";
 import { microphoneSwitch } from "../view/microphone.ts";
@@ -36,9 +36,7 @@ const frame = Object.assign(document.createElement("iframe"), {
 });
 // The page's own policy sandboxes it too (`view/frame.ts`).
 frame.setAttribute("sandbox", SANDBOX);
-const post = (message: Record<string, unknown>) =>
-	// The frame's origin is opaque, so no target origin can name it.
-	frame.contentWindow?.postMessage({ channel: CHANNEL, ...message }, "*");
+const post = (told: Told) => tellFrame(frame, told);
 
 /** Calls one of the server's methods; rejects with words for the person. */
 async function call(name: string, args: unknown): Promise<unknown> {
@@ -70,21 +68,24 @@ document.addEventListener("visibilitychange", () => void stayAwake());
  * The title tells the app what a quit would cut off (`app/main.swift`): ▶ while something plays, named or not, and ● while
  * the page or the Mac records, or the Mac streams or writes a file.
  */
-let playing: string | undefined;
-let working = false;
-let recording = false;
-const showTitle = () => {
-	document.title = `${playing === undefined ? "" : "▶ "}${working || recording ? "● " : ""}${playing || "101 Studio"}`;
-	tellApp();
-};
+/** The frame, and what it last said of itself: one that is gone plays and records nothing. */
+let studio:
+	| { readonly status: "loading" }
+	| { readonly status: "ready"; readonly now: Now | undefined; readonly recording: boolean } = { status: "loading" };
+/** The Mac records, streams or writes a file. */
+let macWorks = false;
+function showState(): void {
+	const { now, recording } = studio.status === "ready" ? studio : { now: undefined, recording: false };
+	const working = macWorks || recording;
+	document.title = `${now?.on ? "▶ " : ""}${working ? "● " : ""}${(now?.on && now.title) || "101 Studio"}`;
+	macApp?.postMessage({ ready: studio.status === "ready", now: now ?? null, working });
+}
 
 /** The Mac app's window (`app/main.swift`) hears what plays, for the Mac's media keys, its menus and the mark in the Dock. */
-const macApp = (window as { webkit?: { messageHandlers?: { studio?: { postMessage(said: unknown): void } } } }).webkit
-	?.messageHandlers?.studio;
-let now: Now | undefined;
-let ready = false;
-const tellApp = () =>
-	macApp?.postMessage({ ready, now: now === undefined ? null : { ...now }, working: working || recording });
+type MacApp = {
+	postMessage(said: { readonly ready: boolean; readonly now: Now | null; readonly working: boolean }): void;
+};
+const macApp = (window as { webkit?: { messageHandlers?: { studio?: MacApp } } }).webkit?.messageHandlers?.studio;
 if (macApp !== undefined)
 	Object.assign(window, {
 		studioDo: (action: Do) => post({ kind: "do", action }),
@@ -177,7 +178,7 @@ async function answerTo(ask: Exclude<Ask, { kind: "ready" | "now" }>): Promise<u
 
 let project: { revision: number; text: string } | undefined;
 const push = () => {
-	if (ready && project !== undefined) post({ kind: "project", ...project });
+	if (studio.status === "ready" && project !== undefined) post({ kind: "project", ...project });
 };
 addEventListener("message", (event) => {
 	if (event.source === null || event.source !== frame.contentWindow) return;
@@ -188,14 +189,12 @@ addEventListener("message", (event) => {
 		if (channel === CHANNEL && typeof id === "number")
 			post({ kind: "answer", id, ok: false, error: "not a known request" });
 	} else if (ask.kind === "ready") {
-		ready = true;
+		studio = { status: "ready", now: undefined, recording: false };
 		push();
-		tellApp();
+		showState();
 	} else if (ask.kind === "now") {
-		now = ask.now;
-		playing = now?.on ? now.title : undefined;
-		recording = ask.recording;
-		showTitle();
+		studio = { status: "ready", now: ask.now, recording: ask.recording };
+		showState();
 	} else
 		answerTo(ask).then(
 			(value) => post({ kind: "answer", id: ask.id, ok: true, value: value ?? null }),
@@ -263,8 +262,8 @@ async function follow(take: boolean): Promise<"lost" | "elsewhere" | "refused"> 
 					| { talk: PiTalk };
 				if ("elsewhere" in said) return "elsewhere";
 				if ("working" in said) {
-					working = said.working;
-					showTitle();
+					macWorks = said.working;
+					showState();
 					continue;
 				}
 				if ("talk" in said) {
@@ -308,12 +307,10 @@ async function run(take = false): Promise<void> {
 		mic.close();
 		awake = false;
 		void stayAwake();
-		ready = false;
 		frame.remove();
-		now = undefined;
-		playing = undefined;
-		working = false;
-		showTitle();
+		studio = { status: "loading" };
+		macWorks = false;
+		showState();
 		if (why === "refused") tell(t("aloneRefused"));
 		else
 			tell(t("elsewhere"), {

@@ -58,6 +58,18 @@ export type Now = { readonly on: boolean; readonly title: string; readonly by: s
 /** What Pi's own controls ask of the frame. */
 export type Do = "toggle" | "next" | "stop" | "shelf";
 
+/** Everything the page around the frame tells it (`studio/shell/host.js` hears it). */
+export type Told =
+	| { readonly kind: "project"; readonly revision: number; readonly text: string }
+	| { readonly kind: "answer"; readonly id: number; readonly ok: true; readonly value: unknown }
+	| { readonly kind: "answer"; readonly id: number; readonly ok: false; readonly error: string }
+	| { readonly kind: "mic"; readonly data: Float32Array; readonly rate: number }
+	| { readonly kind: "do"; readonly action: Do }
+	| { readonly kind: "open"; readonly files: readonly File[] };
+/** The frame's origin is opaque, so no target origin can name it. Nothing secret is sent. */
+export const tellFrame = (frame: HTMLIFrameElement | null, told: Told): void =>
+	frame?.contentWindow?.postMessage({ channel: CHANNEL, ...told }, "*");
+
 function parseNowPlaying(data: unknown): Now | undefined {
 	if (typeof data !== "object" || data === null) return undefined;
 	const { on, title, by, next } = data as Record<string, unknown>;

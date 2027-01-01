@@ -163,6 +163,15 @@ it("leaves the studio that is open alone until the person takes it", async () =>
 	await first.getByText("スタジオは別の場所で開いています。").waitFor();
 	assert.equal(await first.locator("iframe").count(), 0);
 });
+it("no longer says that it records once another page has taken the studio", async () => {
+	const { page: first, frame } = await opened();
+	await frame.evaluate("(memoRecording = {}), reportNowPlaying()");
+	await first.waitForFunction(() => document.title === "● 101 Studio");
+	const second = await context.newPage();
+	await second.goto(address);
+	await second.getByRole("button", { name: "ここに表示" }).click();
+	await first.waitForFunction(() => document.title === "101 Studio", undefined, { timeout: 10_000 });
+});
 it("comes back after the page is loaded again", async () => {
 	const { page } = await opened();
 	await page.reload();

@@ -15,7 +15,7 @@ import {
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { MUSIC_PIECE, StudioKind } from "../contract.ts";
 import { messages } from "../messages.ts";
-import { type Ask, CHANNEL, isPressed, parseAsk } from "./bridge.ts";
+import { type Ask, CHANNEL, isPressed, parseAsk, type Told, tellFrame } from "./bridge.ts";
 import { base64Of, getFile, listFiles, putFile, removeFile } from "./browser-files.ts";
 import { SANDBOX, STUDIO_PATH, STUDIO_PATH_EN } from "./frame.ts";
 import { microphoneSwitch } from "./microphone.ts";
@@ -132,9 +132,7 @@ function StudioFrame({
 	const [late, setLate] = useState(false);
 	const loads = useRef(0);
 	const action = useAction(held);
-	const post = (message: Record<string, unknown>) =>
-		// The frame's origin is opaque, so no target origin can name it. Nothing secret is sent.
-		frame.current?.contentWindow?.postMessage({ channel: CHANNEL, ...message }, "*");
+	const post = (told: Told) => tellFrame(frame.current, told);
 
 	// Keeps the screen on while something plays. The lock ends when the page is hidden, so it is requested again.
 	const awake = useRef(false);
@@ -303,9 +301,7 @@ function StudioFrame({
 		return () => window.removeEventListener("message", listen);
 	}, []);
 	useEffect(() => {
-		const free = connectFrame((action) =>
-			frame.current?.contentWindow?.postMessage({ channel: CHANNEL, kind: "do", action }, "*"),
-		);
+		const free = connectFrame((action) => tellFrame(frame.current, { kind: "do", action }));
 		return () => {
 			free();
 			setNowPlaying(undefined);
