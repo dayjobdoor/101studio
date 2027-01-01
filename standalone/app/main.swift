@@ -327,7 +327,8 @@ final class Studio: NSObject, NSApplicationDelegate, NSMenuItemValidation, WKUID
 		// keep this app from ending.
 		let end = Date(timeIntervalSinceNow: 25)
 		while server.isRunning, Date() < end { usleep(20_000) }
-		if server.isRunning { server.terminate() }
+		// It would not hear a request to end either.
+		if server.isRunning { kill(server.processIdentifier, SIGKILL) }
 	}
 
 	// The page may use the microphone and ask for files; the Mac itself asks the person the first time.
