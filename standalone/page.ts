@@ -1,7 +1,7 @@
 // The page around the studio's frame when it runs without Pi: what `view/studio-view.tsx` is within it. The frame is the same
 // sandboxed one and says the same things; here they go to this Mac's own server.
 import { MUSIC_PIECE } from "../contract.ts";
-import { type Ask, CHANNEL, isPressed, parseAsk } from "../view/bridge.ts";
+import { type Ask, CHANNEL, type Do, isPressed, type Now, parseAsk } from "../view/bridge.ts";
 import { base64Of, getFile, listFiles, putFile, removeFile } from "../view/browser-files.ts";
 import { SANDBOX, STUDIO_PATH, STUDIO_PATH_EN } from "../view/frame.ts";
 import { microphoneSwitch } from "../view/microphone.ts";
@@ -75,7 +75,31 @@ let working = false;
 let recording = false;
 const showTitle = () => {
 	document.title = `${playing === undefined ? "" : "▶ "}${working || recording ? "● " : ""}${playing || "101 Studio"}`;
+	tellApp();
 };
+
+/** The Mac app's window (`app/main.swift`) hears what plays, for the Mac's media keys, its menus and the mark in the Dock. */
+const macApp = (window as { webkit?: { messageHandlers?: { studio?: { postMessage(said: unknown): void } } } }).webkit
+	?.messageHandlers?.studio;
+let now: Now | undefined;
+let ready = false;
+const tellApp = () =>
+	macApp?.postMessage({ ready, now: now === undefined ? null : { ...now }, working: working || recording });
+if (macApp !== undefined)
+	Object.assign(window, {
+		studioDo: (action: Do) => post({ kind: "do", action }),
+		/** Files the person opened with the app, each at an address the app answers once. */
+		studioOpen: async (given: { url: string; name: string; type: string }[]) => {
+			const files: File[] = [];
+			for (const { url, name, type } of given)
+				try {
+					files.push(new File([await (await fetch(url)).blob()], name, { type }));
+				} catch {
+					// One that can't be read must not keep the others out; the page says which songs came.
+				}
+			post({ kind: "open", files });
+		},
+	});
 
 const mic = microphoneSwitch();
 const pi = talkWithPi(language, call);
@@ -152,7 +176,6 @@ async function answerTo(ask: Exclude<Ask, { kind: "ready" | "now" }>): Promise<u
 }
 
 let project: { revision: number; text: string } | undefined;
-let ready = false;
 const push = () => {
 	if (ready && project !== undefined) post({ kind: "project", ...project });
 };
@@ -167,8 +190,10 @@ addEventListener("message", (event) => {
 	} else if (ask.kind === "ready") {
 		ready = true;
 		push();
+		tellApp();
 	} else if (ask.kind === "now") {
-		playing = ask.now?.on ? ask.now.title : undefined;
+		now = ask.now;
+		playing = now?.on ? now.title : undefined;
 		recording = ask.recording;
 		showTitle();
 	} else
@@ -285,6 +310,7 @@ async function run(take = false): Promise<void> {
 		void stayAwake();
 		ready = false;
 		frame.remove();
+		now = undefined;
 		playing = undefined;
 		working = false;
 		showTitle();

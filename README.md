@@ -43,7 +43,7 @@ node standalone/app/build.mjs  # makes dist/101 Studio.app
 open "dist/101 Studio.app"
 ```
 
-Move the app to your Applications folder if you like. Make it with a Node.js from nodejs.org, mise, fnm or nvm: Homebrew's can't be put into an app. The app is signed for the Mac it was made on; for another Mac, make it there.
+Move the app to your Applications folder if you like. It answers the media keys and the Control Center, and opens songs from the Finder or dropped on its icon in the Dock. Make it with a Node.js from nodejs.org, mise, fnm or nvm: Homebrew's can't be put into an app. The app is signed for the Mac it was made on; for another Mac, make it there.
 
 ### In Pi Roam
 
@@ -61,7 +61,7 @@ With the `pi-roam` command, a terminal does it too:
 
 ```sh
 pi-roam plugin install git:github.com/dayjobdoor/101studio          # can be updated to newer versions
-pi-roam plugin install git:github.com/dayjobdoor/101studio@v0.1.0   # stays on this version
+pi-roam plugin install git:github.com/dayjobdoor/101studio@v0.2.0   # stays on this version
 ```
 
 ### Updating and removing

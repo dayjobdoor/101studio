@@ -25,6 +25,7 @@ if (!window.pi)
 		let opened;
 		let hear = null;
 		let does = null;
+		let opens = null;
 		const ready = new Promise((resolve) => (opened = resolve));
 		const show = () => {
 			let next = base;
@@ -63,6 +64,7 @@ if (!window.pi)
 				}
 				if (message.kind === "mic") hear?.(message.data, message.rate);
 				if (message.kind === "do") does?.(message.action);
+				if (message.kind === "open") opens?.(message.files);
 				if (message.kind === "answer") {
 					const waiter = waits.get(message.id);
 					waits.delete(message.id);
@@ -127,6 +129,10 @@ if (!window.pi)
 						now: (now, recording = false) => tell({ kind: "now", now, recording }),
 						onDo: (watcher) => {
 							does = watcher;
+						},
+						/** Files opened with the Mac app: in the Finder, on its icon in the Dock, or by its menu. */
+						onOpen: (watcher) => {
+							opens = watcher;
 						},
 						mic: (on, from = {}) => ask({ kind: "mic", on, ...from }),
 						onMic: (watcher) => {

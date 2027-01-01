@@ -44,6 +44,13 @@ addEventListener("drop", (event) => {
 	}
 });
 
+pi.onOpen?.(async (files) => {
+	// The app may have been started by opening them.
+	while (!booted) await new Promise((resolve) => setTimeout(resolve, 100));
+	showPage("dj");
+	await dropOnSongs({ files, folders: [], things: files }, { library: true });
+});
+
 /** Adds what was dropped to the songs, and puts it where it was dropped. */
 async function dropOnSongs(dropped, place) {
 	$("addD").close();

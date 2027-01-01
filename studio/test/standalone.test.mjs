@@ -94,6 +94,39 @@ it("shows in the title that something plays, also when it has no name", async ()
 	await frame.evaluate("(memoRecording = null), reportNowPlaying()");
 	await page.waitForFunction(() => document.title === "101 Studio");
 });
+it("tells the Mac app what plays, and takes its keys and the files opened with it", async () => {
+	const page = await context.newPage();
+	await page.addInitScript(() => {
+		if (self !== top) return;
+		window.heard = [];
+		window.webkit = { messageHandlers: { studio: { postMessage: (said) => window.heard.push(said) } } };
+	});
+	// The app answers these addresses itself (`OpenedFiles` in `main.swift`); one of them can't be read.
+	await page.route("**/given/song", (route) => route.fulfill({ body: Buffer.alloc(4000) }));
+	await page.route("**/given/gone", (route) => route.abort());
+	await page.goto(address);
+	const frame = await studioOf(page);
+	await until(frame, "typeof booted !== 'undefined' && booted");
+	await page.waitForFunction(() => window.heard.at(-1)?.ready === true && window.heard.at(-1).now === null);
+	await frame.evaluate('pi.now({ on: true, title: "Night Nurse", by: "Gregory", next: true }, true)');
+	await page.waitForFunction(() => window.heard.at(-1).working);
+	assert.deepEqual(await page.evaluate(() => window.heard.at(-1)), {
+		ready: true,
+		now: { on: true, title: "Night Nurse", by: "Gregory", next: true },
+		working: true,
+	});
+	await frame.evaluate("(samplerState.playing = true), (stopSequence = () => (samplerState.playing = false))");
+	await page.evaluate(() => window.studioDo("toggle"));
+	await until(frame, "samplerState.playing === false");
+	await page.evaluate(() =>
+		window.studioOpen([
+			{ url: "/given/gone", name: "gone.mp3", type: "audio/mpeg" },
+			{ url: "/given/song", name: "曲 & 1.mp3", type: "audio/mpeg" },
+		]),
+	);
+	await until(frame, 'localSongs.some((song) => song.name === "曲 & 1") && currentPage === "dj"');
+	assert.equal(await frame.evaluate('localSongs.some((song) => song.name === "gone")'), false);
+});
 it("says so when the studio has stopped", async () => {
 	const { page } = await opened();
 	await stop();

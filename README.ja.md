@@ -43,7 +43,7 @@ node standalone/app/build.mjs  # dist/101 Studio.app ができる
 open "dist/101 Studio.app"
 ```
 
-できたアプリは「アプリケーション」フォルダへ移せます。作るときの Node.js は、nodejs.org、mise、fnm、nvm のどれかで入れたものを使います。Homebrew の Node.js はアプリに入れられません。署名は、作った Mac で使うためのものです。ほかの Mac では、その Mac で作り直してください。
+できたアプリは「アプリケーション」フォルダへ移せます。メディアキーとコントロールセンターで再生を操作でき、曲は Finder や Dock のアイコンからも開けます。作るときの Node.js は、nodejs.org、mise、fnm、nvm のどれかで入れたものを使います。Homebrew の Node.js はアプリに入れられません。署名は、作った Mac で使うためのものです。ほかの Mac では、その Mac で作り直してください。
 
 ### Pi Roam に入れる
 
@@ -61,7 +61,7 @@ open "dist/101 Studio.app"
 
 ```sh
 pi-roam plugin install git:github.com/dayjobdoor/101studio          # 新しい版が出たら更新できる
-pi-roam plugin install git:github.com/dayjobdoor/101studio@v0.1.0   # この版のまま使う
+pi-roam plugin install git:github.com/dayjobdoor/101studio@v0.2.0   # この版のまま使う
 ```
 
 ### 更新と削除

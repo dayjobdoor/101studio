@@ -146,7 +146,7 @@ async function serveStudio({ port, app }: { port: number; app: boolean }): Promi
 				const nonce = randomBytes(16).toString("base64");
 				const page = (await readFile(pluginFile("standalone/page.html"), "utf8")).replaceAll("NONCE", nonce);
 				return void say(response, 200, "text/html", page, {
-					"Content-Security-Policy": `default-src 'none'; img-src data:; script-src 'self' 'nonce-${nonce}'; style-src 'unsafe-inline'; frame-src 'self' blob:; connect-src 'self'; media-src blob:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'`,
+					"Content-Security-Policy": `default-src 'none'; img-src data:; script-src 'self' 'nonce-${nonce}'; style-src 'unsafe-inline'; frame-src 'self' blob:; connect-src 'self'${app ? " studio-file:" : ""}; media-src blob:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'`,
 				});
 			}
 			if (url.pathname === "/events") {

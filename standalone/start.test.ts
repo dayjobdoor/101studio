@@ -293,6 +293,11 @@ it("lets the page around the frame load and reach nothing but the studio itself"
 	])
 		assert.ok(policy.includes(rule), rule);
 });
+it("lets the page of the Mac app alone ask for the files opened with it", async () => {
+	const { at } = await started("--app");
+	const policy = (await fetch(new URL("/", at))).headers.get("content-security-policy") ?? "";
+	assert.ok(policy.split("; ").includes("connect-src 'self' studio-file:"), policy);
+});
 it("refuses a page whose name leads here from the outside", async () => {
 	const { at } = await started();
 	const status = await new Promise((resolve) =>

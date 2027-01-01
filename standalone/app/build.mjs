@@ -63,6 +63,12 @@ ${["RemovableVolumes", "NetworkVolumes", "DesktopFolder", "DocumentsFolder", "Do
 		),
 	)
 	.join("\n")}
+<key>CFBundleDocumentTypes</key><array><dict>
+${text("CFBundleTypeName", "Audio")}
+${text("CFBundleTypeRole", "Viewer")}
+${text("LSHandlerRank", "Alternate")}
+<key>LSItemContentTypes</key><array><string>public.audio</string></array>
+</dict></array>
 <key>NSHighResolutionCapable</key><true/>
 <key>CFBundleLocalizations</key><array><string>ja</string><string>en</string></array>
 <key>NSAppTransportSecurity</key><dict><key>NSAllowsLocalNetworking</key><true/></dict>
