@@ -193,7 +193,10 @@ func watch(_ object: AudioObjectID, _ selector: AudioObjectPropertySelector) {
 	}
 }
 func watchRates() {
-	for device in devices() where watched.insert(device).inserted {
+	let here = devices()
+	// One that is plugged in again may come under the number it had.
+	watched.formIntersection(here)
+	for device in here where watched.insert(device).inserted {
 		watch(device, kAudioDevicePropertyNominalSampleRate)
 	}
 }
@@ -451,6 +454,7 @@ final class RecordReader {
 final class Turntables {
 	private var device: AudioObjectID = 0
 	private var procedure: AudioDeviceIOProcID?
+	private var rateChanged: AudioObjectPropertyListenerBlock?
 	private let line = DispatchQueue(label: "turntables", qos: .userInteractive)
 
 	func start(_ id: String, _ decks: [(name: String, first: Int)]) {
@@ -490,14 +494,30 @@ final class Turntables {
 				say(deck.reader.report().merging(["t": "record", "d": deck.name, "at": at]) { one, _ in one })
 			}
 		}
-		guard made == noErr, let procedure, AudioDeviceStart(found, procedure) == noErr else {
-			say(["t": "problem", "words": "that input can't be read (CoreAudio \(made))"])
+		device = found
+		let started = procedure.map { AudioDeviceStart(found, $0) } ?? made
+		guard made == noErr, started == noErr else {
+			stop()
+			say(["t": "problem", "words": "that input can't be read (CoreAudio \(started))"])
 			return
 		}
-		device = found
+		// A reader counts time by the rate it began with: at another one, every speed would be off.
+		let again: AudioObjectPropertyListenerBlock = { [weak self] _, _ in
+			guard let self, self.device == found, self.procedure != nil,
+				readValue(found, kAudioDevicePropertyNominalSampleRate, Double(0)) != rate
+			else { return }
+			self.start(id, decks)
+		}
+		var at = address(kAudioDevicePropertyNominalSampleRate)
+		if AudioObjectAddPropertyListenerBlock(found, &at, .main, again) == noErr { rateChanged = again }
 	}
 
 	func stop() {
+		if let listener = rateChanged {
+			var at = address(kAudioDevicePropertyNominalSampleRate)
+			AudioObjectRemovePropertyListenerBlock(device, &at, .main, listener)
+			rateChanged = nil
+		}
 		guard let running = procedure else { return }
 		AudioDeviceStop(device, running)
 		AudioDeviceDestroyIOProcID(device, running)
