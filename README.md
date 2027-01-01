@@ -4,9 +4,9 @@
 
 It runs in a browser or as a Mac app, and as a plugin of [Pi Roam](https://pi.dev), where an AI agent can work the studio with you. In English and Japanese. [日本語](README.ja.md)
 
-[![101 Studio, sped up. Press it for the film with sound (1 minute)](docs/images/demo.en.webp)](docs/demo.en.mp4)
+[![101 Studio, sped up. Press it for the film with sound (1 minute)](docs/images/demo.en.webp)](https://cdn.jsdelivr.net/gh/dayjobdoor/101studio@main/docs/demo.en.mp4)
 
-▶ [The film with sound (1 minute)](docs/demo.en.mp4)
+▶ [The film with sound (1 minute)](https://cdn.jsdelivr.net/gh/dayjobdoor/101studio@main/docs/demo.en.mp4)
 
 - **A song in one press.** It writes a reggae song and plays it. Every note, drum and word is yours to change.
 - **Instruments to play at once.** An electronic keyboard with drums and bass that play along, and a synthesizer with a vocoder and 128 sounds of its own.

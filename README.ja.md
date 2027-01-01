@@ -4,9 +4,9 @@
 
 ブラウザでも、Mac アプリでも動きます。[Pi Roam](https://pi.dev) のプラグインとして入れると、AI エージェントが一緒にスタジオを動かします。日本語と英語に対応しています。[English](README.md)
 
-[![101 Studio の早回し。押すと、音つきの動画（1分）が開きます](docs/images/demo.ja.webp)](docs/demo.ja.mp4)
+[![101 Studio の早回し。押すと、音つきの動画（1分）が開きます](docs/images/demo.ja.webp)](https://cdn.jsdelivr.net/gh/dayjobdoor/101studio@main/docs/demo.ja.mp4)
 
-▶ [音つきの動画（1分）](docs/demo.ja.mp4)
+▶ [音つきの動画（1分）](https://cdn.jsdelivr.net/gh/dayjobdoor/101studio@main/docs/demo.ja.mp4)
 
 - **1回押すと、1曲できる。** レゲエの曲をその場で作って流します。音符もドラムも言葉も、あとから全部直せます。
 - **すぐ弾ける楽器。** 電子キーボードは、ドラムとベースの伴奏が一緒に鳴ります。シンセサイザーには、自作の128個の音とボコーダーがあります。
