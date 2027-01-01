@@ -69,7 +69,8 @@ if (suite === "page") {
 	const engine = process.env.WEBAUDIO ?? "";
 	if (!existsSync(`${engine}node_modules/node-web-audio-api`))
 		throw new Error("the page's tests need a sound engine: see WEBAUDIO in CONTRIBUTING.md");
-	test(files);
+	// A wait that never ends goes on after its test was given up, and would keep the file from ending.
+	test(files, {}, "--test-timeout=300000", "--test-force-exit");
 } else if (suite === "studio")
 	// One after the other: live sound does not wait for a busy machine.
 	for (const BROWSER of ENGINES.includes(process.env.BROWSER) ? [process.env.BROWSER] : ENGINES)
