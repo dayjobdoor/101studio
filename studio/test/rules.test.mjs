@@ -1951,7 +1951,7 @@ it("asks before a recognized song takes the place of one that sounds", async () 
 		deckB.play();
 		showRecognitionMatch(BUILTIN_SONGS[1], 3);
 		[...$("ytEarR").querySelectorAll("button")].find((button) => button.textContent === "デッキB").click();
-		await new Promise((resolve) => setTimeout(resolve, 50));
+		for (let i = 0; i < 200 && !$("sure").open; i++) await new Promise((resolve) => setTimeout(resolve, 5));
 		const words = $("sure").open ? $("sureT").textContent : "";
 		$("sureN").click();
 		await new Promise((resolve) => setTimeout(resolve, 50));

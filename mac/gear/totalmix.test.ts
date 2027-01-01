@@ -61,12 +61,14 @@ it("works a TotalMix, its phantom power excepted", async () => {
 	assert.deepEqual(sync([], now.version).values, [], "only what is new");
 	sync([
 		{ at: "/1/volume3", value: 0.25 },
-		{ at: "/3/snapshots/8/1", value: 1 },
 		{ at: "/1/phantom/1/1", value: 1 },
+		{ at: "/3/snapshots/8/1", value: 1 },
 	]);
-	await new Promise((resolve) => setTimeout(resolve, 100));
+	// The last one sent: what came before it has arrived by then.
+	const isLastHeard = () => heard.some(({ at }) => at === "/3/snapshots/8/1");
+	for (let i = 0; i < 100 && !isLastHeard(); i++) await new Promise((resolve) => setTimeout(resolve, 20));
+	assert.ok(isLastHeard());
 	assert.ok(heard.some(({ at, value }) => at === "/1/volume3" && value === 0.25));
-	assert.ok(heard.some(({ at }) => at === "/3/snapshots/8/1"));
 	assert.ok(!heard.some(({ at }) => at.includes("phantom")));
 });
 
