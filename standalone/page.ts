@@ -64,16 +64,16 @@ async function stayAwake(): Promise<void> {
 }
 document.addEventListener("visibilitychange", () => void stayAwake());
 
-/**
- * The title tells the app what a quit would cut off (`app/main.swift`): ▶ while something plays, named or not, and ● while
- * the page or the Mac records, or the Mac streams or writes a file.
- */
 /** The frame, and what it last said of itself: one that is gone plays and records nothing. */
 let studio:
 	| { readonly status: "loading" }
 	| { readonly status: "ready"; readonly now: Now | undefined; readonly recording: boolean } = { status: "loading" };
 /** The Mac records, streams or writes a file. */
 let macWorks = false;
+/**
+ * The title tells the app what a quit would cut off (`app/main.swift`): ▶ while something plays, named or not, and ● while
+ * the page or the Mac records, or the Mac streams or writes a file.
+ */
 function showState(): void {
 	const { now, recording } = studio.status === "ready" ? studio : { now: undefined, recording: false };
 	const working = macWorks || recording;

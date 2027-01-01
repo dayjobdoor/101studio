@@ -94,20 +94,22 @@ it("shows in the title that something plays, also when it has no name", async ()
 	await frame.evaluate("(memoRecording = null), reportNowPlaying()");
 	await page.waitForFunction(() => document.title === "101 Studio");
 });
-it("tells the Mac app what plays, and takes its keys and the files opened with it", async () => {
+/** The page in the Mac app's window: `heard` keeps what the app is told. */
+async function openedInApp() {
 	const page = await context.newPage();
 	await page.addInitScript(() => {
 		if (self !== top) return;
 		window.heard = [];
 		window.webkit = { messageHandlers: { studio: { postMessage: (said) => window.heard.push(said) } } };
 	});
-	// The app answers these addresses itself (`OpenedFiles` in `main.swift`); one of them can't be read.
-	await page.route("**/given/song", (route) => route.fulfill({ body: Buffer.alloc(4000) }));
-	await page.route("**/given/gone", (route) => route.abort());
 	await page.goto(address);
 	const frame = await studioOf(page);
 	await until(frame, "typeof booted !== 'undefined' && booted");
 	await page.waitForFunction(() => window.heard.at(-1)?.ready === true && window.heard.at(-1).now === null);
+	return { page, frame };
+}
+it("tells the Mac app what plays", async () => {
+	const { page, frame } = await openedInApp();
 	await frame.evaluate('pi.now({ on: true, title: "Night Nurse", by: "Gregory", next: true }, true)');
 	await page.waitForFunction(() => window.heard.at(-1).working);
 	assert.deepEqual(await page.evaluate(() => window.heard.at(-1)), {
@@ -115,9 +117,23 @@ it("tells the Mac app what plays, and takes its keys and the files opened with i
 		now: { on: true, title: "Night Nurse", by: "Gregory", next: true },
 		working: true,
 	});
-	await frame.evaluate("(samplerState.playing = true), (stopSequence = () => (samplerState.playing = false))");
+});
+it("stops and starts what plays by the Mac app's key", async () => {
+	const { page, frame } = await openedInApp();
+	await frame.evaluate("playSequence()");
+	await page.waitForFunction(() => window.heard.at(-1).now?.on === true);
 	await page.evaluate(() => window.studioDo("toggle"));
-	await until(frame, "samplerState.playing === false");
+	await page.waitForFunction(() => window.heard.at(-1).now?.on === false);
+	assert.equal(await frame.evaluate("samplerState.playing"), false);
+	await page.evaluate(() => window.studioDo("toggle"));
+	await page.waitForFunction(() => window.heard.at(-1).now?.on === true);
+	assert.equal(await frame.evaluate("samplerState.playing"), true);
+});
+it("takes the files opened with the Mac app, also when one of them can't be read", async () => {
+	const { page, frame } = await openedInApp();
+	// The app answers these addresses itself (`OpenedFiles` in `main.swift`).
+	await page.route("**/given/song", (route) => route.fulfill({ body: Buffer.alloc(4000) }));
+	await page.route("**/given/gone", (route) => route.abort());
 	await page.evaluate(() =>
 		window.studioOpen([
 			{ url: "/given/gone", name: "gone.mp3", type: "audio/mpeg" },
