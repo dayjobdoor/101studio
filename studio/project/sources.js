@@ -373,6 +373,9 @@ function playBuffer(context, pad, built, when, dest, force = 1) {
 		}
 		if (pad.pan) {
 			const panner = context.createStereoPanner();
+			// Else a mono sound would fall by 3 dB as soon as it leaves the middle.
+			panner.channelCount = 2;
+			panner.channelCountMode = "explicit";
 			panner.pan.value = pad.pan;
 			tail = tail.connect(panner);
 		}

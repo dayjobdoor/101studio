@@ -71,6 +71,12 @@ function scheduleClips(context, into, from, to, when, out) {
 		const source = context.createBufferSource();
 		const gain = context.createGain();
 		source.buffer = built.buffer;
+		// The track's panner plays a mono sound 3 dB softer than the same in stereo. The studio's own instruments are mono too,
+		// but their levels are set beside the drums with that: only what was recorded goes in as two channels.
+		if (isRecordedSource(clip.src)) {
+			gain.channelCount = 2;
+			gain.channelCountMode = "explicit";
+		}
 		if (built.loop) {
 			source.loop = true;
 			source.loopEnd = built.loop;

@@ -61,7 +61,7 @@ With the `pi-roam` command, a terminal does it too:
 
 ```sh
 pi-roam plugin install git:github.com/dayjobdoor/101studio          # can be updated to newer versions
-pi-roam plugin install git:github.com/dayjobdoor/101studio@v0.2.0   # stays on this version
+pi-roam plugin install git:github.com/dayjobdoor/101studio@v0.2.1   # stays on this version
 ```
 
 ### Updating and removing

@@ -61,7 +61,7 @@ open "dist/101 Studio.app"
 
 ```sh
 pi-roam plugin install git:github.com/dayjobdoor/101studio          # 新しい版が出たら更新できる
-pi-roam plugin install git:github.com/dayjobdoor/101studio@v0.2.0   # この版のまま使う
+pi-roam plugin install git:github.com/dayjobdoor/101studio@v0.2.1   # この版のまま使う
 ```
 
 ### 更新と削除

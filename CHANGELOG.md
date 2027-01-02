@@ -1,9 +1,17 @@
 # Changelog
 
-## [Unreleased]
+## [0.2.1] - 2027-01-02
+
+*In English: work is no longer lost when exports, saves or song changes overlap; mono recordings and files are as loud as stereo ones, so the balance of songs that use them can change; drums read from MIDI files keep their swing. Many smaller fixes.*
+
+### Changed
+
+- **DTM: モノラルの録音やファイルを使った曲は、音量バランスが変わることがある。** 同じ音のステレオより 3 dB 小さかったのを、同じ大きさにした。左右いっぱいに振ったものは、最大で 6 dB 大きくなる。気になる曲は、トラックの音量を下げるか「おまかせ」をかけ直す。内蔵の音源の大きさは変わらない。
+- サンプラー: パッドのモノラルの音が、左右に少し振るだけで 3 dB 下がらなくなった。
 
 ### Fixed
 
+- DTM: MIDI ファイルから読んだドラムが、スイングを失い、50% 以上では裏の音が次のステップにずれた。
 - 書き出しの途中で Pi からもう一度書き出すと、先の曲が途中で切れたまま「保存しました」と出た。
 - 保存がほぼ同時に重なると、最後の1つしか残らなかった（Mac アプリ）。
 - DTM: 長い音声のテンポを調べている間に別の曲を開くと、その曲に置かれた。1拍より短いクリップを「拍をグリッドに」すると消えた。音のない曲に「おまかせ」をかけると、音量が +20 dB で保存された。

@@ -218,6 +218,16 @@ function parseMidi(bytes) {
 	return { bpm, tracks: out };
 }
 
+/** How late every second step of a drum pattern comes, in percent of a step, as the sampler's swing counts it. */
+function swingOf(notes) {
+	const late = notes
+		.map(([start]) => mod(start, 2) - 1)
+		.filter((by) => by > -0.2 && by < 0.7)
+		.sort((a, b) => a - b);
+	// The lower middle one: a doubled step brings as many notes half a step later, which are no swing.
+	return clamp(Math.round((late[(late.length - 1) >> 1] ?? 0) * 100), 0, 60);
+}
+
 async function placeMidi(file) {
 	const parsed = parseMidi(new Uint8Array(await file.arrayBuffer()));
 	if (!parsed.tracks.length) throw new Error("音符がありません");
@@ -264,9 +274,11 @@ async function placeMidi(file) {
 			const stepCount = Math.min(bars, 64) * 16;
 			const pads = {};
 			const steps = {};
-			for (const [start, , midi, velocity] of midiTrack.notes) {
+			const swing = swingOf(midiTrack.notes);
+			// Of two notes on one step the louder one stays: it is written last.
+			for (const [start, , midi, velocity] of midiTrack.notes.toSorted((a, b) => a[3] - b[3])) {
 				const i = PAD_BY_NOTE[midi] ?? 7;
-				const stepIndex = Math.min(stepCount - 1, Math.round(start));
+				const stepIndex = Math.min(stepCount - 1, Math.floor(nearestGridLine(start, 1, swing) + 1e-6));
 				pads[i] ??= deepCopy(padAt(i));
 				steps[i] ??= ".".repeat(stepCount);
 				steps[i] =
@@ -280,7 +292,7 @@ async function placeMidi(file) {
 				len: stepCount / 4,
 				off: 0,
 				name: "ドラム",
-				src: { t: "seq", bars: stepCount / 16, swing: 0, pads, steps },
+				src: { t: "seq", bars: stepCount / 16, swing, pads, steps },
 			};
 		} else
 			changes["clip:" + clipId] = {

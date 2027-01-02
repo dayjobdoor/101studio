@@ -5249,6 +5249,64 @@ it("lays the instruments of a MIDI file with one track on tracks of their own", 
 		["seq", null, { 3: "x..............." }],
 	]);
 });
+it("gets a pattern's swing and accents back from its own MIDI file", async () => {
+	const back = await studio.run(async () => {
+		const hat = { name: "hat", src: { t: "hit", k: "hat" }, vol: 0.8 };
+		const out = [];
+		for (const swing of [0, 12, 50, 60]) {
+			const src = { t: "seq", bars: 1, swing, pads: { 3: hat }, steps: { 3: "xXx.2.ox.x.x...x" } };
+			await pi.state.change((song) => {
+				for (const key of Object.keys(song)) if (/^(trk|clip):/.test(key)) delete song[key];
+				Object.assign(song, { "trk:t": { name: "t", ord: 0, vol: 0.8 } });
+				song["clip:c"] = { trk: "t", at: 0, len: 4, off: 0, name: "d", src };
+			});
+			const file = new File([exportMidi()], "d.mid");
+			await commit({ "clip:c": null, "trk:t": null });
+			await placeMidi(file);
+			const [clip] = clips();
+			out.push([clip.src.swing, clip.src.steps[3]]);
+		}
+		return out;
+	});
+	// A doubled step is two notes in the file. In a wide swing its second one lies nearer to its own step than to the next.
+	assert.deepEqual(back, [
+		[0, "xXx.xxox.x.x...x"],
+		[12, "xXx.x.ox.x.x...x"],
+		[50, "xXx.x.ox.x.x...x"],
+		[60, "xXx.x.ox.x.x...x"],
+	]);
+});
+it("plays a mono sound as loud as the same in stereo, and a pad as loud a little off the middle", async () => {
+	const [mono, stereo, middle, aside] = await studio.run(async () => {
+		const loud = (buffer) => {
+			let sum = 0;
+			for (let c = 0; c < 2; c++) for (const sample of buffer.getChannelData(c)) sum += sample * sample;
+			return 10 * Math.log10(sum);
+		};
+		const wave = Float32Array.from({ length: SAMPLE_RATE }, (_, i) => 0.2 * Math.sin(i / 20));
+		const out = [];
+		for (const numberOfChannels of [1, 2]) {
+			const buffer = new AudioBuffer({ length: wave.length, numberOfChannels, sampleRate: SAMPLE_RATE });
+			for (let c = 0; c < numberOfChannels; c++) buffer.copyToChannel(wave, c);
+			audioFiles.set("wave" + numberOfChannels, buffer);
+			const src = { t: "file", id: "wave" + numberOfChannels };
+			await commit({
+				"trk:t": { name: "t", ord: 0, vol: 0.8 },
+				"clip:c": { trk: "t", at: 0, len: 2, off: 0, name: "w", src },
+			});
+			out.push(loud(await mixdown({ raw: true })));
+		}
+		for (const pan of [0, 0.02]) {
+			const offline = new OfflineAudioContext(2, SAMPLE_RATE, SAMPLE_RATE);
+			const src = { t: "hit", k: "kick" };
+			playBuffer(offline, { src, vol: 0.8, pan }, await ensureSource(src), 0, offline.destination);
+			out.push(loud(await offline.startRendering()));
+		}
+		return out;
+	});
+	near(mono, stereo, 0.1, "a mono sound beside a stereo one, in dB");
+	near(aside, middle, 0.2, "a pad a little to the right, in dB");
+});
 it("records a pad on the step that is heard, also in a swing of more than half a step", async () => {
 	const rows = await studio.run(async () => {
 		showPage("pads");

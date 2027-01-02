@@ -16,7 +16,7 @@ body:
     id: version
     attributes:
       label: Version of 101 Studio, and of macOS / 101 Studio と macOS の版
-      placeholder: 0.2.0, macOS 26.1
+      placeholder: 0.2.1, macOS 26.1
     validations:
       required: true
   - type: dropdown
