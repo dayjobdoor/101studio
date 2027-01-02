@@ -83,6 +83,8 @@ async function autoMaster(targetLufs = masterSettings().target) {
 	const firstPass = await mixdown({ raw: true, eq: false });
 	const two = (buffer) => [buffer.getChannelData(0).slice(), buffer.getChannelData(1).slice()];
 	const plan = await runInWorker({ kind: "plan", chs: two(firstPass), sr: SAMPLE_RATE, target: targetLufs });
+	// Silence measures as the least there is: lifted to the target, whatever is laid down later would be ten times too loud.
+	if (plan.lufs <= -70) throw new Error("音がありません。");
 	const master = masterWith({
 		on: 1,
 		target: targetLufs,

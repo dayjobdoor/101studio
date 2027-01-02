@@ -64,10 +64,11 @@ function addFingerprint(id, print) {
 	if (fingerprintedIds.has(id)) return;
 	fingerprintedIds.add(id);
 	const songIndex = fingerprintSongs.push(id) - 1;
+	const times = printTimes(print);
 	for (let i = 0; i < print.h.length; i++) {
 		let entries = fingerprintBook.get(print.h[i]);
 		if (!entries) fingerprintBook.set(print.h[i], (entries = []));
-		if (entries.length < 400) entries.push(songIndex, print.t[i]);
+		if (entries.length < 400) entries.push(songIndex, times[i]);
 	}
 }
 

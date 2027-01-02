@@ -417,6 +417,34 @@ it("takes nothing back that was changed elsewhere since", async () => {
 	assert.deepEqual(ids, ["hashi"]);
 	assert.match(said(), /戻せません/);
 });
+it("puts and moves a song among the songs that are here, past one on a drive that was taken out", async () => {
+	const orders = await studio.run(async () => {
+		showPage("dj");
+		const key = await makePlaylist(
+			"今夜",
+			["gone", "nagare", "hashi", "gone2", "sumi"].map((id) => ({ id })),
+		);
+		showShelf(key);
+		const shown = () => shownSongs.map(({ id }) => id);
+		const before = shown();
+		// Above the row of Hashi: jsdom lays nothing out, so a row's middle is at 0.
+		const target = document.querySelector('#list tr[data-id="hashi"]');
+		const { at } = dropPlaceAt({ target, clientY: 0 });
+		await putSongs([BUILTIN_SONGS.find(({ id }) => id === "sumi")], { shelf: key, at });
+		renderSongList();
+		const dropped = shown();
+		await moveOnShelf("sumi", 1);
+		renderSongList();
+		await moveOnShelf("nagare", -1);
+		return [before, dropped, shown(), project[key].ids];
+	});
+	assert.deepEqual(orders, [
+		["nagare", "hashi", "sumi"],
+		["nagare", "sumi", "hashi"],
+		["nagare", "hashi", "sumi"],
+		["gone", "nagare", "hashi", "sumi", "gone2"],
+	]);
+});
 it("shows the queue as a shelf whose order can be changed", async () => {
 	await studio.run(() => {
 		queueSongs(BUILTIN_SONGS);

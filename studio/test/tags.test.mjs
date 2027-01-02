@@ -318,6 +318,31 @@ for (const [what, bytes, wanted] of [
 		const listed = Object.fromEntries(Object.entries(listedTags(bytes())).filter(([, value]) => value));
 		assert.deepEqual(listed, wanted);
 	});
+for (const name of [
+	"Björk",
+	"Sigur Rós",
+	"Sébastien Tellier",
+	"Édith Piaf",
+	"Mañana",
+	"Ça va",
+	"Céline à Paris",
+	"Don’t Stop",
+])
+	it(`reads ${name}, written as Latin`, () => {
+		const text = name.replace("’", "\x92");
+		assert.equal(listedTags(tagged(3, [["TPE1", `\0${text}`]])).artist, name);
+	});
+// Shift_JIS whose bytes look most like Latin: katakana and kanji with a plain letter as their second byte.
+for (const [name, bytes] of [
+	["アイドル", "\x83A\x83C\x83h\x83\x8b"],
+	["Aソ", "A\x83\\"],
+	["痙", "\xe1z"],
+	["DJ ｱｷﾗ", "DJ \xb1\xb7\xd7"],
+	["地", "\x92n"],
+])
+	it(`still reads ${name}, written as Shift_JIS`, () => {
+		assert.equal(listedTags(tagged(3, [["TPE1", `\0${bytes}`]])).artist, name);
+	});
 it("reads old and broken tags for the song list", () => {
 	const shiftJis = String.fromCharCode(0x8e, 0x9f, 0x82, 0xcc);
 	assert.equal(listedTags(tagged(2, [["TT2", `\0${shiftJis}`]])).title, "次の");

@@ -71,10 +71,13 @@ function dropPlaceAt(event) {
 	const isInList = !!target.closest?.(".libr .scr");
 	if (isInList && isShelfMovable) {
 		const row = target.closest("#list tr");
-		if (!row) return { shelf: currentShelf, at: shownSongs.length };
+		const order = shelfOrder();
+		if (!row) return { shelf: currentShelf, at: order.length };
 		const { top, height } = row.getBoundingClientRect();
 		const isBelow = event.clientY > top + height / 2;
-		const at = shownSongs.findIndex(({ id }) => id === row.dataset.id) + (isBelow ? 1 : 0);
+		// The shelf may also hold songs that are not here now, on a drive that was taken out: they have no row.
+		const after = shownSongs[shownSongs.findIndex(({ id }) => id === row.dataset.id) + (isBelow ? 1 : 0)];
+		const at = after ? order.indexOf(after.id) : order.length;
 		return { shelf: currentShelf, at, row, isBelow };
 	}
 	return songDrag.kind === "files" ? { library: true } : null;

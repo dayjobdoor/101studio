@@ -1019,7 +1019,7 @@ it("writes the mix into Music in a chosen format", async () => {
 	await session.frame.locator("#fine").getByLabel("曲名").fill("夜明け");
 	await session.frame.getByText("ミュージックに保存").click();
 	await session.until(() => $("fineC").textContent.includes("「夜明け.flac」を保存しました"), 40_000);
-	const up = await session.page.evaluate(() => taken.mix);
+	const up = await session.page.evaluate(() => Object.entries(taken).findLast(([id]) => id.startsWith("mix"))[1]);
 	assert.equal(up[1], "RIFF");
 	assert.ok(up[0] > 44100 * 4 * 6);
 	await click("#fineX");

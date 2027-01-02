@@ -143,6 +143,24 @@ it("takes the files opened with the Mac app, also when one of them can't be read
 	await until(frame, 'localSongs.some((song) => song.name === "曲 & 1") && currentPage === "dj"');
 	assert.equal(await frame.evaluate('localSongs.some((song) => song.name === "gone")'), false);
 });
+it("saves files that are made at once one after another: WebKit keeps only the last of those asked for together", async () => {
+	const { page, frame } = await opened();
+	// Playwright takes a download before WebKit can drop it, so the time between them is what is seen here.
+	await page.evaluate(() => {
+		window.saved = [];
+		HTMLAnchorElement.prototype.click = function () {
+			window.saved.push({ name: this.download, at: performance.now() });
+		};
+	});
+	await frame.evaluate('Promise.all(["a.wav", "b.wav", "c.wav"].map((name) => pi.save(name, new Blob(["sound"]))))');
+	const saved = await page.evaluate(() => window.saved);
+	assert.deepEqual(
+		saved.map(({ name }) => name),
+		["a.wav", "b.wav", "c.wav"],
+	);
+	assert.ok(saved[1].at - saved[0].at >= 150, "the second follows at once");
+	assert.ok(saved[2].at - saved[1].at >= 150, "the third follows at once");
+});
 it("says so when the studio has stopped", async () => {
 	const { page } = await opened();
 	await stop();

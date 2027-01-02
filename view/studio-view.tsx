@@ -16,7 +16,7 @@ import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { MUSIC_PIECE, StudioKind } from "../contract.ts";
 import { messages } from "../messages.ts";
 import { type Ask, CHANNEL, isPressed, parseAsk, type Told, tellFrame } from "./bridge.ts";
-import { base64Of, getFile, listFiles, putFile, removeFile } from "./browser-files.ts";
+import { base64Of, getFile, listFiles, putFile, removeFile, saveFile } from "./browser-files.ts";
 import { SANDBOX, STUDIO_PATH, STUDIO_PATH_EN } from "./frame.ts";
 import { microphoneSwitch } from "./microphone.ts";
 import {
@@ -176,13 +176,8 @@ function StudioFrame({
 				return getFile(ask.file);
 			case "remove":
 				return removeFile(ask.file);
-			case "save": {
-				const url = URL.createObjectURL(ask.blob);
-				const link = Object.assign(document.createElement("a"), { href: url, download: ask.name });
-				link.click();
-				setTimeout(() => URL.revokeObjectURL(url), 60_000);
-				return null;
-			}
+			case "save":
+				return saveFile(ask.blob, ask.name);
 			case "mic": {
 				if (!ask.on) {
 					mic.close();

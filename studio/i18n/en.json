@@ -471,6 +471,7 @@
 	"MIDI ファイルではありません": "Not a MIDI file",
 	"この時間の書き方には対応していません": "This file's way of writing time isn't supported",
 	"音符がありません": "No notes in it",
+	"音がありません。": "There is no sound.",
 	"ドラム": "Drums",
 	"MIDI から {0} トラックを置きました。": "Placed {0} tracks from the MIDI file.",
 	"MIDI を保存しました。": "MIDI saved.",

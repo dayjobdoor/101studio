@@ -136,6 +136,18 @@ export async function removeFile(id: string): Promise<void> {
 	await forgetRow(id);
 }
 
+let lastSave = Promise.resolve();
+/** Saves `blob` as file `name`, after the saves before it: WebKit drops a download that another one follows at once. */
+export function saveFile(blob: Blob, name: string): Promise<void> {
+	lastSave = lastSave.then(() => {
+		const url = URL.createObjectURL(blob);
+		Object.assign(document.createElement("a"), { href: url, download: name }).click();
+		setTimeout(() => URL.revokeObjectURL(url), 60_000);
+		return new Promise((resolve) => setTimeout(resolve, 200));
+	});
+	return lastSave;
+}
+
 /** `blob` as base64, for the way to the server; through a data URL, which works for large blobs in every browser. */
 export function base64Of(blob: Blob): Promise<string> {
 	return new Promise((resolve, reject) => {

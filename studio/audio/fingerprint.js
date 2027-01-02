@@ -49,6 +49,20 @@ function fingerprint(x, sampleRate, speed = 1) {
 	return { h: Uint32Array.from(hashes), t: Uint16Array.from(times) };
 }
 
+/**
+ * The times of a print, in order. They are kept in 16 bits, which begin anew after 50 minutes: each time that is smaller than
+ * the one before it has gone round once more.
+ */
+function printTimes(print) {
+	let round = 0;
+	return Array.from(print.t, (time, i) => {
+		if (i && time < print.t[i - 1]) round += 65536;
+		return time + round;
+	});
+}
+
+/** More than any time in a song, so that a vote can hold the song and the time in one number. */
+const VOTE_SONG = 2 ** 24;
 // `book`: Map of hash -> [song, time, song, time, ...]. Votes for one song only pile up at one time offset when it is that song.
 function recognizeSong(book, x, sampleRate) {
 	let best = { n: 0 };
@@ -61,19 +75,19 @@ function recognizeSong(book, x, sampleRate) {
 			const entries = book.get(print.h[i]);
 			if (entries)
 				for (let k = 0; k < entries.length; k += 2) {
-					const key = entries[k] * 65536 + ((entries[k + 1] - print.t[i] + 32768) >> 1);
+					const key = entries[k] * VOTE_SONG + ((entries[k + 1] - print.t[i] + 32768) >> 1);
 					votes.set(key, (votes.get(key) || 0) + 1);
 				}
 		}
 		for (const [vote, count] of votes) {
-			const song = Math.floor(vote / 65536);
+			const song = Math.floor(vote / VOTE_SONG);
 			if (count > (seen.get(song) || 0)) seen.set(song, count);
 			if (count > best.n)
 				best = {
 					n: count,
 					song,
 					speed: speed,
-					at: (((vote % 65536) * 2 - 32768) * 512) / 11025,
+					at: (((vote % VOTE_SONG) * 2 - 32768) * 512) / 11025,
 					of: print.h.length,
 				};
 		}

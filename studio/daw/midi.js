@@ -209,7 +209,9 @@ function parseMidi(bytes) {
 			// What nothing ended lasts to the end of the track.
 			for (const key of [...on.keys()]) finish(key);
 			notes.sort((x, y) => x[0] - y[0] || x[2] - y[2]);
-			if (notes.length) out.push({ name, notes });
+			// Many files have every instrument in one track, each on a channel of its own.
+			for (const channel of new Set(notes.map((note) => note[4])))
+				out.push({ name, notes: notes.filter((note) => note[4] === channel) });
 		}
 		position = end;
 	}

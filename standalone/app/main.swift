@@ -237,7 +237,7 @@ final class Studio: NSObject, NSApplicationDelegate, NSMenuItemValidation, WKUID
 	func validateMenuItem(_ item: NSMenuItem) -> Bool {
 		switch item.action {
 		case #selector(playOrPause):
-			item.title = now?.on == true ? say("一時停止", "Pause") : say("再生", "Play")
+			item.title = playTitle
 			return pageIsReady
 		case #selector(playNext): return now?.next == true
 		case #selector(stopPlaying): return now != nil
@@ -245,9 +245,10 @@ final class Studio: NSObject, NSApplicationDelegate, NSMenuItemValidation, WKUID
 		default: return true
 		}
 	}
+	private var playTitle: String { now?.on == true ? say("一時停止", "Pause") : say("再生", "Play") }
 	private func playItems() -> [NSMenuItem] {
 		[
-			(say("再生", "Play"), #selector(playOrPause)), (say("次へ", "Next"), #selector(playNext)),
+			(playTitle, #selector(playOrPause)), (say("次へ", "Next"), #selector(playNext)),
 			(say("止める", "Stop"), #selector(stopPlaying)),
 		].map { title, action in
 			let item = NSMenuItem(title: title, action: action, keyEquivalent: "")

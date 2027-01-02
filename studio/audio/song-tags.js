@@ -77,8 +77,16 @@ function headKind(bytes) {
 }
 
 /* ---- text inside ID3 frames: an encoding, then a description or none, then the words ---- */
+/**
+ * Letters with an accent and the apostrophe of Windows as Western words have them: alone between plain letters. In Shift_JIS
+ * such a byte would be one kanji in the middle of an English word; Japanese words have these bytes side by side, or others.
+ */
+const WESTERN =
+	/(?<![\x80-\xff])(?:(?<=[A-Za-z])[\xc0-\xff]|[\xc0-\xdf]|[\xe0-\xff](?=[A-Za-z]{2})|(?<=[A-Za-z])\x92(?=[a-z]))(?![\x80-\xff])/g;
 function latinDecoded(bytes) {
-	if (!bytes.some((byte) => byte > 127)) return latin(bytes);
+	const plain = latin(bytes);
+	if (!/[\x80-\xff]/.test(plain)) return plain;
+	if (!/[\x80-\xff]/.test(plain.replace(WESTERN, ""))) return new TextDecoder("latin1").decode(bytes);
 	// Old Japanese taggers wrote Shift_JIS and called it Latin.
 	try {
 		return new TextDecoder("shift_jis", { fatal: true }).decode(bytes);

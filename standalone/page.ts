@@ -2,7 +2,7 @@
 // sandboxed one and says the same things; here they go to this Mac's own server.
 import { MUSIC_PIECE } from "../contract.ts";
 import { type Ask, CHANNEL, type Do, isPressed, type Now, parseAsk, type Told, tellFrame } from "../view/bridge.ts";
-import { base64Of, getFile, listFiles, putFile, removeFile } from "../view/browser-files.ts";
+import { base64Of, getFile, listFiles, putFile, removeFile, saveFile } from "../view/browser-files.ts";
 import { SANDBOX, STUDIO_PATH, STUDIO_PATH_EN } from "../view/frame.ts";
 import { microphoneSwitch } from "../view/microphone.ts";
 import type { PiTalk } from "./pi.ts";
@@ -117,12 +117,8 @@ async function answerTo(ask: Exclude<Ask, { kind: "ready" | "now" }>): Promise<u
 			return getFile(ask.file);
 		case "remove":
 			return removeFile(ask.file);
-		case "save": {
-			const url = URL.createObjectURL(ask.blob);
-			Object.assign(document.createElement("a"), { href: url, download: ask.name }).click();
-			setTimeout(() => URL.revokeObjectURL(url), 60_000);
-			return null;
-		}
+		case "save":
+			return saveFile(ask.blob, ask.name);
 		case "mic": {
 			if (!ask.on) {
 				mic.close();

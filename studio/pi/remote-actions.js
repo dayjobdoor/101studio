@@ -90,10 +90,12 @@ async function exportMix(name, format, tags) {
 	const song = await idOfSongInWork();
 	const buffer = await mixdown({ tail: 3 });
 	const bits = format.endsWith("24") ? 24 : 16;
-	await pi.deskTake("mix", new Blob([encodeWav(buffer, bits)]));
+	// A name of its own: under one name, a second export would cut off the sound the Mac still reads for the first.
+	const id = "mix" + createId();
+	await pi.deskTake(id, new Blob([encodeWav(buffer, bits)]));
 	macState.mine = LOSSLESS_EXTENDED.has(format)
-		? await callMac("songConvert", { from: "upload", what: "mix", name, format, ...tags })
-		: await callMac("deskExport", { id: "mix", name, format, ...tags });
+		? await callMac("songConvert", { from: "upload", what: id, name, format, ...tags })
+		: await callMac("deskExport", { id, name, format, ...tags });
 	noteSongExport(macState.mine, song);
 	return macState.mine;
 }

@@ -94,7 +94,7 @@ const PI_ACTIONS = {
 		for (const deck of [deckA, deckB]) if (deck.playing) deck.pause();
 		if (daw.playing) stopDaw();
 		if (samplerState.playing) stopSequence();
-		if (isMacPlaying()) {
+		if (isMacPlaying() || macState.now?.player?.status === "paused") {
 			await callMac("airDo", { action: "stop" });
 			await refreshMac();
 		}

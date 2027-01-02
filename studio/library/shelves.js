@@ -241,12 +241,14 @@ $("addB").onclick = () => {
 	showDialog($("addD"));
 };
 
-/** Moves a song within the shelf that is shown, by so many places. */
+/** Moves a song within the shelf that is shown, past the next one that is here: up with -1, down with 1. */
 function moveOnShelf(id, by) {
 	const ids = [...shelfOrder()];
+	const here = new Set(allSongs().map((song) => song.id));
 	const from = ids.indexOf(id);
-	const to = clamp(from + by, 0, ids.length - 1);
-	if (from < 0 || to === from) return;
+	let to = from + by;
+	while (to in ids && !here.has(ids[to])) to += by;
+	if (from < 0 || !(to in ids)) return;
 	ids.splice(to, 0, ...ids.splice(from, 1));
 	if (currentShelf === "next") {
 		songQueue = ids;

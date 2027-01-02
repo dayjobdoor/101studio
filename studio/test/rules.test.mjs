@@ -5164,6 +5164,180 @@ it("passes over a voice of one's own that was deleted since the show chose it", 
 	});
 	assert.deepEqual([songs, told], [2, ""]);
 });
+it("lays no sound into another song that was opened while its tempo was sought", async () => {
+	const placed = await studio.run(async () => {
+		await pi.state.change((song) => Object.assign(song, { proj: { id: "songA", name: "A" } }));
+		const buffer = new AudioBuffer({ length: 13 * SAMPLE_RATE, numberOfChannels: 1, sampleRate: SAMPLE_RATE });
+		audioFiles.set("long", buffer);
+		const placing = placeAudioClip("long", buffer, "long");
+		await swapProject({ proj: { id: "songB", name: "B" } });
+		await placing;
+		return [project.proj.id, clips().length, $("msg").textContent];
+	});
+	assert.equal(placed[0], "songB");
+	assert.equal(placed[1], 0);
+	assert.match(placed[2], /別の曲を開いた/);
+});
+it("masters no silence: nothing would be as loud as wanted, and all that comes later far too loud", async () => {
+	const [why, master] = await studio.run(async () => {
+		const src = { t: "notes", sound: "lead", bars: 1, notes: [] };
+		await commit({
+			"trk:t": { name: "t", ord: 0, vol: 0.8 },
+			"clip:c": { trk: "t", at: 0, len: 4, off: 0, name: "m", src },
+		});
+		return [await autoMaster(-14).catch((error) => error.message), project.mst ?? null];
+	});
+	assert.equal(why, "音がありません。");
+	assert.equal(master, null);
+});
+it("keeps a clip shorter than a beat when it is laid on the grid", async () => {
+	const length = await studio.run(async () => {
+		const buffer = new AudioBuffer({ length: 0.3 * SAMPLE_RATE, numberOfChannels: 1, sampleRate: SAMPLE_RATE });
+		buffer.copyToChannel(
+			Float32Array.from({ length: buffer.length }, (_, i) => Math.sin(i / 8) * Math.exp(-i / 4000)),
+			0,
+		);
+		audioFiles.set("shot", buffer);
+		const src = { t: "file", id: "shot" };
+		await commit({
+			"trk:t": { name: "t", ord: 0, vol: 0.8 },
+			"clip:c": { trk: "t", at: 0, len: 0.6, off: 0, name: "shot", src },
+		});
+		showPage("daw");
+		daw.sel = "c";
+		renderDaw();
+		$("cFit").value = "warp";
+		await $("cFit").onchange({ target: $("cFit") });
+		return project["clip:c"].len * secondsPerBeat();
+	});
+	assert.ok(Math.abs(length - 0.3) < 0.01, `it is ${length} s long`);
+});
+it("lays the instruments of a MIDI file with one track on tracks of their own", async () => {
+	const sources = await studio.run(async () => {
+		// A bass on channel 1 and a hi-hat on channel 10, each a beat long, in the one track of a file of format 0.
+		const track = [0, 0x90, 36, 100, 0, 0x99, 42, 100, 96, 0x80, 36, 0, 0, 0x89, 42, 0, 0, 255, 47, 0];
+		const bytes = [
+			77,
+			84,
+			104,
+			100,
+			0,
+			0,
+			0,
+			6,
+			0,
+			0,
+			0,
+			1,
+			0,
+			96,
+			77,
+			84,
+			114,
+			107,
+			0,
+			0,
+			0,
+			track.length,
+			...track,
+		];
+		await placeMidi(new File([new Uint8Array(bytes)], "one.mid"));
+		return clips().map(({ src }) => [src.t, src.sound ?? null, src.steps ?? src.notes]);
+	});
+	assert.deepEqual(sources, [
+		["notes", "bass", [[0, 4, 36, 100]]],
+		["seq", null, { 3: "x..............." }],
+	]);
+});
+it("records a pad on the step that is heard, also in a swing of more than half a step", async () => {
+	const rows = await studio.run(async () => {
+		showPage("pads");
+		ensureAudio();
+		await ensureSource(padAt(3).src);
+		const rows = [];
+		for (const swing of [0, 40, 60]) {
+			await commit({ swing, bpm: 120, [sequenceKey(3)]: null });
+			testClock.held = testClock.now();
+			samplerState.rec = true;
+			playSequence();
+			await new Promise((resolve) => setTimeout(resolve, 80));
+			const stepSeconds = 60 / samplerTempo() / 4;
+			const first = samplerState.q.find((step) => step.k === 0);
+			testClock.held += (first.t + stepSeconds * (5 + swing / 100) + outputLag() - now()) * 1000;
+			playPad(3);
+			rows.push(sequenceOf(3).slice(0, 16));
+			stopSequence();
+			samplerState.rec = false;
+			samplerState.take = null;
+		}
+		return rows;
+	});
+	assert.deepEqual(rows, [".....x..........", ".....x..........", ".....x.........."]);
+});
+it("keeps a line of the show's script until it is said", async () => {
+	const kept = await studio.run(async () => {
+		await commit({ mc: { talk: "few", lines: ["お便りです", "告知です"] } });
+		await deckA.load(BUILTIN_SONGS[0]);
+		ensureAudio();
+		deckA.play();
+		const said = [];
+		const tell = async (voice) => {
+			synthesizeMc = voice;
+			playMcVoice = async (_buffer, words) => said.push(words);
+			autoDjOn = true;
+			Object.assign(mcState, { on: true, song: null, count: 1 });
+			await tickShow();
+			mcState.on = autoDjOn = false;
+			return [...mcSettings().lines];
+		};
+		const failed = await tell(async () => {
+			throw new Error("no voice");
+		});
+		const told = await tell(async () => null);
+		deckA.pause();
+		return [failed, told, said];
+	});
+	assert.deepEqual(kept, [["お便りです", "告知です"], ["告知です"], ["お便りです"]]);
+});
+it("sends every export under a name of its own: the Mac may still read the one before", async () => {
+	const [sent, asked] = await studio.run(async () => {
+		const sent = [];
+		const asked = [];
+		pi.deskTake = async (id) => void sent.push(id);
+		pi.desk = async (name, args) => {
+			if (name === "songConvert" || name === "deskExport") asked.push(args.what ?? args.id);
+			return null;
+		};
+		mixdown = async () => new AudioBuffer({ length: 100, numberOfChannels: 2, sampleRate: 44100 });
+		await commit({ "trk:t": { name: "t", ord: 1 }, "clip:c": { trk: "t", at: 0, len: 4, off: 0, name: "k", src: { t: "hit", k: "kick" } } }); // biome-ignore format: a clip
+		await exportMix("a", "flac", {});
+		await exportMix("b", "flac24", {});
+		return [sent, asked];
+	});
+	assert.equal(new Set(sent).size, 2);
+	assert.deepEqual(asked, sent);
+});
+it("takes key lock up again after a loop too short for it", async () => {
+	const sounds = await studio.run(async () => {
+		await deckA.load(BUILTIN_SONGS[0]);
+		ensureAudio();
+		deckA.seek(10);
+		deckA.setPct(8);
+		deckA.play();
+		const isHeld = () => !!deckA.src.gr;
+		const out = [isHeld()];
+		deckA.setLoop(1 / 4);
+		out.push(isHeld());
+		deckA.setLoop(1 / 4);
+		out.push(isHeld());
+		deckA.setLoop(1 / 4);
+		deckA.scaleLoop(4);
+		out.push(isHeld());
+		deckA.pause();
+		return out;
+	});
+	assert.deepEqual(sounds, [true, false, true, true]);
+});
 it("stops the suggested song that is heard when it is pressed again", async () => {
 	await studio.run(async () => {
 		showPage("daw");
@@ -6155,6 +6329,19 @@ it("remembers whose album a song is on", async () => {
 		return listedTags(new Uint8Array([...head, ...sound])).albumArtist;
 	});
 	assert.equal(artist, "Alton Ellis");
+});
+it("stops the Mac's player for the Mac's stop key, also when it is paused", async () => {
+	const asked = await studio.run(async () => {
+		const heard = [];
+		pi.desk = async (name, args) => {
+			if (name === "airDo") heard.push(args.action);
+			return macState.now;
+		};
+		macState.now = { mpv: true, player: { status: "paused", title: "Night Nurse", count: 1, queue: [] } };
+		await PI_ACTIONS.stop();
+		return heard;
+	});
+	assert.deepEqual(asked, ["stop"]);
 });
 it("tells the page around it while a mix is made or notes are recorded", async () => {
 	const told = await studio.run(async () => {

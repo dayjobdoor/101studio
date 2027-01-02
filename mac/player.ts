@@ -74,6 +74,8 @@ export class Player {
 	#state: "idle" | "loading" | "loaded" = "idle";
 	#seen: Partial<Record<(typeof OBSERVED)[number], unknown>> = {};
 	#sounding = false;
+	/** How many songs mpv has begun to open. */
+	#begun = 0;
 	#names = new Map<string, string>();
 	#output = "auto";
 	#volume = 80;
@@ -150,19 +152,31 @@ export class Player {
 		if (first === undefined) return;
 		this.#problem = "";
 		const idle = this.#state === "idle";
-		if (!add || idle) this.#names.clear();
+		// The songs of a queue that has ended are still listed before the one that is added.
+		if (!add) this.#names.clear();
 		for (const target of targets) this.#names.set(target.at, target.name);
 		// mpv keeps the pause state across songs: a new request should always sound.
 		if (!add || idle) await this.command("set_property", "pause", false);
 		if (!add) await this.command("set_property", "start", at > 0 ? String(at) : "none");
-		const loaded = await this.command("loadfile", first.at, add ? "append-play" : "replace");
-		if (!add) {
-			this.#state = "loading";
+		if (add) await this.command("loadfile", first.at, "append-play");
+		else {
+			const loaded = await this.#opening("loadfile", first.at, "replace");
 			this.#late = at > 0 ? entryOf(loaded) : undefined;
 			// It may sound already: mpv tells so in the same breath as it answers.
 			if (this.#sounding) this.#startedLate();
 		}
 		for (const target of rest) await this.command("loadfile", target.at, "append");
+	}
+
+	/**
+	 * Sends a command that opens a song. Until mpv speaks of that song, the one before is no answer. When this process was
+	 * busy, mpv may have told all of it by the time the answer is read here: then what it told stands.
+	 */
+	async #opening(...command: unknown[]): Promise<unknown> {
+		const before = this.#begun;
+		const answer = await this.command(...command);
+		if (this.#begun === before) this.#state = "loading";
+		return answer;
 	}
 
 	/** Returns whether there was anything to control. */
@@ -171,11 +185,8 @@ export class Player {
 		if (action === "stop") await this.command("stop");
 		else if (action === "next" || action === "back") {
 			await this.command("set_property", "start", "none");
-			return this.command(action === "next" ? "playlist-next" : "playlist-prev").then(
-				() => {
-					this.#state = "loading"; // until mpv says so: the last song's name is no answer
-					return true;
-				},
+			return this.#opening(action === "next" ? "playlist-next" : "playlist-prev").then(
+				() => true,
 				(error: unknown) => {
 					if (this.#socket === undefined) throw error;
 					return false; // the first or last song
@@ -191,8 +202,7 @@ export class Player {
 		if (place < 0 || place >= this.now.count) throw new Error("no such song in the queue");
 		if (action === "go") {
 			await this.command("set_property", "start", "none");
-			await this.command("playlist-play-index", place);
-			this.#state = "loading";
+			await this.#opening("playlist-play-index", place);
 		} else await this.command("playlist-remove", place);
 	}
 
@@ -346,6 +356,7 @@ export class Player {
 				} else if (name !== undefined) this.#seen[name] = message.data;
 			} else if (message.event === "start-file") {
 				this.#state = "loading";
+				this.#begun++;
 				this.#sounding = false;
 				this.#entry = entryOf(message);
 			} else if (message.event === "playback-restart") {

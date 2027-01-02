@@ -162,18 +162,25 @@ function unpackSong(song) {
 }
 
 async function placeFile(file, then) {
+	const isSameSong = watchSongInWork();
+	let buffer;
 	try {
-		const buffer = await decodeAudio(file);
-		const id = createId();
-		audioFiles.set(id, buffer);
-		if (pi.files)
-			pi.files
-				.put({ id, name: file.name, type: file.type || "", use: "clip" }, file)
-				.catch(() => showToast(`「${file.name}」をこの端末に保存できませんでした。画面を閉じると消えます。`, true));
-		then(id, buffer, file.name.replace(/\.[^.]+$/, ""));
+		buffer = await decodeAudio(file);
 	} catch {
 		showToast(`「${file.name}」を読み込めませんでした。対応していない形式か、壊れている可能性があります。`, true);
+		return;
 	}
+	if (!isSameSong()) {
+		showToast(LEFT_MEANWHILE, true);
+		return;
+	}
+	const id = createId();
+	audioFiles.set(id, buffer);
+	if (pi.files)
+		pi.files
+			.put({ id, name: file.name, type: file.type || "", use: "clip" }, file)
+			.catch(() => showToast(`「${file.name}」をこの端末に保存できませんでした。画面を閉じると消えます。`, true));
+	then(id, buffer, file.name.replace(/\.[^.]+$/, ""));
 }
 
 function trackForClip(changes, name, at, len) {
@@ -194,6 +201,7 @@ function trackForClip(changes, name, at, len) {
 
 // Places a dropped sound. One long enough to have a tempo is fitted to the grid.
 async function placeAudioClip(id, buffer, name) {
+	const isSameSong = watchSongInWork();
 	let src = { t: "file", id };
 	if (buffer.duration > 12)
 		try {
@@ -202,6 +210,7 @@ async function placeAudioClip(id, buffer, name) {
 		} catch {}
 	try {
 		const built = await ensureSource(src);
+		if (!isSameSong()) throw new Error(LEFT_MEANWHILE);
 		addClip(src, built.buffer.duration / secondsPerBeat(), name);
 		showToast(
 			src.warp ? `「${name}」のテンポを ${Math.round(projectBpm())} に合わせました。` : `「${name}」を置きました。`,

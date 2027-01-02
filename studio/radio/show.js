@@ -55,15 +55,18 @@ async function tickShow() {
 			if (speak || (letters.length && mcState.count % 2 === 1)) {
 				if (first && settings.horn) await playMcHorn();
 				const words = [];
-				if (letters.length && !first) {
-					words.push(fillPhrase(letters[0], { song: song, next }));
-					await updateMcSettings({ lines: mcSettings().lines.slice(1) });
-				}
+				const letter = first ? undefined : letters[0];
+				if (letter !== undefined) words.push(fillPhrase(letter, { song: song, next }));
 				if (speak) words.push(mcState.ready?.id === song.id ? mcState.ready.words : introFor(song, next, prev));
-				for (const introWords of words) {
+				for (const [i, introWords] of words.entries()) {
 					const voiceBuffer = await synthesizeMc(introWords);
 					if (!mcState.on || deckOnAir()?.track !== song) break;
 					await playMcVoice(voiceBuffer, introWords);
+					// Out of the script only once it is said: the voice may fail, or the song be changed meanwhile.
+					if (i === 0 && letter !== undefined) {
+						const { lines } = mcSettings();
+						await updateMcSettings({ lines: lines.filter((_, at) => at !== lines.indexOf(letter)) });
+					}
 				}
 			} else if (ownVoices.length && mcState.count % 3 === 1) {
 				const id = ownVoices[Math.floor(Math.random() * ownVoices.length)];

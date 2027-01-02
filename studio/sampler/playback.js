@@ -56,7 +56,9 @@ function playPad(i, { force = 1, change = null } = {}) {
 			const stepCount = patternBars() * 16;
 			const lastStep = samplerState.q.at(-1);
 			if (lastStep) {
-				const stepIndex = mod(lastStep.k + Math.round((now() - outputLag() - lastStep.t) / stepSeconds), stepCount);
+				const struck = lastStep.k + (now() - outputLag() - lastStep.t) / stepSeconds;
+				const line = nearestGridLine(struck, 1, +project.swing || 0);
+				const stepIndex = mod(Math.floor(line + 1e-6), stepCount);
 				const marks = sequenceOf(i).split("");
 				marks[stepIndex] = strengthMark(force);
 				saveRecorded({ [sequenceKey(i)]: marks.join("") });

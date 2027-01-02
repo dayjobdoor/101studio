@@ -817,8 +817,8 @@ class Deck {
 				return;
 			}
 			this.loop = null;
-			if (this.src?.s) this.src.s.loop = false;
-			else this.regrain();
+			if (this.src?.s && !this.held) this.src.s.loop = false;
+			else this.relay();
 			renderDj();
 			return;
 		}
@@ -837,19 +837,20 @@ class Deck {
 		this.loop = { a: start, b: end, beats };
 		if (this.src) {
 			const source = this.src.s;
-			if ((!source && end - start < 0.2) || position >= end)
+			// A very short loop sounds without grains: into it, and out of it with key lock, the sound begins anew.
+			if (!!source === this.held || position >= end)
 				this.start(start + mod(position - start, end - start), now() + 0.005);
 			else if (source) {
 				source.loopStart = start;
 				source.loopEnd = end;
 				source.loop = true;
-			} else this.regrain();
+			} else this.relay();
 		}
 		renderDj();
 	}
 	/** Grains are laid out ahead as the song ran then: after a loop was set or left they are laid anew, or it would be late. */
-	regrain() {
-		if (!this.src?.gr || !this.playing) return;
+	relay() {
+		if (!this.src || !this.playing) return;
 		const time = now() + 0.005;
 		this.start(this.pos(time), time);
 	}

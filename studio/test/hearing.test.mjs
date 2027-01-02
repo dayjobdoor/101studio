@@ -7,7 +7,7 @@ import { CORE } from "../parts.mjs";
 
 const core = CORE.map((f) => readFileSync(new URL(`../${f}`, import.meta.url), "utf8")).join("\n");
 const { asMonoBuffer, detectKey, detectOnsets, detectPitch, detectTempo, hummingToNotes, ...studio } = new Function(
-	`${core}\nreturn {asMonoBuffer,detectKey,detectOnsets,detectPitch,detectTempo,hummingToNotes,findBarStart,findSamples,limitPeaks,measureLoudness,synthDrum,truePeak,tuneVoice}`,
+	`${core}\nreturn {asMonoBuffer,detectKey,detectOnsets,detectPitch,detectTempo,hummingToNotes,findBarStart,findSamples,fingerprint,printTimes,recognizeSong,limitPeaks,measureLoudness,synthDrum,truePeak,tuneVoice}`,
 )();
 const RATE = 44100;
 const hzOf = (midi) => 440 * 2 ** ((midi - 69) / 12);
@@ -259,4 +259,21 @@ it("master: measures the test signals of EBU Tech 3341 as a meter must", () => {
 		20 * Math.log10(highest / 0.891) < 0.3,
 		`${(20 * Math.log10(highest / 0.891)).toFixed(2)} dB over the ceiling`,
 	);
+});
+it("says where in a mix of more than 50 minutes a song is heard", () => {
+	const random = chance(5);
+	const clip = new Float32Array(RATE * 8);
+	for (let k = 0; k < 32; k++) mixIn(clip, tone(200 + 1500 * random(), 0.4, [1, 0.5, 0.3], { decay: 4 }), k / 4, 0.4);
+	const print = studio.fingerprint(clip, RATE);
+	// As the print of a whole mix is kept: what sounds after 3200 seconds, after something that sounds after 3000.
+	const places = [3000, 3200].map((seconds) => Math.round((seconds * 11025) / 512));
+	const kept = { h: [1, ...print.h], t: Uint16Array.from([places[0], ...print.t.map((time) => time + places[1])]) };
+	const book = new Map();
+	studio.printTimes(kept).forEach((time, i) => {
+		book.set(kept.h[i], [...(book.get(kept.h[i]) ?? []), 0, time]);
+	});
+	const found = studio.recognizeSong(book, clip, RATE);
+	assert.equal(found.song, 0);
+	assert.ok(found.sure);
+	assert.ok(Math.abs(found.at - 3200) < 1, `at ${found.at} s`);
 });

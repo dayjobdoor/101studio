@@ -289,3 +289,64 @@ it(
 		}
 	},
 );
+
+it(
+	"knows that a song sounds when it was busy while mpv said so",
+	{ skip: mpv === undefined || ffmpeg === undefined },
+	async () => {
+		const [one, two] = [join(music, "one.wav"), join(music, "two.wav")];
+		await tone(one);
+		await tone(two);
+		/** Hears mpv only after a while, when mpv has told all there is to tell. */
+		class Busy extends Player {
+			override command(...command: unknown[]): Promise<unknown> {
+				const answer = super.command(...command);
+				if (/^(loadfile|playlist-)/.test(String(command[0])))
+					for (const end = Date.now() + 300; Date.now() < end; );
+				return answer;
+			}
+		}
+		const player = new Busy(["--ao=null"]);
+		const sounds = (title: string) =>
+			untilPlayer(player, `playing ${title}`, () => player.now.status === "playing" && player.now.title === title);
+		try {
+			await player.command("get_property", "pid");
+			await player.play([
+				{ at: one, name: "One" },
+				{ at: two, name: "Two" },
+			]);
+			await sounds("One");
+			await player.control("next");
+			await sounds("Two");
+			await player.entry(0, "go");
+			await sounds("One");
+		} finally {
+			player.quit();
+		}
+	},
+);
+
+it(
+	"keeps the names of a queue that has ended when a song is added",
+	{ skip: mpv === undefined || ffmpeg === undefined },
+	async () => {
+		const [one, two] = [join(music, "3f2a.wav"), join(music, "9c41.wav")];
+		await tone(one);
+		await tone(two);
+		const player = new Player(["--ao=null"]);
+		try {
+			await player.play([{ at: one, name: "My Song" }]);
+			await untilPlayer(player, "playing", () => player.now.status === "playing" && player.now.duration > 3);
+			await player.seek(3.8);
+			await untilPlayer(player, "idle", () => player.now.status === "idle");
+			await player.play([{ at: two, name: "Next Song" }], { add: true });
+			await untilPlayer(player, "the next", () => player.now.status === "playing");
+			assert.deepEqual(
+				player.now.queue.map(({ name }) => name),
+				["My Song", "Next Song"],
+			);
+		} finally {
+			player.quit();
+		}
+	},
+);

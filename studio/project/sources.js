@@ -187,7 +187,8 @@ async function buildSource(src) {
 		let buffer = await audioFileById(src.id);
 		const grid = src.warp ? await clipGrid(src.id, buffer) : null;
 		if (src.stem) buffer = (await splitParts(src.id, buffer))[src.stem];
-		if (grid) {
+		// A sound shorter than a beat has nothing to lay on a grid.
+		if (grid?.beats.length > 1) {
 			const result = await runInWorker({
 				kind: "straighten",
 				chs: channelsOf(buffer),
